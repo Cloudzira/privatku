@@ -27,6 +27,17 @@ service cloud.firestore {
         && get(/databases/$(d)/documents/bookings/$(request.resource.data.bookingId)).data.status == 'Aktif'
         && get(/databases/$(d)/documents/bookings/$(request.resource.data.bookingId)).data.tutorId == request.resource.data.tutorId;
     }
+    match /tutorApplications/{u} {
+      allow read: if request.auth != null && (request.auth.uid == u || admin());
+      allow create: if request.auth != null && request.auth.uid == u && request.resource.data.status == 'pending';
+      allow update: if request.auth != null && (admin()
+        || (request.auth.uid == u && resource.data.status == 'rejected' && request.resource.data.status == 'pending'));
+      match /files/{k} {
+        allow read: if request.auth != null && (request.auth.uid == u || admin());
+        allow write: if request.auth != null && request.auth.uid == u && request.resource.data.data.size() < 900000
+          && get(/databases/$(d)/documents/tutorApplications/$(u)).data.status == 'pending';
+      }
+    }
     match /bookings/{b} {
       allow create: if request.auth != null && request.resource.data.waliUid == request.auth.uid
         && request.resource.data.status == 'Menunggu Konfirmasi';

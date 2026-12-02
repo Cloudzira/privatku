@@ -207,7 +207,7 @@ $('#nav').parentElement.appendChild(ab);
 /* Data guru (publik, realtime) */
 onSnapshot(collection(db,'tutors'),s=>{
  const wa=Object.fromEntries(S.tutors.map(t=>[t.id,t.whatsapp]));
- S.tutors=s.docs.map(d=>({ulasan:[],jadwalTersedia:[],...d.data(),id:+d.id,whatsapp:wa[+d.id]||''}));
+ S.tutors=s.docs.map(d=>({ulasan:[],jadwalTersedia:[],...d.data(),ulasan:(d.data().ulasan||[]).map(u=>Array.isArray(u)?u:[u.n,u.t]),id:+d.id,whatsapp:wa[+d.id]||''}));
  const f=first;first=false;f?render():refresh();
 },fail);
 
@@ -238,7 +238,7 @@ onAuthStateChanged(auth,async u=>{
   if(ME.role=='admin')document.querySelector('footer button').textContent='Seed data guru (admin)';
  }
  ab.textContent=u?'Keluar ('+(u.displayName||'akun').split(' ')[0]+')':'Masuk dengan Google';
- listenB();render();
+ listenB();listenApps();render();
 });
 
 /* Aksi → Firestore */
@@ -267,7 +267,7 @@ window.resetDemo=async()=>{
  if(ME.role!='admin')return toast('Hanya admin yang bisa seed data.');
  if(!confirm('Tulis 6 guru dummy ke Firestore?'))return;
  const w=writeBatch(db);
- seed().tutors.forEach(t=>{const {whatsapp,...p}=t;w.set(doc(db,'tutors',String(t.id)),p);w.set(doc(db,'tutorPrivate',String(t.id)),{whatsapp})});
+ seed().tutors.forEach(t=>{const {whatsapp,ulasan,...p}=t;w.set(doc(db,'tutors',String(t.id)),{...p,ulasan:ulasan.map(u=>({n:u[0],t:u[1]}))});w.set(doc(db,'tutorPrivate',String(t.id)),{whatsapp})});
  try{await w.commit();toast('Data guru dipublikasikan.')}catch(x){fail(x)}
 };
 
@@ -275,7 +275,80 @@ window.resetDemo=async()=>{
 const vW=vWali,vG=vGuru,r0=render;
 window.vWali=()=>U?vW():box('Masuk dengan Google untuk melihat dan membuat pengajuan les.');
 window.vGuru=()=>!['guru','admin'].includes(ME.role)?box('Dashboard guru khusus akun guru terverifikasi. Hubungi admin PrivatKu untuk mendaftar sebagai guru.'):tut(guruId)?vG():box('Memuat data guru…');
-window.render=()=>{r0();if(view=='guru'&&ME.role!='admin'){const s=$('#app select');s&&s.remove()}};
+window.render=()=>{if(view=='daftar'||view=='admin'){nav();$('#app').innerHTML=view=='daftar'?vDaftar():ME.role=='admin'?vAdmin():box('Khusus admin.');ic();return}r0();if(view=='guru'&&ME.role!='admin'){const s=$('#app select');s&&s.remove()}};
+
+/* ===== Pendaftaran & verifikasi guru ===== */
+let APP=null,APPS=[],unA=[];
+function listenApps(){
+ unA.forEach(f=>f());unA=[];APP=null;APPS=[];
+ if(!U)return;
+ unA.push(onSnapshot(doc(db,'tutorApplications',U.uid),s=>{APP=s.exists()?s.data():null;nav();if(view=='daftar')render()},fail));
+ if(ME.role=='admin')unA.push(onSnapshot(collection(db,'tutorApplications'),s=>{APPS=s.docs.map(d=>({...d.data(),uid:d.id}));nav();if(view=='admin')render()},fail));
+}
+const n0=nav;
+window.nav=()=>{n0();const el=$('#nav');
+ if(U&&ME.role=='wali')el.insertAdjacentHTML('beforeend',`<button class="tab ${view=='daftar'?'on':''}" onclick="go('daftar')">Daftar Jadi Guru</button>`);
+ if(ME.role=='admin'){const p=APPS.filter(a=>a.status=='pending').length;el.insertAdjacentHTML('beforeend',`<button class="tab ${view=='admin'?'on':''}" onclick="go('admin')">Admin${p?` <span class="ml-1 text-[10px] px-1.5 rounded-full bg-[#bd00ff] text-white">${p}</span>`:''}</button>`)}};
+const shrink=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,1000/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.7))};i.onerror=no;i.src=r.result};r.onerror=no;r.readAsDataURL(f)});
+const JJ=['PAUD/TK','SD','SMP','SMA/UTBK','Umum'],MM=['Home Visit','Online'];
+const cb=(n,a)=>a.map(x=>`<label class="flex items-center gap-1.5 text-sm"><input type="checkbox" name="${n}" value="${x}" class="accent-cyan-400">${x}</label>`).join('');
+const fld=(l,n,x='',c='')=>`<div class="${c}"><label class="lbl">${l}</label><input name="${n}" required class="inp" ${x}></div>`;
+function vDaftar(){
+ if(!U)return box('Masuk dengan Google untuk mendaftar sebagai guru.');
+ if(APP&&APP.status=='pending')return box('⏳ Pendaftaran Anda sedang ditinjau admin. Anda akan menjadi guru terverifikasi setelah disetujui.');
+ return `<h2 class="text-2xl font-bold mb-1">Daftar Jadi Guru Privat</h2><p class="text-sm text-gray-400 mb-4">Isi data dan unggah dokumen. Setelah diverifikasi admin, profil Anda tampil dengan badge Terverifikasi.</p>
+ ${APP&&APP.status=='rejected'?`<div class="glass p-3 mb-4 text-sm text-red-300">Pendaftaran sebelumnya ditolak: ${esc(APP.alasan||'-')}. Silakan perbaiki dan kirim ulang.</div>`:''}
+ <form onsubmit="daftarGuru(event)" class="glass p-4 grid gap-3 sm:grid-cols-2 max-w-3xl">
+ ${fld('Nama lengkap','nama',`value="${esc(U.displayName||'')}"`)}${fld('Pendidikan / kampus','pendidikan','placeholder="S1 Matematika, UNNES"')}
+ ${fld('Spesialisasi','spes','placeholder="Matematika SMP & SMA"','sm:col-span-2')}
+ <div><label class="lbl">Jenjang</label><div class="flex flex-wrap gap-3">${cb('jenjang',JJ)}</div></div><div><label class="lbl">Mode mengajar</label><div class="flex gap-3">${cb('mode',MM)}</div></div>
+ ${fld('Mata pelajaran (pisahkan koma)','mapel','placeholder="Calistung, Membaca"')}${fld('Kecamatan','kec','placeholder="Purwokerto Timur"')}
+ ${fld('Tarif per sesi (Rp)','tarif','type="number" min="20000" step="5000"')}${fld('WhatsApp (format 62…)','wa','placeholder="6281234567890"')}
+ ${fld('Slot jadwal (pisahkan koma)','jadwal','placeholder="Senin 16:00, Rabu 16:00"','sm:col-span-2')}
+ <div class="sm:col-span-2"><label class="lbl">Tentang &amp; pengalaman mengajar</label><textarea name="tentang" required class="inp" rows="3"></textarea></div>
+ <div><label class="lbl">Foto KTP</label><input type="file" name="ktp" accept="image/*" required class="inp"></div><div><label class="lbl">Foto Ijazah / KHS / Kartu Mahasiswa</label><input type="file" name="ijazah" accept="image/*" required class="inp"></div>
+ <label class="sm:col-span-2 flex gap-2 text-xs text-gray-400"><input type="checkbox" required class="accent-cyan-400">Saya menyatakan data benar dan dokumen hanya dipakai untuk verifikasi.</label>
+ <button class="btn sm:col-span-2">Kirim Pendaftaran</button></form>`;
+}
+window.daftarGuru=async e=>{
+ e.preventDefault();const f=e.target,v=n=>f[n].value.trim(),ck=n=>[...f.querySelectorAll(`[name=${n}]:checked`)].map(x=>x.value);
+ const jadwal=v('jadwal').split(',').map(s=>s.trim()).filter(Boolean);
+ if(!ck('jenjang').length||!ck('mode').length||!jadwal.length)return toast('Lengkapi jenjang, mode, dan jadwal.');
+ if(!/^62\d{8,13}$/.test(v('wa')))return toast('Format WhatsApp harus 62812xxxxxxx');
+ const btn=f.querySelector('button');btn.disabled=true;btn.textContent='Mengirim…';
+ try{
+  const [k,i]=await Promise.all([shrink(f.ktp.files[0]),shrink(f.ijazah.files[0])]);
+  await setDoc(doc(db,'tutorApplications',U.uid),{nama:v('nama'),pendidikan:v('pendidikan'),spesialisasi:v('spes'),jenjang:ck('jenjang'),mode:ck('mode'),mapel:v('mapel').split(',').map(s=>s.trim()).filter(Boolean),kecamatan:v('kec'),tarifPerSesi:+v('tarif'),whatsapp:v('wa'),jadwalTersedia:jadwal,tentang:v('tentang'),status:'pending',alasan:'',createdAt:Date.now(),email:U.email||''});
+  await setDoc(doc(db,'tutorApplications',U.uid,'files','ktp'),{data:k});
+  await setDoc(doc(db,'tutorApplications',U.uid,'files','ijazah'),{data:i});
+  toast('Pendaftaran terkirim! Admin akan meninjau dokumen Anda.');
+ }catch(x){fail(x);btn.disabled=false;btn.textContent='Kirim Pendaftaran'}
+};
+function vAdmin(){
+ const L=[...APPS].sort((a,b)=>(a.status=='pending'?0:1)-(b.status=='pending'?0:1)||b.createdAt-a.createdAt);
+ const lb={pending:['Menunggu Konfirmasi','Perlu ditinjau'],approved:['Aktif','Terverifikasi'],rejected:['Ditolak','Ditolak']};
+ return `<h2 class="text-2xl font-bold mb-4">Admin: Verifikasi Guru</h2>`+(L.length?L.map(a=>`<div class="glass p-4 mb-3 text-sm"><div class="flex justify-between gap-2"><b>${esc(a.nama)}</b><span class="text-xs px-2.5 py-1 rounded-full border ${SC[lb[a.status][0]]}">${lb[a.status][1]}</span></div>
+ <p class="text-xs text-gray-400 mt-1">${esc(a.email)} · +${esc(a.whatsapp)}<br>${esc(a.pendidikan)} · ${esc(a.spesialisasi)}<br>${esc(a.jenjang.join(', '))} · ${esc(a.mapel.join(', '))} · ${esc(a.mode.join(', '))} · ${esc(a.kecamatan)} · ${rp(a.tarifPerSesi)}<br>Jadwal: ${esc(a.jadwalTersedia.join(', '))}<br>${esc(a.tentang)}${a.alasan?'<br>Alasan: '+esc(a.alasan):''}</p>
+ <div class="flex flex-wrap gap-2 mt-3"><button class="btn2" onclick="lihatDok('${a.uid}')">Lihat Dokumen</button>${a.status=='pending'?`<button class="btn" onclick="setujui('${a.uid}')">Setujui &amp; Verifikasi</button><button class="btn2" onclick="tolakGuru('${a.uid}')">Tolak</button>`:''}</div></div>`).join(''):'<p class="text-gray-400 text-sm">Belum ada pendaftaran guru.</p>');
+}
+window.lihatDok=async uid=>{
+ try{const [k,i]=await Promise.all(['ktp','ijazah'].map(n=>getDoc(doc(db,'tutorApplications',uid,'files',n))));
+  showModal(`<h3 class="font-bold mb-3">Dokumen Verifikasi</h3><p class="lbl">KTP</p><img src="${k.data().data}" class="rounded-lg mb-3 max-w-full"><p class="lbl">Ijazah / KHS</p><img src="${i.data().data}" class="rounded-lg max-w-full">`);
+ }catch(x){fail(x)}
+};
+window.setujui=async uid=>{
+ const a=APPS.find(x=>x.uid==uid);if(!a||!confirm('Verifikasi '+a.nama+' sebagai guru?'))return;
+ const id=Math.max(0,...S.tutors.map(t=>t.id))+1,w=writeBatch(db),{whatsapp,email,status,alasan,createdAt,uid:_u,...p}=a;
+ w.set(doc(db,'tutors',String(id)),{...p,foto:'',rating:0,totalUlasan:0,verified:true,available:true,ulasan:[],ownerUid:uid});
+ w.set(doc(db,'tutorPrivate',String(id)),{whatsapp});
+ w.update(doc(db,'users',uid),{role:'guru',tutorId:id});
+ w.update(doc(db,'tutorApplications',uid),{status:'approved',tutorId:id});
+ try{await w.commit();toast('Guru terverifikasi & profil dipublikasikan!')}catch(x){fail(x)}
+};
+window.tolakGuru=async uid=>{
+ const r=prompt('Alasan penolakan (akan terlihat oleh pendaftar):');if(r===null)return;
+ updateDoc(doc(db,'tutorApplications',uid),{status:'rejected',alasan:r.trim()||'Dokumen belum memenuhi syarat'}).then(()=>toast('Pendaftaran ditolak.')).catch(fail);
+};
 </script>
 </body>
 </html>
