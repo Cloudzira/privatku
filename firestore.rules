@@ -1,0 +1,45 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{d}/documents {
+    function me() { return get(/databases/$(d)/documents/users/$(request.auth.uid)).data; }
+    function admin() { return request.auth != null && me().role == 'admin'; }
+    function keys() { return request.resource.data.diff(resource.data).affectedKeys(); }
+
+    match /users/{u} {
+      allow read: if request.auth != null && (request.auth.uid == u || admin());
+      allow create: if request.auth != null && request.auth.uid == u && request.resource.data.role == 'wali';
+      allow update: if admin();
+    }
+    match /tutors/{t} {
+      allow read: if true;
+      allow create, delete: if admin();
+      allow update: if admin() || (request.auth != null && me().tutorId == int(t) && keys().hasOnly(['tarifPerSesi','available']));
+    }
+    match /tutorPrivate/{t} {
+      allow get: if request.auth != null && (admin() || me().tutorId == int(t)
+        || exists(/databases/$(d)/documents/activeLinks/$(request.auth.uid + '_' + t)));
+      allow write: if admin();
+    }
+    match /activeLinks/{id} {
+      allow create: if request.auth != null
+        && id == request.auth.uid + '_' + string(request.resource.data.tutorId)
+        && get(/databases/$(d)/documents/bookings/$(request.resource.data.bookingId)).data.waliUid == request.auth.uid
+        && get(/databases/$(d)/documents/bookings/$(request.resource.data.bookingId)).data.status == 'Aktif'
+        && get(/databases/$(d)/documents/bookings/$(request.resource.data.bookingId)).data.tutorId == request.resource.data.tutorId;
+    }
+    match /bookings/{b} {
+      allow create: if request.auth != null && request.resource.data.waliUid == request.auth.uid
+        && request.resource.data.status == 'Menunggu Konfirmasi';
+      allow read: if request.auth != null && (admin() || resource.data.waliUid == request.auth.uid || me().tutorId == resource.data.tutorId);
+      allow update: if request.auth != null && (admin()
+        || (resource.data.waliUid == request.auth.uid && keys().hasOnly(['status','rating']) && (
+             request.resource.data.status == resource.data.status
+          || (resource.data.status == 'Menunggu Aktivasi' && request.resource.data.status == 'Aktif')
+          || (resource.data.status in ['Menunggu Konfirmasi','Menunggu Aktivasi'] && request.resource.data.status == 'Dibatalkan')
+          || (resource.data.status == 'Aktif' && request.resource.data.status == 'Selesai')))
+        || (me().tutorId == resource.data.tutorId && keys().hasOnly(['status','logPertemuan']) && (
+             request.resource.data.status == resource.data.status
+          || (resource.data.status == 'Menunggu Konfirmasi' && request.resource.data.status in ['Menunggu Aktivasi','Ditolak']))));
+    }
+  }
+}
