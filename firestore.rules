@@ -25,7 +25,7 @@ service cloud.firestore {
         allow delete: if request.auth != null && (request.auth.uid == u || admin());
       }
       allow update: if admin() || (request.auth != null && me().tutorId == int(t)
-        && keys().hasOnly(['spesialisasi','tentang','jenjang','mapel','mode','kecamatan','tarifPerSesi','jadwalTersedia','available','pengalaman']));
+        && keys().hasOnly(['spesialisasi','tentang','jenjang','mapel','mode','kecamatan','kabupaten','areaLayanan','tarifPerSesi','jadwalTersedia','available','pengalaman']));
     }
 
     // Statistik profil: pengunjung hanya boleh menambah 1 (views atau contacts). Hanya guru terkait & admin yang bisa membaca.

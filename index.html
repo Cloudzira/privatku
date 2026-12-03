@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PrivatKu – Direktori Guru Les Privat Terverifikasi</title>
-<meta name="description" content="Direktori guru les privat terverifikasi di Purwokerto: Matematika, Bahasa Inggris, UTBK, Calistung, Membaca, Pemrograman, Mengaji.">
+<meta name="description" content="Direktori guru les privat terverifikasi di Banyumas Raya (Barlingmascakeb): Matematika, Bahasa Inggris, UTBK, Calistung, Membaca, Pemrograman, Mengaji.">
 <meta name="theme-color" content="#0a0d14">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%93%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="PrivatKu – Direktori Guru Les Privat Terverifikasi">
-<meta property="og:description" content="Temukan guru les privat terverifikasi di Purwokerto dan hubungi langsung.">
+<meta property="og:description" content="Temukan guru les privat terverifikasi di Banyumas Raya (Barlingmascakeb) dan hubungi langsung.">
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.1/dist/umd/lucide.min.js"></script>
 <style>
 :root{color-scheme:dark}
@@ -63,7 +63,7 @@ const $=s=>document.querySelector(s),ic=()=>window.lucide&&lucide.createIcons();
 const rp=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const box=t=>`<div class="card p-8 text-center text-gray-400">${t}</div>`;
-let U=null,ME={role:'wali'},T=[],RV={},PH=null,PHS=[],ST={},SP=[],WA={},APP=null,APPS=[],unA=[],F={q:'',jenjang:'',mapel:'',mode:'',kec:'',max:'',sort:'exp'},optKey='';
+let U=null,ME={role:'wali'},T=[],RV={},PH=null,PHS=[],ST={},SP=[],WA={},APP=null,APPS=[],unA=[],F={q:'',jenjang:'',mapel:'',mode:'',kec:'',kab:'',max:'',sort:'exp'},optKey='';
 const W=(window);
 function toast(m){const d=document.createElement('div');d.className='card px-4 py-3 text-sm flex gap-2 items-center';d.innerHTML='<span class="text-emerald-400">●</span>'+esc(m);$('#toast').appendChild(d);setTimeout(()=>d.remove(),3200)}
 const fail=e=>{console.error(e);toast('Gagal: '+(e.code||e.message))};
@@ -79,8 +79,12 @@ const crop=f=>new Promise((o,n)=>{const r=new FileReader();r.onload=()=>{const i
 const ver=`<i data-lucide="badge-check" class="w-4 h-4 text-emerald-400 inline -mt-0.5"></i>`;
 
 /* ---------- data ---------- */
-const SD=(id,nama,pend,spes,j,m,mo,kec,tarif,exp,jad,wa,tentang)=>({id,wa,pub:{nama,pendidikan:pend,spesialisasi:spes,jenjang:j,mapel:m,mode:mo,kecamatan:kec,tarifPerSesi:tarif,pengalaman:exp,jadwalTersedia:jad,tentang,verified:true,available:true,rating:0,totalUlasan:0,ulasan:[]}});
+const SD=(id,nama,pend,spes,j,m,mo,kec,tarif,exp,jad,wa,tentang)=>({id,wa,pub:{nama,pendidikan:pend,spesialisasi:spes,jenjang:j,mapel:m,mode:mo,kecamatan:kec,kabupaten:'Banyumas',tarifPerSesi:tarif,pengalaman:exp,jadwalTersedia:jad,tentang,verified:true,available:true,rating:0,totalUlasan:0,ulasan:[]}});
 const HV=['Home Visit','Online'];
+const KAB=['Banjarnegara','Purbalingga','Banyumas','Cilacap','Kebumen'],kab=t=>t.kabupaten||'Banyumas';
+const inArea=t=>(!F.kab||kab(t)==F.kab)&&(!F.kec||t.kecamatan==F.kec)||(t.mode.includes('Online')&&F.mode!='Home Visit');
+const modeTxt=t=>[t.mode.includes('Home Visit')?`<i data-lucide="home" class="w-3.5 h-3.5 inline -mt-0.5"></i> Home Visit${t.areaLayanan?': '+esc(t.areaLayanan):''}`:'',t.mode.includes('Online')?`<i data-lucide="globe" class="w-3.5 h-3.5 inline -mt-0.5"></i> Online (semua wilayah)`:''].filter(Boolean).join('<br>');
+const area=t=>`<div class="space-y-2 text-sm text-gray-300">${t.mode.includes('Home Visit')?`<p><b>Home Visit:</b> ${esc(t.areaLayanan||t.kecamatan+', '+kab(t))}</p>`:''}${t.mode.includes('Online')?'<p><b>Online:</b> tersedia untuk semua wilayah</p>':''}</div>`;
 const SEED=[
 SD(1,'Rizky Pratama','S1 Pendidikan Matematika, UNNES','Matematika SMP & SMA',['SMP','SMA/UTBK'],['Matematika'],HV,'Purwokerto Timur',85000,5,['Senin 16:00','Rabu 16:00','Sabtu 09:00'],'6281234567001','Mengajar dengan metode konsep dulu, latihan kemudian. Sabar dan fokus pada pemahaman.'),
 SD(2,'Nadia Putri','S1 Sastra Inggris, UGM','Speaking, TOEFL & English for Kids',['SD','SMP','SMA/UTBK','Umum'],['Bahasa Inggris'],['Online'],'Purwokerto Selatan',100000,4,['Selasa 19:00','Kamis 19:00','Minggu 10:00'],'6281234567002','Skor TOEFL 590. Kelas interaktif dengan materi percakapan sehari-hari.'),
@@ -89,6 +93,8 @@ SD(4,'Siti Aminah, S.Pd.SD','S1 PGSD, UMP','Calistung, Membaca & Pendampingan SD
 SD(5,'Dimas Aryo','S1 Informatika, Telkom University','Pemrograman Dasar (Python & Web)',['SMA/UTBK','Umum'],['Pemrograman Dasar'],['Online'],'Purwokerto Timur',110000,3,['Selasa 20:00','Kamis 20:00','Sabtu 13:00'],'6281234567005','Software engineer. Belajar lewat proyek kecil, dari logika dasar sampai web sederhana.'),
 SD(6,'Ustadzah Laila','S1 Bahasa Arab, UIN Saizu','Mengaji (Tahsin) & Bahasa Arab',['SD','SMP','Umum'],['Mengaji','Bahasa Arab'],HV,'Purwokerto Selatan',70000,7,['Senin 18:30','Rabu 18:30','Jumat 15:30'],'6281234567006','Metode Iqra dan tahsin dengan sabar, cocok untuk anak maupun dewasa.'),
 SD(7,'Anisa Rahma, S.Pd','S1 PG-PAUD, UNNES','Calistung & Membaca Lancar (metode fonik)',['PAUD/TK','SD'],['Calistung','Membaca'],HV,'Purwokerto Utara',65000,4,['Selasa 15:30','Kamis 15:30','Sabtu 09:00'],'6281234567007','Belajar membaca, menulis, dan berhitung lewat permainan dan kartu huruf. Cocok untuk persiapan masuk SD.')];
+Object.assign(SEED[1].pub,{kabupaten:'Cilacap',kecamatan:'Cilacap Tengah'});Object.assign(SEED[4].pub,{kabupaten:'Purbalingga',kecamatan:'Purbalingga'});Object.assign(SEED[5].pub,{kabupaten:'Kebumen',kecamatan:'Kebumen'});
+SEED.forEach(s=>{if(s.pub.mode.includes('Home Visit'))s.pub.areaLayanan=s.pub.kecamatan+' dan sekitarnya, maksimal 10 km'});
 $('#seed').onclick=()=>{if(ME.role!='admin'||!confirm('Tulis 7 guru contoh ke Firestore?'))return;const w=writeBatch(db);SEED.forEach(({id,wa,pub})=>{w.set(doc(db,'tutors',String(id)),pub,{merge:true});w.set(doc(db,'tutorPrivate',String(id)),{whatsapp:wa})});w.commit().then(()=>toast('Data contoh dipublikasikan.')).catch(fail)};
 
 onSnapshot(collection(db,'tutors'),s=>{
@@ -136,24 +142,25 @@ function render(){
 function cari(){
  const u=a=>[...new Set(a)].sort(),sel=(k,l,o)=>`<select name="${k}" aria-label="${l}" class="inp" onchange="F.${k}=this.value;grid()"><option value="">${l}</option>${o.map(x=>`<option ${F[k]==x?'selected':''}>${x}</option>`).join('')}</select>`;
  return `<section class="text-center py-8"><h1 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight">Temukan guru les privat<br><span class="bg-gradient-to-r from-blue-400 to-violet-400 bg-clip-text text-transparent">yang tepat untuk anak Anda</span></h1>
- <p class="text-gray-400 mt-3 max-w-xl mx-auto">Direktori guru terverifikasi di Purwokerto. Lihat profil, bandingkan, dan hubungi langsung.</p>
+ <p class="text-gray-400 mt-3 max-w-xl mx-auto">Direktori guru terverifikasi di Banyumas Raya (Barlingmascakeb). Lihat profil, bandingkan, dan hubungi langsung.</p>
  <div class="flex justify-center gap-8 mt-6 text-sm"><div><b class="text-2xl text-white">${T.length}</b><br><span class="text-gray-400">Guru</span></div><div><b class="text-2xl text-white">${u(T.flatMap(t=>t.mapel)).length}</b><br><span class="text-gray-400">Mata pelajaran</span></div><div><b class="text-2xl text-white">100%</b><br><span class="text-gray-400">Terverifikasi</span></div></div></section>
- ${mitra()}<div class="card p-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4"><input name="q" aria-label="Cari guru" class="inp lg:col-span-2" placeholder="Cari nama, keahlian, atau mata pelajaran…" value="${esc(F.q)}" oninput="F.q=this.value;grid()">
- ${sel('jenjang','Semua Jenjang',['PAUD/TK','SD','SMP','SMA/UTBK','Umum'])}${sel('mapel','Semua Mapel',u(T.flatMap(t=>t.mapel)))}${sel('mode','Semua Mode',HV)}${sel('kec','Semua Lokasi',u(T.map(t=>t.kecamatan)))}
+ ${mitra()}<div class="card p-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4"><input name="q" aria-label="Cari guru" class="inp sm:col-span-2 lg:col-span-1" placeholder="Cari nama, keahlian, atau mata pelajaran…" value="${esc(F.q)}" oninput="F.q=this.value;grid()">
+ ${sel('jenjang','Semua Jenjang',['PAUD/TK','SD','SMP','SMA/UTBK','Umum'])}${sel('mapel','Semua Mapel',u(T.flatMap(t=>t.mapel)))}${sel('mode','Semua Mode',HV)}<select name="kab" aria-label="Kabupaten" class="inp" onchange="F.kab=this.value;F.kec='';rerender()"><option value="">Semua Kabupaten</option>${KAB.map(x=>`<option ${F.kab==x?'selected':''}>${x}</option>`).join('')}</select>${sel('kec','Semua Kecamatan',u(T.filter(t=>!F.kab||kab(t)==F.kab).map(t=>t.kecamatan)))}
  <select name="max" aria-label="Tarif maksimal" class="inp" onchange="F.max=this.value;grid()">${[['','Semua Tarif'],[70000,'≤ Rp70.000'],[90000,'≤ Rp90.000'],[110000,'≤ Rp110.000'],[150000,'≤ Rp150.000']].map(([v,l])=>`<option value="${v}" ${F.max==v?'selected':''}>${l}</option>`).join('')}</select>
  <select name="sort" aria-label="Urutkan" class="inp" onchange="F.sort=this.value;grid()">${[['exp','Paling berpengalaman'],['rt','Rating tertinggi'],['lo','Tarif terendah'],['hi','Tarif tertinggi']].map(([v,l])=>`<option value="${v}" ${F.sort==v?'selected':''}>${l}</option>`).join('')}</select></div>
- <p id="cnt" class="text-xs text-gray-400 mt-4 mb-2"></p><div id="grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>`;
+ <p class="text-[11px] text-gray-500 mt-3">Guru online dari semua wilayah ikut tampil. Pilih mode Home Visit untuk guru yang datang ke rumah.</p><p id="cnt" class="text-xs text-gray-400 mt-1 mb-2"></p><div id="grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>`;
 }
-W.F=F;
+W.F=F;W.rerender=()=>render();
 W.grid=function(){
  const g=$('#grid');if(!g)return;const q=F.q.toLowerCase();
- const r=T.filter(t=>(!q||(t.nama+t.spesialisasi+t.mapel.join(' ')).toLowerCase().includes(q))&&(!F.jenjang||t.jenjang.includes(F.jenjang))&&(!F.mapel||t.mapel.includes(F.mapel))&&(!F.mode||t.mode.includes(F.mode))&&(!F.kec||t.kecamatan==F.kec)&&(!F.max||t.tarifPerSesi<=+F.max))
+ const r=T.filter(t=>(!q||(t.nama+t.spesialisasi+t.mapel.join(' ')+t.kecamatan+kab(t)+(t.areaLayanan||'')).toLowerCase().includes(q))&&(!F.jenjang||t.jenjang.includes(F.jenjang))&&(!F.mapel||t.mapel.includes(F.mapel))&&(!F.mode||t.mode.includes(F.mode))&&inArea(t)&&(!F.max||t.tarifPerSesi<=+F.max))
  .sort((a,b)=>F.sort=='rt'?((rate(b.id)||{avg:0}).avg-(rate(a.id)||{avg:0}).avg):F.sort=='lo'?a.tarifPerSesi-b.tarifPerSesi:F.sort=='hi'?b.tarifPerSesi-a.tarifPerSesi:(b.pengalaman||0)-(a.pengalaman||0));
  $('#cnt').textContent=r.length+' guru ditemukan';
  g.innerHTML=r.length?r.map(t=>`<a href="#/guru/${t.id}" class="card overflow-hidden block hover:border-blue-400/40 hover:-translate-y-0.5 transition">
   <div class="h-16" style="${banner(t)}"></div><div class="px-4 pb-4 -mt-8">${avatar(t)}
   <h3 class="font-bold mt-2 leading-tight">${esc(t.nama)} ${t.verified?ver:''}</h3><p class="text-sm text-gray-300 leading-snug">${esc(t.spesialisasi)}</p><p class="text-xs text-gray-500 mt-1">${esc(t.pendidikan)}</p>
-  <p class="text-xs text-gray-400 mt-2 flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i>${esc(t.kecamatan)} · ${t.pengalaman||0} th pengalaman${rt(t.id)}</p>
+  <p class="text-xs text-gray-400 mt-2 flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i>${esc(t.kecamatan)}, ${esc(kab(t))} · ${t.pengalaman||0} th pengalaman${rt(t.id)}</p>
+  <p class="text-xs text-gray-400 mt-1 line-clamp-3">${modeTxt(t)}</p>
   <div class="flex flex-wrap gap-1 mt-3">${t.mapel.slice(0,3).map(m=>`<span class="chip">${esc(m)}</span>`).join('')}</div>
   <div class="flex justify-between items-center mt-3 text-sm"><span><b>${rp(t.tarifPerSesi)}</b><span class="text-xs text-gray-500">/sesi</span></span><span class="text-xs ${t.available?'text-emerald-400':'text-gray-500'}">● ${t.available?'Terbuka untuk murid':'Belum menerima murid'}</span></div></div></a>`).join(''):'<p class="col-span-full text-center text-gray-400 py-10">Tidak ada guru yang cocok. Coba ubah filter.</p>';
  ic();
@@ -168,15 +175,16 @@ function profil(id){
  return `<a href="#/" class="text-sm text-gray-400 hover:text-white">← Kembali ke pencarian</a><div class="grid gap-4 lg:grid-cols-3 mt-3"><div class="lg:col-span-2">
  <div class="card overflow-hidden"><div class="h-28 sm:h-36" style="${banner(t)}"></div><div class="px-5 pb-5 -mt-12">${avatar(t,'w-24 h-24 text-3xl')}
   <h1 class="text-2xl font-extrabold mt-2">${esc(t.nama)} ${t.verified?ver:''}</h1><p class="text-gray-300">${esc(t.spesialisasi)}</p>${rate(t.id)?`<p class="text-sm mt-1">${rt(t.id).slice(3)}</p>`:''}
-  <p class="text-sm text-gray-400 mt-1">${esc(t.pendidikan)} · ${esc(t.kecamatan)}</p>
+  <p class="text-sm text-gray-400 mt-1">${esc(t.pendidikan)} · ${esc(t.kecamatan)}, ${esc(kab(t))}</p>
   <div class="flex flex-wrap gap-2 mt-4">${cta}<button class="btn2" onclick="salin()"><i data-lucide="share-2" class="w-4 h-4"></i>Bagikan</button></div>
   ${U?'':'<p class="text-xs text-gray-500 mt-2">Kontak WhatsApp hanya terlihat oleh pengguna yang sudah masuk, untuk menjaga privasi guru.</p>'}</div></div>
  ${sec('Tentang',`<p class="text-sm text-gray-300 whitespace-pre-line">${esc(t.tentang)}</p>`)}
  ${sec('Keahlian',`<div class="flex flex-wrap gap-1.5">${ch(t.mapel)}</div><p class="text-xs text-gray-500 mt-3 mb-1">Jenjang</p><div class="flex flex-wrap gap-1.5">${ch(t.jenjang)}</div>`)}
+ ${sec('Area layanan',area(t))}
  ${sec('Ketersediaan jadwal',t.jadwalTersedia.length?`<div class="flex flex-wrap gap-1.5">${t.jadwalTersedia.map(j=>`<span class="chip !text-emerald-300 !bg-emerald-400/10 !border-emerald-400/30">${esc(j)}</span>`).join('')}</div><p class="text-xs text-gray-500 mt-2">Jadwal dapat dinegosiasikan langsung dengan guru.</p>`:'<p class="text-sm text-gray-500">Belum ada slot.</p>')}
  ${reviews(t)}</div>
  <aside><div class="card p-5 lg:sticky lg:top-20"><p class="text-xs text-gray-500">Tarif per sesi</p><p class="text-2xl font-extrabold">${rp(t.tarifPerSesi)}</p>
-  <dl class="text-sm mt-4 space-y-3"><div class="flex justify-between"><dt class="text-gray-400">Pengalaman</dt><dd>${t.pengalaman||0} tahun</dd></div><div class="flex justify-between"><dt class="text-gray-400">Mode</dt><dd>${esc(t.mode.join(' · '))}</dd></div><div class="flex justify-between"><dt class="text-gray-400">Lokasi</dt><dd>${esc(t.kecamatan)}</dd></div>
+  <dl class="text-sm mt-4 space-y-3"><div class="flex justify-between"><dt class="text-gray-400">Pengalaman</dt><dd>${t.pengalaman||0} tahun</dd></div><div class="flex justify-between"><dt class="text-gray-400">Mode</dt><dd>${esc(t.mode.join(' · '))}</dd></div><div class="flex justify-between"><dt class="text-gray-400">Lokasi</dt><dd class="text-right">${esc(t.kecamatan)}, ${esc(kab(t))}</dd></div>
   <div class="flex justify-between"><dt class="text-gray-400">Status</dt><dd class="${t.available?'text-emerald-400':'text-gray-500'}">${t.available?'Terbuka untuk murid':'Belum menerima murid'}</dd></div></dl>
   <p class="text-xs text-gray-500 mt-4">Tarif dan jadwal disepakati langsung antara Anda dan guru. PrivatKu tidak memproses pembayaran.</p></div></aside></div>`;
 }
@@ -185,13 +193,14 @@ function profil(id){
 const JJ=['PAUD/TK','SD','SMP','SMA/UTBK','Umum'];
 const cb=(n,a,s=[])=>a.map(x=>`<label class="flex items-center gap-1.5 text-sm"><input type="checkbox" name="${n}" value="${x}" ${s.includes(x)?'checked':''} class="accent-blue-500">${x}</label>`).join('');
 const fld=(l,n,x='',c='',v='')=>`<div class="${c}"><label class="lbl">${l}</label><input name="${n}" required class="inp" value="${esc(v)}" ${x}></div>`;
-const vals=f=>{const v=n=>f[n].value.trim(),ck=n=>[...f.querySelectorAll(`[name=${n}]:checked`)].map(x=>x.value),L=n=>v(n).split(',').map(s=>s.trim()).filter(Boolean);return {spesialisasi:v('spes'),jenjang:ck('jenjang'),mode:ck('mode'),mapel:L('mapel'),kecamatan:v('kec'),tarifPerSesi:+v('tarif'),pengalaman:+v('exp'),jadwalTersedia:L('jadwal'),tentang:v('tentang'),_wa:v('wa')}};
-const ok=d=>d.jenjang.length&&d.mode.length&&d.jadwalTersedia.length&&d.mapel.length?(/^62\d{8,13}$/.test(d._wa)||(toast('Format WhatsApp: 62812xxxxxxx'),0)):(toast('Lengkapi jenjang, mode, mapel, dan jadwal.'),0);
+const vals=f=>{const v=n=>f[n].value.trim(),ck=n=>[...f.querySelectorAll(`[name=${n}]:checked`)].map(x=>x.value),L=n=>v(n).split(',').map(s=>s.trim()).filter(Boolean);return {spesialisasi:v('spes'),jenjang:ck('jenjang'),mode:ck('mode'),mapel:L('mapel'),kecamatan:v('kec'),kabupaten:v('kab'),areaLayanan:v('area'),tarifPerSesi:+v('tarif'),pengalaman:+v('exp'),jadwalTersedia:L('jadwal'),tentang:v('tentang'),_wa:v('wa')}};
+const ok=d=>!(d.jenjang.length&&d.mode.length&&d.jadwalTersedia.length&&d.mapel.length)?(toast('Lengkapi jenjang, mode, mapel, dan jadwal.'),0):d.mode.includes('Home Visit')&&!d.areaLayanan?(toast('Isi area layanan untuk Home Visit.'),0):/^62\d{8,13}$/.test(d._wa)||(toast('Format WhatsApp: 62812xxxxxxx'),0);
 const common=(p={},w='')=>`${fld('Spesialisasi / headline','spes','placeholder="Matematika SMP & SMA"','sm:col-span-2',p.spesialisasi)}
  <div><label class="lbl">Jenjang</label><div class="flex flex-wrap gap-3">${cb('jenjang',JJ,p.jenjang)}</div></div><div><label class="lbl">Mode mengajar</label><div class="flex gap-3">${cb('mode',HV,p.mode)}</div></div>
- ${fld('Mata pelajaran (pisahkan koma)','mapel','','',(p.mapel||[]).join(', '))}${fld('Kecamatan','kec','','',p.kecamatan)}
+ ${fld('Mata pelajaran (pisahkan koma)','mapel','','',(p.mapel||[]).join(', '))}<div><label class="lbl">Kabupaten</label><select name="kab" required class="inp">${KAB.map(x=>`<option ${(p.kabupaten||'Banyumas')==x?'selected':''}>${x}</option>`).join('')}</select></div>${fld('Kecamatan','kec','','',p.kecamatan)}
  ${fld('Tarif per sesi (Rp)','tarif','type="number" min="20000" step="5000"','',p.tarifPerSesi)}${fld('Pengalaman (tahun)','exp','type="number" min="0"','',p.pengalaman)}
  ${fld('WhatsApp (format 62…)','wa','placeholder="6281234567890"','',w)}${fld('Slot jadwal (pisahkan koma)','jadwal','placeholder="Senin 16:00, Rabu 16:00"','',(p.jadwalTersedia||[]).join(', '))}
+ <div class="sm:col-span-2"><label class="lbl">Area layanan Home Visit (wajib jika memilih Home Visit)</label><input name="area" maxlength="140" class="inp" placeholder="Contoh: Purwokerto dan sekitarnya, maksimal 10 km" value="${esc(p.areaLayanan||'')}"></div>
  <div class="sm:col-span-2"><label class="lbl">Tentang &amp; pengalaman mengajar</label><textarea name="tentang" required class="inp" rows="4">${esc(p.tentang||'')}</textarea></div>`;
 const shrink=f=>new Promise((o,n)=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,1000/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);o(c.toDataURL('image/jpeg',.7))};i.onerror=n;i.src=r.result};r.onerror=n;r.readAsDataURL(f)});
 
@@ -230,7 +239,7 @@ function adminV(){
  if(ME.role!='admin')return box('Khusus admin.');
  const L=[...APPS].sort((a,b)=>(a.status=='pending'?0:1)-(b.status=='pending'?0:1)||b.createdAt-a.createdAt),lb={pending:'Perlu ditinjau',approved:'Terverifikasi',rejected:'Ditolak'};
  return fotoAdmin()+sponsorAdmin()+`<h2 class="text-2xl font-bold mb-4">Admin: Verifikasi Guru</h2>`+(L.length?L.map(a=>`<div class="card p-4 mb-3 text-sm"><div class="flex justify-between gap-2"><b>${esc(a.nama)}</b><span class="chip">${lb[a.status]}</span></div>
- <p class="text-xs text-gray-400 mt-1">${esc(a.email)} · +${esc(a.whatsapp)}<br>${esc(a.pendidikan)} · ${esc(a.spesialisasi)} · ${a.pengalaman||0} th<br>${esc(a.jenjang.join(', '))} · ${esc(a.mapel.join(', '))} · ${esc(a.mode.join(', '))} · ${esc(a.kecamatan)} · ${rp(a.tarifPerSesi)}<br>Jadwal: ${esc(a.jadwalTersedia.join(', '))}<br>${esc(a.tentang)}${a.alasan?'<br>Alasan: '+esc(a.alasan):''}</p>
+ <p class="text-xs text-gray-400 mt-1">${esc(a.email)} · +${esc(a.whatsapp)}<br>${esc(a.pendidikan)} · ${esc(a.spesialisasi)} · ${a.pengalaman||0} th<br>${esc(a.jenjang.join(', '))} · ${esc(a.mapel.join(', '))} · ${esc(a.mode.join(', '))} · ${esc(a.kecamatan)}, ${esc(a.kabupaten||'Banyumas')} · ${rp(a.tarifPerSesi)}<br>Area: ${esc(a.areaLayanan||'-')}<br>Jadwal: ${esc(a.jadwalTersedia.join(', '))}<br>${esc(a.tentang)}${a.alasan?'<br>Alasan: '+esc(a.alasan):''}</p>
  ${a.status=='pending'?`<div class="flex flex-wrap gap-2 mt-3"><button class="btn2" onclick="lihatDok('${a.uid}')">Lihat Dokumen</button><button class="btn" onclick="setujui('${a.uid}')">Setujui &amp; Verifikasi</button><button class="btn2" onclick="tolakGuru('${a.uid}')">Tolak</button></div>`:''}</div>`).join(''):'<p class="text-sm text-gray-400">Belum ada pendaftaran guru.</p>');
 }
 W.lihatDok=async uid=>{try{const [k,i]=await Promise.all(['ktp','ijazah'].map(n=>getDoc(doc(db,'tutorApplications',uid,'files',n))));if(!k.exists()||!i.exists())return toast('Dokumen sudah dihapus.');
@@ -330,10 +339,10 @@ function tentang(){
  const panel=(h,b)=>`<div class="card p-5"><h3 class="font-semibold mb-3 text-sm">${h}</h3>${b}</div>`;
  const mail=/@/.test(KONTAK)?`<a class="underline text-blue-300" href="mailto:${KONTAK}">${KONTAK}</a>`:`<b>${KONTAK}</b>`;
  return `<section class="max-w-4xl mx-auto"><div class="text-center py-6"><h1 class="text-3xl sm:text-4xl font-extrabold">Tentang <span class="text-blue-400">PrivatKu</span></h1>
- <p class="text-gray-400 mt-3 max-w-2xl mx-auto">PrivatKu adalah direktori guru les privat terverifikasi di Purwokerto. Setiap guru melewati pemeriksaan identitas dan pendidikan sebelum profilnya tampil, sehingga orang tua bisa membandingkan dan menghubungi guru secara langsung.</p>
+ <p class="text-gray-400 mt-3 max-w-2xl mx-auto">PrivatKu adalah direktori guru les privat terverifikasi di Banyumas Raya (Banjarnegara, Purbalingga, Banyumas, Cilacap, Kebumen). Setiap guru melewati pemeriksaan identitas dan pendidikan sebelum profilnya tampil, sehingga orang tua bisa membandingkan dan menghubungi guru secara langsung.</p>
  <button class="btn2 mt-4 noprint" onclick="print()"><i data-lucide="printer" class="w-4 h-4"></i>Cetak / Simpan PDF</button></div>
  <div class="grid gap-3 grid-cols-2 sm:grid-cols-3">${stat(T.filter(t=>t.verified).length,'Guru terverifikasi')}${stat(new Set(T.flatMap(t=>t.mapel)).size,'Mata pelajaran')}${stat(new Set(T.map(t=>t.kecamatan)).size,'Kecamatan terjangkau')}${stat(all.length,'Ulasan pengguna')}${stat(avg==='–'?avg:'★ '+avg,'Rata-rata rating')}${stat(rp(tarif),'Rata-rata tarif/sesi')}</div>
- <div class="grid gap-4 sm:grid-cols-2 mt-4">${panel('Guru per jenjang',bars(cnt(T.flatMap(t=>t.jenjang))))}${panel('Mode mengajar',bars(cnt(T.flatMap(t=>t.mode))))}${panel('Mata pelajaran terbanyak',bars(cnt(T.flatMap(t=>t.mapel)).slice(0,8)))}${panel('Guru per kecamatan',bars(cnt(T.map(t=>t.kecamatan))))}</div>
+ <div class="grid gap-4 sm:grid-cols-2 mt-4">${panel('Guru per jenjang',bars(cnt(T.flatMap(t=>t.jenjang))))}${panel('Mode mengajar',bars(cnt(T.flatMap(t=>t.mode))))}${panel('Mata pelajaran terbanyak',bars(cnt(T.flatMap(t=>t.mapel)).slice(0,8)))}${panel('Guru per kabupaten',bars(cnt(T.map(t=>kab(t)))))}${panel('Guru per kecamatan',bars(cnt(T.map(t=>t.kecamatan)).slice(0,8)))}</div>
  <p class="text-xs text-gray-500 mt-3">Rata-rata pengalaman guru: ${exp} tahun. Data dihitung langsung dari profil terverifikasi · diperbarui ${new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}.</p>
  ${ME.role=='admin'&&STA?`<div class="mt-4">${panel('Data internal (hanya terlihat admin)',`<p class="text-sm text-gray-300">Total profil dilihat: <b>${STA.views}</b> · Total klik “Hubungi”: <b>${STA.contacts}</b></p>`)}</div>`:''}
  <div class="card p-5 mt-4"><h3 class="font-semibold mb-1">Kerja sama &amp; sponsor</h3><p class="text-sm text-gray-300">Bimbel, penerbit, toko buku, dan institusi pendidikan dapat tampil sebagai Mitra PrivatKu di beranda. Hubungi ${mail} untuk informasi dan penawaran.</p></div></section>`;
