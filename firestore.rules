@@ -7,7 +7,8 @@ service cloud.firestore {
 
     match /users/{u} {
       allow read: if request.auth != null && (request.auth.uid == u || admin());
-      allow create: if request.auth != null && request.auth.uid == u && request.resource.data.role == 'wali';
+      allow create: if request.auth != null && request.auth.uid == u && request.resource.data.role == 'wali'
+        && request.resource.data.keys().hasOnly(['role','nama','email']);
       allow update: if admin();
     }
 
@@ -25,13 +26,15 @@ service cloud.firestore {
         allow delete: if request.auth != null && (request.auth.uid == u || admin());
       }
       allow update: if admin() || (request.auth != null && me().tutorId == int(t)
-        && keys().hasOnly(['spesialisasi','tentang','jenjang','mapel','mode','kecamatan','kabupaten','areaLayanan','tarifPerSesi','jadwalTersedia','available','pengalaman']));
+        && keys().hasOnly(['spesialisasi','tentang','jenjang','mapel','mode','kecamatan','kabupaten','areaLayanan','tarifPerSesi','jadwalTersedia','available','pengalaman'])
+        && request.resource.data.tentang.size() <= 2000 && request.resource.data.tarifPerSesi is number
+        && request.resource.data.tarifPerSesi >= 0 && request.resource.data.tarifPerSesi <= 10000000);
     }
 
     // Statistik profil: pengunjung hanya boleh menambah 1 (views atau contacts). Hanya guru terkait & admin yang bisa membaca.
     match /tutorStats/{t} {
       allow read: if request.auth != null && (admin() || me().tutorId == int(t));
-      allow create: if request.resource.data.keys().hasOnly(['views','contacts'])
+      allow create: if exists(/databases/$(d)/documents/tutors/$(t)) && request.resource.data.keys().hasOnly(['views','contacts'])
         && request.resource.data.views <= 1 && request.resource.data.contacts <= 1;
       allow update: if request.resource.data.keys().hasOnly(['views','contacts']) && (
         (request.resource.data.views == resource.data.views + 1 && request.resource.data.contacts == resource.data.contacts)
@@ -51,7 +54,7 @@ service cloud.firestore {
     match /tutorPhotoRequests/{t} {
       allow read: if request.auth != null && (admin() || me().tutorId == int(t));
       allow create, update: if request.auth != null && me().tutorId == int(t) && request.resource.data.status == 'pending'
-        && request.resource.data.ownerUid == request.auth.uid && request.resource.data.data.size() < 200000;
+        && request.resource.data.ownerUid == request.auth.uid && request.resource.data.data.size() < 200000 && request.resource.data.data.matches('data:image/jpeg;base64,.*');
       allow update, delete: if admin();
     }
 
@@ -70,7 +73,7 @@ service cloud.firestore {
       match /files/{k} {
         allow read: if request.auth != null && (request.auth.uid == u || admin());
         allow delete: if admin();
-        allow write: if request.auth != null && request.auth.uid == u && request.resource.data.data.size() < 900000
+        allow write: if request.auth != null && request.auth.uid == u && request.resource.data.data.size() < 900000 && request.resource.data.data.matches('data:image/jpeg;base64,.*')
           && get(/databases/$(d)/documents/tutorApplications/$(u)).data.status == 'pending';
       }
     }
