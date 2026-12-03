@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
-    "build": "rm -rf dist && mkdir -p dist && cp index.html _headers dist/ && tailwindcss -i ./input.css -o ./dist/styles.css --minify",
+    "build": "rm -rf dist && mkdir -p dist && cp index.html _headers sw.js manifest.webmanifest *.png dist/ && tailwindcss -i ./input.css -o ./dist/styles.css --minify",
     "dev": "tailwindcss -i ./input.css -o ./styles.css --watch"
   },
   "devDependencies": {
