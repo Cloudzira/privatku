@@ -58,32 +58,44 @@ html[data-theme=light]{color-scheme:light}
 [data-theme=light] .text-blue-300,[data-theme=light] .text-blue-400{color:#2563eb}[data-theme=light] .text-red-300{color:#dc2626}
 [data-theme=light] .\!text-emerald-300{color:#047857!important}
 [data-theme=light] .fl:hover{color:#2563eb}
+:root{--tb:58px}
+#tabbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:30;padding-bottom:env(safe-area-inset-bottom,0px);background:rgba(10,13,20,.96);border-top:1px solid rgba(255,255,255,.1);backdrop-filter:blur(10px)}
+.tb{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:var(--tb);font-size:.66rem;font-weight:600;color:#9ca3af;background:none}
+.tb.on{color:#8ab4ff}
+.tb em{position:absolute;top:6px;left:calc(50% + 6px);font-style:normal;font-size:9px;line-height:14px;min-width:14px;text-align:center;background:#8b5cf6;color:#fff;border-radius:99px;padding:0 4px}
+.stickycta{display:none;position:fixed;left:0;right:0;bottom:calc(var(--tb) + env(safe-area-inset-bottom,0px));z-index:25;align-items:center;justify-content:space-between;gap:.75rem;padding:.6rem 1rem;background:rgba(10,13,20,.96);border-top:1px solid rgba(255,255,255,.1);backdrop-filter:blur(10px)}
+@media(max-width:767px){#tabbar,.stickycta{display:flex}#auth{display:none}}
+.btn2.hidden,.btn.hidden{display:none}
+@media(max-width:767px){body{padding-bottom:calc(var(--tb) + env(safe-area-inset-bottom,0px))}.inp{font-size:16px}.btn,.btn2{min-height:44px}.sheet{border-bottom-left-radius:0;border-bottom-right-radius:0;padding-bottom:calc(1.25rem + env(safe-area-inset-bottom,0px))}}
+[data-theme=light] #tabbar,[data-theme=light] .stickycta{background:rgba(255,255,255,.96);border-color:rgba(15,23,42,.1)}
+[data-theme=light] .tb{color:#6b7280}[data-theme=light] .tb.on{color:#2563eb}
 @media print{body{background:#fff}*{color:#111!important;border-color:#ccc!important}.card{background:#fff!important}header,footer,.noprint{display:none!important}}
 </style>
 </head>
 <body>
 <header class="hdr sticky top-0 z-30 border-b border-white/10 backdrop-blur" style="padding-top:env(safe-area-inset-top,0px)">
- <div class="max-w-6xl mx-auto px-4 py-3 flex items-center gap-3 justify-between">
+ <div class="max-w-6xl mx-auto px-4 py-2.5 md:py-3 flex items-center gap-3 justify-between">
   <a href="#/" class="flex items-center gap-2 shrink-0"><span class="w-8 h-8 rounded-lg flex items-center justify-center bg-gradient-to-br from-blue-500 to-violet-500"><i data-lucide="graduation-cap" class="w-5 h-5 text-white"></i></span><span class="text-lg font-extrabold">Privat<span class="text-blue-400">Ku</span></span></a>
-  <nav id="nav" class="flex gap-1 overflow-x-auto"></nav>
+  <nav id="nav" class="hidden md:flex gap-1"></nav>
   <div class="flex items-center gap-2 shrink-0"><button id="theme" class="btn2 !p-2" aria-label="Ganti tema terang/gelap"></button><button id="auth" class="btn shrink-0 !py-1.5">Masuk</button></div>
  </div>
 </header>
-<main id="app" class="max-w-6xl mx-auto px-4 py-6"></main>
+<main id="app" class="max-w-6xl mx-auto px-4 py-4 md:py-6"></main>
 <footer class="border-t border-white/10 mt-12 text-sm text-gray-400">
- <div class="max-w-6xl mx-auto px-4 py-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-  <div><a href="#/" class="flex items-center gap-2 mb-3"><span class="w-8 h-8 rounded-lg flex items-center justify-center bg-gradient-to-br from-blue-500 to-violet-500"><i data-lucide="graduation-cap" class="w-5 h-5 text-white"></i></span><span class="text-lg font-extrabold">Privat<span class="text-blue-400">Ku</span></span></a>
+ <div class="max-w-6xl mx-auto px-4 py-8 md:py-10 grid grid-cols-2 gap-6 md:gap-8 lg:grid-cols-4">
+  <div class="col-span-2 lg:col-span-1"><a href="#/" class="flex items-center gap-2 mb-3"><span class="w-8 h-8 rounded-lg flex items-center justify-center bg-gradient-to-br from-blue-500 to-violet-500"><i data-lucide="graduation-cap" class="w-5 h-5 text-white"></i></span><span class="text-lg font-extrabold">Privat<span class="text-blue-400">Ku</span></span></a>
    <p class="text-xs leading-relaxed">Direktori guru les privat terverifikasi di Banyumas Raya (Barlingmascakeb).</p></div>
   <div><h4 class="font-semibold text-gray-300 mb-3">Jelajahi</h4><ul class="space-y-2"><li><a class="fl" href="#/">Cari Guru</a></li><li><a class="fl" href="#/daftar">Daftar Jadi Guru</a></li><li><a class="fl" href="#/tentang">Tentang PrivatKu</a></li></ul></div>
   <div><h4 class="font-semibold text-gray-300 mb-3">Informasi</h4><ul class="space-y-2"><li><a class="fl" href="#/privasi">Kebijakan Privasi</a></li><li><a class="fl" href="#/syarat">Syarat &amp; Ketentuan</a></li></ul></div>
-  <div><h4 class="font-semibold text-gray-300 mb-3">Kontak &amp; Wilayah</h4><p class="text-xs leading-relaxed">Email: awanproject54@gmail.com <br>Melayani Banjarnegara, Purbalingga, Banyumas, Cilacap, dan Kebumen.</p>
+  <div class="col-span-2 lg:col-span-1"><h4 class="font-semibold text-gray-300 mb-3">Kontak &amp; Wilayah</h4><p class="text-xs leading-relaxed">Email: awanproject54@gmail.com <br>Melayani Banjarnegara, Purbalingga, Banyumas, Cilacap, dan Kebumen.</p>
    <button id="install" class="hidden btn2 !text-xs mt-3">Pasang Aplikasi</button><p id="ios" class="hidden text-xs mt-3">Di iPhone/iPad: ketuk <b>Bagikan</b>, lalu <b>Tambahkan ke Layar Utama</b>.</p></div>
  </div>
  <div class="border-t border-white/10"><div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap justify-between gap-2 text-xs"><span>© 2026 PrivatKu. Seluruh hak cipta dilindungi.</span><span>Crafted with <span class="text-pink-400">♥</span> by <a class="fl underline" href="https://kurniapedia.my.id" target="_blank" rel="noopener">Kurniapedia</a> 2026</span></div></div>
  <div class="text-center pb-4"><button id="seed" class="hidden text-xs underline text-gray-500">Seed data guru (admin)</button></div>
 </footer>
-<div id="modal" class="fixed inset-0 z-40 hidden items-center justify-center p-3 bg-black/70 overflow-y-auto"></div>
-<div id="toast" class="fixed right-4 z-50 space-y-2" style="top:calc(env(safe-area-inset-top,0px) + 1rem)"></div>
+<nav id="tabbar" class="md:hidden" aria-label="Navigasi utama"></nav>
+<div id="modal" class="fixed inset-0 z-40 hidden items-end md:items-center justify-center md:p-3 bg-black/70 overflow-y-auto"></div>
+<div id="toast" class="fixed left-4 right-4 sm:left-auto sm:w-80 z-50 space-y-2" style="top:calc(env(safe-area-inset-top,0px) + 1rem)"></div>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -96,6 +108,7 @@ if(APPCHECK_KEY)initializeAppCheck(app,{provider:new ReCaptchaEnterpriseProvider
 const auth=getAuth(app),db=getFirestore(app);
 const $=s=>document.querySelector(s);
 const ICONS={"graduation-cap": "<path d=\"M22 10v6M2 10l10-5 10 5-10 5z\"/><path d=\"M6 12v5c3 3 9 3 12 0v-5\"/>", "badge-check": "<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\"/><path d=\"m9 12 2 2 4-4\"/>", "map-pin": "<path d=\"M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>", "message-circle": "<path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\"/>", "share-2": "<circle cx=\"18\" cy=\"5\" r=\"3\"/><circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"19\" r=\"3\"/><path d=\"m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98\"/>", "x": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>", "home": "<path d=\"m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><path d=\"M9 22V12h6v10\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/><path d=\"M2 12h20\"/>", "printer": "<path d=\"M6 9V2h12v7\"/><path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/><rect width=\"12\" height=\"8\" x=\"6\" y=\"14\"/>", "instagram": "<rect width=\"20\" height=\"20\" x=\"2\" y=\"2\" rx=\"5\" ry=\"5\"/><path d=\"M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z\"/><path d=\"M17.5 6.5h.01\"/>", "music-2": "<circle cx=\"8\" cy=\"18\" r=\"4\"/><path d=\"M12 18V2l7 4\"/>", "youtube": "<path d=\"M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17\"/><path d=\"m10 15 5-3-5-3z\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41\"/>", "moon": "<path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/>"};
+Object.assign(ICONS,{'search':'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>','info':'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>','user':'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>','user-plus':'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>','log-in':'<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/>','log-out':'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>','sliders-horizontal':'<path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/>','shield-check':'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>'});
 const ic=()=>document.querySelectorAll('i[data-lucide]').forEach(e=>{const p=ICONS[e.dataset.lucide];if(p)e.outerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${e.getAttribute('class')||''}" aria-hidden="true">${p}</svg>`});
 const rp=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -178,9 +191,16 @@ addEventListener('hashchange',()=>{render();scrollTo(0,0)});
 function nav(){
  const p=R()[0],a=(h,l,on)=>`<a href="#/${h}" class="nav ${on?'on':''}">${l}</a>`,n=APPS.filter(x=>x.status=='pending').length+PHS.filter(x=>x.status=='pending').length;
  $('#nav').innerHTML=a('','Cari Guru',p==''||p=='guru')+(!U||ME.role=='wali'?a('daftar','Jadi Guru',p=='daftar'):'')+(ME.role=='guru'?a('profil','Profil Saya',p=='profil'):'')+(ME.role=='admin'?a('admin','Admin'+(n?` <span class="badge">${n}</span>`:''),p=='admin'):'');
- $('#auth').textContent=U?'Keluar':'Masuk dengan Google';
+ $('#auth').textContent=U?'Keluar':'Masuk dengan Google';tabbar();
  $('#seed').classList.toggle('hidden',ME.role!='admin');
 }
+function tabbar(){
+ const p=R()[0],n=APPS.filter(x=>x.status=='pending').length+PHS.filter(x=>x.status=='pending').length;
+ const t=(h,i,l,on,b)=>`<a href="#/${h}" class="tb ${on?'on':''}"><i data-lucide="${i}" class="w-5 h-5"></i><span>${l}</span>${b?`<em>${b}</em>`:''}</a>`;
+ const x=ME.role=='admin'?t('admin','shield-check','Admin',p=='admin',n):ME.role=='guru'?t('profil','user','Profil',p=='profil'):t('daftar','user-plus','Jadi Guru',p=='daftar');
+ $('#tabbar').innerHTML=t('','search','Cari',p==''||p=='guru')+t('tentang','info','Tentang',p=='tentang')+x+`<button class="tb" onclick="akun()"><i data-lucide="${U?'log-out':'log-in'}" class="w-5 h-5"></i><span>${U?'Keluar':'Masuk'}</span></button>`;ic();
+}
+W.akun=()=>U?signOut(auth):login();
 function render(){
  nav();const [p,id]=R();
  const v={'':cari,guru:()=>profil(id),daftar,profil:editProfil,admin:adminV,tentang,privasi:()=>legal('privasi'),syarat:()=>legal('syarat')}[p]||cari;
@@ -190,15 +210,18 @@ function render(){
 /* ---------- cari guru ---------- */
 function cari(){
  const u=a=>[...new Set(a)].sort(),sel=(k,l,o)=>`<select name="${k}" aria-label="${l}" class="inp" onchange="F.${k}=this.value;grid()"><option value="">${l}</option>${o.map(x=>`<option ${F[k]==x?'selected':''}>${x}</option>`).join('')}</select>`;
- return `<section class="text-center py-8"><h1 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight">Temukan guru les privat<br><span class="bg-gradient-to-r from-blue-400 to-violet-400 bg-clip-text text-transparent">yang tepat untuk anak Anda</span></h1>
- <p class="text-gray-400 mt-3 max-w-xl mx-auto">Direktori guru terverifikasi di Banyumas Raya (Barlingmascakeb). Lihat profil, bandingkan, dan hubungi langsung.</p>
- <div class="flex justify-center gap-8 mt-6 text-sm"><div><b class="text-2xl">${T.length}</b><br><span class="text-gray-400">Guru</span></div><div><b class="text-2xl">${u(T.flatMap(t=>t.mapel)).length}</b><br><span class="text-gray-400">Mata pelajaran</span></div><div><b class="text-2xl">100%</b><br><span class="text-gray-400">Terverifikasi</span></div></div></section>
- ${mitra()}<div class="card p-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4"><input name="q" aria-label="Cari guru" class="inp sm:col-span-2 lg:col-span-1" placeholder="Cari nama, keahlian, atau mata pelajaran…" value="${esc(F.q)}" oninput="F.q=this.value;grid()">
- ${sel('jenjang','Semua Jenjang',['PAUD/TK','SD','SMP','SMA/UTBK','Umum'])}${sel('mapel','Semua Mapel',u(T.flatMap(t=>t.mapel)))}${sel('mode','Semua Mode',HV)}<select name="kab" aria-label="Kabupaten" class="inp" onchange="F.kab=this.value;F.kec='';rerender()"><option value="">Semua Kabupaten</option>${KAB.map(x=>`<option ${F.kab==x?'selected':''}>${x}</option>`).join('')}</select>${sel('kec','Semua Kecamatan',u(T.filter(t=>!F.kab||kab(t)==F.kab).map(t=>t.kecamatan)))}
+ const ctl=s=>`${sel('jenjang','Semua Jenjang',['PAUD/TK','SD','SMP','SMA/UTBK','Umum'])}${sel('mapel','Semua Mapel',u(T.flatMap(t=>t.mapel)))}${sel('mode','Semua Mode',HV)}<select name="kab" aria-label="Kabupaten" class="inp" onchange="F.kab=this.value;F.kec='';rerender()${s?';openFilter()':''}"><option value="">Semua Kabupaten</option>${KAB.map(x=>`<option ${F.kab==x?'selected':''}>${x}</option>`).join('')}</select>${sel('kec','Semua Kecamatan',u(T.filter(t=>!F.kab||kab(t)==F.kab).map(t=>t.kecamatan)))}
  <select name="max" aria-label="Tarif maksimal" class="inp" onchange="F.max=this.value;grid()">${[['','Semua Tarif'],[70000,'≤ Rp70.000'],[90000,'≤ Rp90.000'],[110000,'≤ Rp110.000'],[150000,'≤ Rp150.000']].map(([v,l])=>`<option value="${v}" ${F.max==v?'selected':''}>${l}</option>`).join('')}</select>
- <select name="sort" aria-label="Urutkan" class="inp" onchange="F.sort=this.value;grid()">${[['exp','Paling berpengalaman'],['rt','Rating tertinggi'],['lo','Tarif terendah'],['hi','Tarif tertinggi']].map(([v,l])=>`<option value="${v}" ${F.sort==v?'selected':''}>${l}</option>`).join('')}</select></div>
+ <select name="sort" aria-label="Urutkan" class="inp" onchange="F.sort=this.value;grid()">${[['exp','Paling berpengalaman'],['rt','Rating tertinggi'],['lo','Tarif terendah'],['hi','Tarif tertinggi']].map(([v,l])=>`<option value="${v}" ${F.sort==v?'selected':''}>${l}</option>`).join('')}</select>`;W.ctl=ctl;const fc=['jenjang','mapel','mode','kab','kec','max'].filter(k=>F[k]).length;
+ return `<section class="text-center py-3 md:py-8"><h1 class="text-2xl sm:text-4xl md:text-5xl font-extrabold leading-tight tracking-tight">Temukan guru les privat<br><span class="bg-gradient-to-r from-blue-400 to-violet-400 bg-clip-text text-transparent">yang tepat untuk anak Anda</span></h1>
+ <p class="text-gray-400 mt-2 md:mt-3 max-w-xl mx-auto text-sm sm:text-base">Direktori guru terverifikasi di Banyumas Raya (Barlingmascakeb). Lihat profil, bandingkan, dan hubungi langsung.</p>
+ <div class="flex justify-center gap-6 md:gap-8 mt-4 md:mt-6 text-sm"><div><b class="text-2xl">${T.length}</b><br><span class="text-gray-400">Guru</span></div><div><b class="text-2xl">${u(T.flatMap(t=>t.mapel)).length}</b><br><span class="text-gray-400">Mata pelajaran</span></div><div><b class="text-2xl">100%</b><br><span class="text-gray-400">Terverifikasi</span></div></div></section>
+ ${mitra()}<div class="md:hidden flex gap-2"><input name="q2" aria-label="Cari guru" class="inp flex-1 min-w-0" placeholder="Cari guru atau mata pelajaran…" value="${esc(F.q)}" oninput="F.q=this.value;grid()"><button class="btn2 shrink-0 relative" onclick="openFilter()"><i data-lucide="sliders-horizontal" class="w-4 h-4"></i>Filter${fc?`<span class="badge ml-1">${fc}</span>`:''}</button></div>
+<div class="card p-3 hidden md:grid gap-2 md:grid-cols-4"><input name="q" aria-label="Cari guru" class="inp md:col-span-1" placeholder="Cari nama, keahlian, atau mata pelajaran…" value="${esc(F.q)}" oninput="F.q=this.value;grid()">${ctl(false)}</div>
  <p class="text-[11px] text-gray-500 mt-3">Guru online dari semua wilayah ikut tampil. Pilih mode Home Visit untuk guru yang datang ke rumah.</p><p id="cnt" class="text-xs text-gray-400 mt-1 mb-2"></p><div id="grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>`;
 }
+W.openFilter=()=>showModal(`<h3 class="font-bold mb-3">Filter pencarian</h3><div class="grid gap-3">${W.ctl(true)}</div><div class="flex gap-2 mt-4"><button class="btn2 flex-1" onclick="resetFilter()">Reset</button><button class="btn flex-1" onclick="closeModal()">Tampilkan hasil</button></div>`);
+W.resetFilter=()=>{F.jenjang=F.mapel=F.mode=F.kab=F.kec=F.max='';rerender();openFilter()};
 W.F=F;W.rerender=()=>render();
 W.grid=function(){
  const g=$('#grid');if(!g)return;const q=F.q.toLowerCase();
@@ -206,8 +229,7 @@ W.grid=function(){
  .sort((a,b)=>F.sort=='rt'?((rate(b.id)||{avg:0}).avg-(rate(a.id)||{avg:0}).avg):F.sort=='lo'?a.tarifPerSesi-b.tarifPerSesi:F.sort=='hi'?b.tarifPerSesi-a.tarifPerSesi:(b.pengalaman||0)-(a.pengalaman||0));
  $('#cnt').textContent=r.length+' guru ditemukan';
  g.innerHTML=r.length?r.map(t=>`<a href="#/guru/${t.id}" class="card overflow-hidden block hover:border-blue-400/40 hover:-translate-y-0.5 transition">
-  <div class="h-16" style="${banner(t)}"></div><div class="px-4 pb-4 -mt-8">${avatar(t)}
-  <h3 class="font-bold mt-2 leading-tight">${esc(t.nama)} ${t.verified?ver:''}</h3><p class="text-sm text-gray-300 leading-snug">${esc(t.spesialisasi)}</p><p class="text-xs text-gray-500 mt-1">${esc(t.pendidikan)}</p>
+  <div class="hidden sm:block h-16" style="${banner(t)}"></div><div class="p-4 sm:pt-0 sm:-mt-8"><div class="flex gap-3 sm:block">${avatar(t,'w-14 h-14 sm:w-16 sm:h-16 text-lg')}<div class="min-w-0"><h3 class="font-bold sm:mt-2 leading-tight">${esc(t.nama)} ${t.verified?ver:''}</h3><p class="text-sm text-gray-300 leading-snug">${esc(t.spesialisasi)}</p><p class="text-xs text-gray-500 mt-0.5 truncate">${esc(t.pendidikan)}</p></div></div>
   <p class="text-xs text-gray-400 mt-2 flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i>${esc(t.kecamatan)}, ${esc(kab(t))} · ${t.pengalaman||0} th pengalaman${rt(t.id)}</p>
   <p class="text-xs text-gray-400 mt-1 line-clamp-3">${modeTxt(t)}</p>
   <div class="flex flex-wrap gap-1 mt-3">${t.mapel.slice(0,3).map(m=>`<span class="chip">${esc(m)}</span>`).join('')}</div>
@@ -225,17 +247,20 @@ function profil(id){
  <div class="card overflow-hidden"><div class="h-28 sm:h-36" style="${banner(t)}"></div><div class="px-5 pb-5 -mt-12">${avatar(t,'w-24 h-24 text-3xl')}
   <h1 class="text-2xl font-extrabold mt-2">${esc(t.nama)} ${t.verified?ver:''}</h1><p class="text-gray-300">${esc(t.spesialisasi)}</p>${rate(t.id)?`<p class="text-sm mt-1">${rt(t.id).slice(3)}</p>`:''}
   <p class="text-sm text-gray-400 mt-1">${esc(t.pendidikan)} · ${esc(t.kecamatan)}, ${esc(kab(t))}</p>
-  <div class="flex flex-wrap gap-2 mt-4">${cta}<button class="btn2" onclick="salin()"><i data-lucide="share-2" class="w-4 h-4"></i>Bagikan</button></div>
+  <div class="lg:hidden grid grid-cols-2 sm:grid-cols-4 gap-2 mt-4 text-xs"><div class="rounded-xl bg-white/10 p-2.5"><p class="text-gray-400">Tarif/sesi</p><b class="text-sm">${rp(t.tarifPerSesi)}</b></div><div class="rounded-xl bg-white/10 p-2.5"><p class="text-gray-400">Pengalaman</p><b class="text-sm">${t.pengalaman||0} tahun</b></div><div class="rounded-xl bg-white/10 p-2.5"><p class="text-gray-400">Mode</p><b class="text-sm">${esc(t.mode.join(' · '))}</b></div><div class="rounded-xl bg-white/10 p-2.5"><p class="text-gray-400">Status</p><b class="text-sm ${t.available?'text-emerald-400':'text-gray-500'}">${t.available?'Terbuka':'Penuh'}</b></div></div>
+  <p class="lg:hidden text-[11px] text-gray-500 mt-2">Tarif dan jadwal disepakati langsung dengan guru. PrivatKu tidak memproses pembayaran.</p>
+  <div class="flex flex-wrap gap-2 mt-4"><span class="hidden md:inline-flex">${cta}</span><button class="btn2" onclick="salin()"><i data-lucide="share-2" class="w-4 h-4"></i>Bagikan</button></div>
   ${U?'':'<p class="text-xs text-gray-500 mt-2">Kontak WhatsApp hanya terlihat oleh pengguna yang sudah masuk, untuk menjaga privasi guru.</p>'}</div></div>
  ${sec('Tentang',`<p class="text-sm text-gray-300 whitespace-pre-line">${esc(t.tentang)}</p>`)}
  ${sec('Keahlian',`<div class="flex flex-wrap gap-1.5">${ch(t.mapel)}</div><p class="text-xs text-gray-500 mt-3 mb-1">Jenjang</p><div class="flex flex-wrap gap-1.5">${ch(t.jenjang)}</div>`)}
  ${sec('Area layanan',area(t))}
  ${sec('Ketersediaan jadwal',t.jadwalTersedia.length?`<div class="flex flex-wrap gap-1.5">${t.jadwalTersedia.map(j=>`<span class="chip !text-emerald-300 !bg-emerald-400/10 !border-emerald-400/30">${esc(j)}</span>`).join('')}</div><p class="text-xs text-gray-500 mt-2">Jadwal dapat dinegosiasikan langsung dengan guru.</p>`:'<p class="text-sm text-gray-500">Belum ada slot.</p>')}
  ${reviews(t)}</div>
- <aside><div class="card p-5 lg:sticky lg:top-20"><p class="text-xs text-gray-500">Tarif per sesi</p><p class="text-2xl font-extrabold">${rp(t.tarifPerSesi)}</p>
+ <aside class="hidden lg:block"><div class="card p-5 lg:sticky lg:top-20"><p class="text-xs text-gray-500">Tarif per sesi</p><p class="text-2xl font-extrabold">${rp(t.tarifPerSesi)}</p>
   <dl class="text-sm mt-4 space-y-3"><div class="flex justify-between"><dt class="text-gray-400">Pengalaman</dt><dd>${t.pengalaman||0} tahun</dd></div><div class="flex justify-between"><dt class="text-gray-400">Mode</dt><dd>${esc(t.mode.join(' · '))}</dd></div><div class="flex justify-between"><dt class="text-gray-400">Lokasi</dt><dd class="text-right">${esc(t.kecamatan)}, ${esc(kab(t))}</dd></div>
   <div class="flex justify-between"><dt class="text-gray-400">Status</dt><dd class="${t.available?'text-emerald-400':'text-gray-500'}">${t.available?'Terbuka untuk murid':'Belum menerima murid'}</dd></div></dl>
-  <p class="text-xs text-gray-500 mt-4">Tarif dan jadwal disepakati langsung antara Anda dan guru. PrivatKu tidak memproses pembayaran.</p></div></aside></div>`;
+  <p class="text-xs text-gray-500 mt-4">Tarif dan jadwal disepakati langsung antara Anda dan guru. PrivatKu tidak memproses pembayaran.</p></div></aside></div>
+ <div class="md:hidden h-16"></div><div class="md:hidden stickycta"><div class="min-w-0"><b>${rp(t.tarifPerSesi)}</b><span class="text-xs text-gray-400">/sesi</span></div>${cta}</div>`;
 }
 
 /* ---------- form guru ---------- */
@@ -306,7 +331,7 @@ W.tolakGuru=async uid=>{const r=prompt('Alasan penolakan (terlihat oleh pendafta
  w.update(doc(db,'tutorApplications',uid),{status:'rejected',alasan:r.trim()||'Dokumen belum memenuhi syarat'});delDocs(w,uid);w.commit().then(()=>toast('Pendaftaran ditolak & dokumen dihapus.')).catch(fail)};
 
 /* ---------- modal & legal ---------- */
-function showModal(h){const m=$('#modal');m.innerHTML=`<div class="card relative w-full max-w-2xl my-auto p-5"><button onclick="closeModal()" aria-label="Tutup" class="absolute top-3 right-3 p-1.5 rounded-lg hover:bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>${h}</div>`;m.classList.remove('hidden');m.classList.add('flex');ic()}
+function showModal(h){const m=$('#modal');m.innerHTML=`<div class="card sheet relative w-full max-w-2xl md:my-auto p-5 max-h-[92vh] overflow-y-auto"><button onclick="closeModal()" aria-label="Tutup" class="absolute top-3 right-3 p-1.5 rounded-lg hover:bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>${h}</div>`;m.classList.remove('hidden');m.classList.add('flex');ic()}
 W.closeModal=()=>{const m=$('#modal');m.classList.add('hidden');m.classList.remove('flex')};
 $('#modal').onclick=e=>{if(e.target.id=='modal')closeModal()};addEventListener('keydown',e=>{if(e.key=='Escape')closeModal()});
 const LG={privasi:['Kebijakan Privasi',[
