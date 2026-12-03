@@ -10,23 +10,58 @@ service cloud.firestore {
       allow create: if request.auth != null && request.auth.uid == u && request.resource.data.role == 'wali';
       allow update: if admin();
     }
+
+    // Profil guru: publik. Guru hanya boleh ubah profil sendiri (bukan nama/pendidikan/verified).
     match /tutors/{t} {
       allow read: if true;
       allow create, delete: if admin();
-      allow update: if admin() || (request.auth != null && me().tutorId == int(t) && keys().hasOnly(['tarifPerSesi','available']));
+      match /reviews/{u} {
+        allow read: if true;
+        allow create, update: if request.auth != null && request.auth.uid == u
+          && (!('tutorId' in me()) || me().tutorId != int(t))
+          && request.resource.data.keys().hasOnly(['tid','n','r','t','createdAt'])
+          && request.resource.data.tid == int(t) && request.resource.data.r in [1,2,3,4,5]
+          && request.resource.data.t.size() > 0 && request.resource.data.t.size() <= 500 && request.resource.data.n.size() <= 40;
+        allow delete: if request.auth != null && (request.auth.uid == u || admin());
+      }
+      allow update: if admin() || (request.auth != null && me().tutorId == int(t)
+        && keys().hasOnly(['spesialisasi','tentang','jenjang','mapel','mode','kecamatan','tarifPerSesi','jadwalTersedia','available','pengalaman']));
     }
+
+    // Statistik profil: pengunjung hanya boleh menambah 1 (views atau contacts). Hanya guru terkait & admin yang bisa membaca.
+    match /tutorStats/{t} {
+      allow read: if request.auth != null && (admin() || me().tutorId == int(t));
+      allow create: if request.resource.data.keys().hasOnly(['views','contacts'])
+        && request.resource.data.views <= 1 && request.resource.data.contacts <= 1;
+      allow update: if request.resource.data.keys().hasOnly(['views','contacts']) && (
+        (request.resource.data.views == resource.data.views + 1 && request.resource.data.contacts == resource.data.contacts)
+        || (request.resource.data.contacts == resource.data.contacts + 1 && request.resource.data.views == resource.data.views));
+    }
+
+    // Mitra/sponsor: publik dibaca, admin mengelola; pengunjung hanya boleh menambah penghitung klik.
+    match /sponsors/{s} {
+      allow read: if true;
+      allow create, delete: if admin();
+      allow update: if admin() || (keys().hasOnly(['klik']) && request.resource.data.klik == resource.data.klik + 1);
+    }
+
+    match /{path=**}/reviews/{u} { allow read: if true; }
+
+    // Foto profil: diajukan guru, disetujui admin (admin yang menulis ke tutors.foto).
+    match /tutorPhotoRequests/{t} {
+      allow read: if request.auth != null && (admin() || me().tutorId == int(t));
+      allow create, update: if request.auth != null && me().tutorId == int(t) && request.resource.data.status == 'pending'
+        && request.resource.data.ownerUid == request.auth.uid && request.resource.data.data.size() < 200000;
+      allow update, delete: if admin();
+    }
+
+    // Nomor WhatsApp: hanya untuk pengguna yang sudah login (tidak bisa di-list).
     match /tutorPrivate/{t} {
-      allow get: if request.auth != null && (admin() || me().tutorId == int(t)
-        || exists(/databases/$(d)/documents/activeLinks/$(request.auth.uid + '_' + t)));
-      allow write: if admin();
+      allow get: if request.auth != null;
+      allow write: if admin() || (request.auth != null && me().tutorId == int(t));
     }
-    match /activeLinks/{id} {
-      allow create: if request.auth != null
-        && id == request.auth.uid + '_' + string(request.resource.data.tutorId)
-        && get(/databases/$(d)/documents/bookings/$(request.resource.data.bookingId)).data.waliUid == request.auth.uid
-        && get(/databases/$(d)/documents/bookings/$(request.resource.data.bookingId)).data.status == 'Aktif'
-        && get(/databases/$(d)/documents/bookings/$(request.resource.data.bookingId)).data.tutorId == request.resource.data.tutorId;
-    }
+
+    // Pendaftaran guru + dokumen verifikasi (dihapus admin setelah keputusan).
     match /tutorApplications/{u} {
       allow read: if request.auth != null && (request.auth.uid == u || admin());
       allow create: if request.auth != null && request.auth.uid == u && request.resource.data.status == 'pending';
@@ -34,23 +69,10 @@ service cloud.firestore {
         || (request.auth.uid == u && resource.data.status == 'rejected' && request.resource.data.status == 'pending'));
       match /files/{k} {
         allow read: if request.auth != null && (request.auth.uid == u || admin());
+        allow delete: if admin();
         allow write: if request.auth != null && request.auth.uid == u && request.resource.data.data.size() < 900000
           && get(/databases/$(d)/documents/tutorApplications/$(u)).data.status == 'pending';
       }
-    }
-    match /bookings/{b} {
-      allow create: if request.auth != null && request.resource.data.waliUid == request.auth.uid
-        && request.resource.data.status == 'Menunggu Konfirmasi';
-      allow read: if request.auth != null && (admin() || resource.data.waliUid == request.auth.uid || me().tutorId == resource.data.tutorId);
-      allow update: if request.auth != null && (admin()
-        || (resource.data.waliUid == request.auth.uid && keys().hasOnly(['status','rating']) && (
-             request.resource.data.status == resource.data.status
-          || (resource.data.status == 'Menunggu Aktivasi' && request.resource.data.status == 'Aktif')
-          || (resource.data.status in ['Menunggu Konfirmasi','Menunggu Aktivasi'] && request.resource.data.status == 'Dibatalkan')
-          || (resource.data.status == 'Aktif' && request.resource.data.status == 'Selesai')))
-        || (me().tutorId == resource.data.tutorId && keys().hasOnly(['status','logPertemuan']) && (
-             request.resource.data.status == resource.data.status
-          || (resource.data.status == 'Menunggu Konfirmasi' && request.resource.data.status in ['Menunggu Aktivasi','Ditolak']))));
     }
   }
 }

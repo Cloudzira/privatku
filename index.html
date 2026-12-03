@@ -3,352 +3,342 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PrivatKu – Marketplace Guru Privat</title>
-<meta name="description" content="Temukan guru privat terverifikasi di Purwokerto: Matematika, Bahasa Inggris, UTBK, Calistung, Pemrograman, Mengaji. Home visit & online.">
-<meta name="theme-color" content="#0b0f19">
-<meta property="og:title" content="PrivatKu – Guru Privat Terverifikasi">
+<title>PrivatKu – Direktori Guru Les Privat Terverifikasi</title>
+<meta name="description" content="Direktori guru les privat terverifikasi di Purwokerto: Matematika, Bahasa Inggris, UTBK, Calistung, Membaca, Pemrograman, Mengaji.">
+<meta name="theme-color" content="#0a0d14">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="stylesheet" href="/styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%93%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PrivatKu – Direktori Guru Les Privat Terverifikasi">
+<meta property="og:description" content="Temukan guru les privat terverifikasi di Purwokerto dan hubungi langsung.">
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.1/dist/umd/lucide.min.js"></script>
 <style>
-:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-body{font-family:'Inter',system-ui,sans-serif;background:#0b0f19;color:#e5e7eb;min-height:100vh;
-background-image:radial-gradient(600px 300px at 10% -5%,rgba(189,0,255,.18),transparent),radial-gradient(600px 300px at 90% 0,rgba(0,242,254,.14),transparent);background-attachment:fixed}
-.glass{background:rgba(255,255,255,.05);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.1);border-radius:1rem}
-.inp{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:.6rem;padding:.55rem .75rem;font-size:.875rem;color:#fff;outline:none}
-.inp:focus{border-color:#00f2fe}.inp option{background:#111827}
-.btn{background:linear-gradient(90deg,#00f2fe,#bd00ff);color:#0b0f19;font-weight:700;border-radius:.6rem;padding:.55rem 1rem;font-size:.875rem}
+:root{color-scheme:dark}
+body{font-family:'Inter',system-ui,sans-serif;background:#0a0d14;color:#e5e7eb;min-height:100vh}
+.card{background:#111622;border:1px solid rgba(255,255,255,.08);border-radius:1rem}
+.inp{width:100%;background:#0d111b;border:1px solid rgba(255,255,255,.12);border-radius:.6rem;padding:.55rem .75rem;font-size:.875rem;color:#fff;outline:none}
+.inp:focus{border-color:#6ea8ff;box-shadow:0 0 0 3px rgba(110,168,255,.15)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;background:linear-gradient(90deg,#3b82f6,#8b5cf6);color:#fff;font-weight:600;border-radius:999px;padding:.55rem 1.1rem;font-size:.875rem}
 .btn:hover{filter:brightness(1.1)}
-.btn2{border:1px solid rgba(255,255,255,.2);border-radius:.6rem;padding:.55rem 1rem;font-size:.875rem}.btn2:hover{background:rgba(255,255,255,.08)}
-.tag{font-size:.7rem;padding:.15rem .55rem;border-radius:999px;background:rgba(0,242,254,.1);color:#00f2fe;border:1px solid rgba(0,242,254,.25)}
-.tab{padding:.5rem .9rem;border-radius:.6rem;font-size:.85rem;font-weight:600;color:#9ca3af;white-space:nowrap}
-.tab.on{background:rgba(255,255,255,.1);color:#fff}
+.btn2{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:.5rem 1rem;font-size:.85rem;font-weight:600}
+.btn2:hover{background:rgba(255,255,255,.08)}
+.chip{font-size:.72rem;padding:.2rem .6rem;border-radius:999px;background:rgba(110,168,255,.1);color:#9ec5ff;border:1px solid rgba(110,168,255,.2)}
+.nav{padding:.45rem .8rem;border-radius:.6rem;font-size:.85rem;font-weight:600;color:#9ca3af;white-space:nowrap}
+.nav:hover{color:#fff}.nav.on{color:#fff;background:rgba(255,255,255,.08)}
+.badge{font-size:10px;padding:0 .4rem;border-radius:999px;background:#8b5cf6;color:#fff}
 .lbl{font-size:.72rem;color:#9ca3af;margin-bottom:.2rem;display:block}
+.inp option{background:#111622}
+@media print{body{background:#fff}*{color:#111!important;border-color:#ccc!important}.card{background:#fff!important}header,footer,.noprint{display:none!important}}
 </style>
 </head>
 <body>
-<header class="sticky top-0 z-30 border-b border-white/10 bg-[#0b0f19]/80 backdrop-blur-md" style="padding-top:env(safe-area-inset-top,0px)">
- <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center gap-3 justify-between">
-  <div class="flex items-center gap-2"><div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,#00f2fe,#bd00ff)"><i data-lucide="graduation-cap" class="w-5 h-5 text-[#0b0f19]"></i></div>
-   <span class="text-xl font-extrabold">Privat<span style="color:#00f2fe">Ku</span></span>
-   <span class="hidden sm:inline text-[11px] px-2 py-0.5 rounded-full bg-emerald-400/10 text-[#00ff87] border border-emerald-400/30">Gratis &amp; Terverifikasi</span></div>
-  <nav id="nav" class="flex gap-1 overflow-x-auto max-w-full"></nav>
+<header class="sticky top-0 z-30 border-b border-white/10 bg-[#0a0d14]/85 backdrop-blur" style="padding-top:env(safe-area-inset-top,0px)">
+ <div class="max-w-6xl mx-auto px-4 py-3 flex items-center gap-3 justify-between">
+  <a href="#/" class="flex items-center gap-2 shrink-0"><span class="w-8 h-8 rounded-lg flex items-center justify-center bg-gradient-to-br from-blue-500 to-violet-500"><i data-lucide="graduation-cap" class="w-5 h-5 text-white"></i></span><span class="text-lg font-extrabold">Privat<span class="text-blue-400">Ku</span></span></a>
+  <nav id="nav" class="flex gap-1 overflow-x-auto"></nav>
+  <button id="auth" class="btn shrink-0 !py-1.5">Masuk</button>
  </div>
 </header>
 <main id="app" class="max-w-6xl mx-auto px-4 py-6"></main>
-<footer class="border-t border-white/10 mt-10 py-6 text-center text-sm text-gray-400">
- <div class="flex justify-center gap-4 mb-2"><i data-lucide="instagram" class="w-5 h-5"></i><i data-lucide="music-2" class="w-5 h-5"></i><i data-lucide="youtube" class="w-5 h-5"></i></div>
+<footer class="border-t border-white/10 mt-10 py-8 text-center text-sm text-gray-400">
+ <div class="flex justify-center gap-4 mb-3"><i data-lucide="instagram" class="w-5 h-5"></i><i data-lucide="music-2" class="w-5 h-5"></i><i data-lucide="youtube" class="w-5 h-5"></i></div>
+ <div class="mb-2 text-xs"><a class="underline" href="#/tentang">Tentang</a> · <a class="underline" href="#/privasi">Kebijakan Privasi</a> · <a class="underline" href="#/syarat">Syarat &amp; Ketentuan</a></div>
  <p>Crafted with <span class="text-pink-400">♥</span> by Kurniapedia 2026</p>
- <button onclick="resetDemo()" class="mt-2 text-xs underline text-gray-500 hover:text-gray-300">Reset data demo</button>
+ <button id="seed" class="hidden mt-2 text-xs underline text-gray-500">Seed data guru (admin)</button>
 </footer>
-<div id="modal" class="fixed inset-0 z-40 hidden items-center justify-center p-3 bg-black/70 backdrop-blur-sm overflow-y-auto" onclick="if(event.target===this)closeModal()"></div>
-<div id="toast" class="fixed top-4 right-4 z-50 space-y-2" style="top:calc(env(safe-area-inset-top,0px) + 1rem)"></div>
+<div id="modal" class="fixed inset-0 z-40 hidden items-center justify-center p-3 bg-black/70 overflow-y-auto"></div>
+<div id="toast" class="fixed right-4 z-50 space-y-2" style="top:calc(env(safe-area-inset-top,0px) + 1rem)"></div>
 
-<script>
-const KEY='privatku_v1';
-const rp=n=>'Rp'+Number(n).toLocaleString('id-ID');
-const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const $=s=>document.querySelector(s);
-const seed=()=>({tutors:[
-{id:1,nama:'Rizky Pratama',foto:'',pendidikan:'S1 Pendidikan Matematika, UNNES',spesialisasi:'Matematika SMP & SMA',jenjang:['SMP','SMA/UTBK'],mapel:['Matematika'],mode:['Home Visit','Online'],kecamatan:'Purwokerto Timur',tarifPerSesi:85000,rating:4.9,totalUlasan:48,verified:true,available:true,jadwalTersedia:['Senin 16:00','Rabu 16:00','Sabtu 09:00'],whatsapp:'6281234567001',tentang:'Mengajar 5 tahun dengan metode konsep dulu, latihan kemudian. Sabar dan fokus pada pemahaman.',ulasan:[['Bu Ratna','Nilai matematika anak saya naik dari 60 ke 85 dalam 2 bulan.']]},
-{id:2,nama:'Nadia Putri',foto:'',pendidikan:'S1 Sastra Inggris, UGM',spesialisasi:'Speaking, TOEFL & English for Kids',jenjang:['SD','SMP','SMA/UTBK','Umum'],mapel:['Bahasa Inggris'],mode:['Online'],kecamatan:'Purwokerto Selatan',tarifPerSesi:100000,rating:4.8,totalUlasan:36,verified:true,available:true,jadwalTersedia:['Selasa 19:00','Kamis 19:00','Minggu 10:00'],whatsapp:'6281234567002',tentang:'Pengalaman TOEFL 590. Kelas interaktif dengan materi percakapan sehari-hari.',ulasan:[['Pak Hendra','Anak jadi berani ngomong bahasa Inggris. Recommended!']]},
-{id:3,nama:'Fajar Nugroho, S.Si',foto:'',pendidikan:'S1 Fisika, UNSOED',spesialisasi:'Fisika UTBK & Olimpiade',jenjang:['SMA/UTBK'],mapel:['Fisika','Matematika'],mode:['Home Visit','Online'],kecamatan:'Purwokerto Utara',tarifPerSesi:120000,rating:4.9,totalUlasan:52,verified:true,available:true,jadwalTersedia:['Senin 19:00','Rabu 19:00','Jumat 16:00'],whatsapp:'6281234567003',tentang:'Fokus strategi UTBK, bahas soal tipe baru dan trik pengerjaan cepat.',ulasan:[['Ibu Dewi','Anak lolos PTN pilihan pertama, terima kasih Pak Fajar.']]},
-{id:4,nama:'Siti Aminah, S.Pd.SD',foto:'',pendidikan:'S1 PGSD, UMP',spesialisasi:'Calistung, Membaca & Pendampingan SD',jenjang:['PAUD/TK','SD'],mapel:['Calistung','Membaca'],mode:['Home Visit'],kecamatan:'Purwokerto Barat',tarifPerSesi:60000,rating:4.7,totalUlasan:29,verified:true,available:true,jadwalTersedia:['Senin 15:00','Selasa 15:00','Kamis 15:00','Sabtu 10:00'],whatsapp:'6281234567004',tentang:'Guru SD berpengalaman 8 tahun, mengajar dengan permainan agar anak betah belajar.',ulasan:[['Ibu Wulan','Anak 6 tahun saya lancar membaca dalam 3 bulan.']]},
-{id:5,nama:'Dimas Aryo',foto:'',pendidikan:'S1 Informatika, Telkom University',spesialisasi:'Pemrograman Dasar (Python & Web)',jenjang:['SMA/UTBK','Umum'],mapel:['Pemrograman Dasar'],mode:['Online'],kecamatan:'Purwokerto Timur',tarifPerSesi:110000,rating:4.8,totalUlasan:21,verified:true,available:true,jadwalTersedia:['Selasa 20:00','Kamis 20:00','Sabtu 13:00'],whatsapp:'6281234567005',tentang:'Software engineer. Belajar lewat proyek kecil: dari logika dasar sampai web sederhana.',ulasan:[['Rafi','Penjelasannya runtut, langsung bisa bikin website pertama.']]},
-{id:6,nama:'Ustadzah Laila',foto:'',pendidikan:'Alumni Pesantren & S1 Bahasa Arab, UIN Saizu',spesialisasi:'Mengaji (Tahsin) & Bahasa Arab',jenjang:['SD','SMP','Umum'],mapel:['Mengaji','Bahasa Arab'],mode:['Home Visit','Online'],kecamatan:'Purwokerto Selatan',tarifPerSesi:70000,rating:5,totalUlasan:33,verified:true,available:true,jadwalTersedia:['Senin 18:30','Rabu 18:30','Jumat 15:30'],whatsapp:'6281234567006',tentang:'Metode Iqra dan tahsin dengan sabar, cocok untuk anak maupun dewasa.',ulasan:[['Pak Anwar','Bacaan Al-Qur\u2019an anak jadi jauh lebih tartil.']]},
-{id:7,nama:'Anisa Rahma, S.Pd',foto:'',pendidikan:'S1 PG-PAUD, UNNES',spesialisasi:'Calistung & Membaca Lancar (metode fonik, anak 4–8 tahun)',jenjang:['PAUD/TK','SD'],mapel:['Calistung','Membaca'],mode:['Home Visit','Online'],kecamatan:'Purwokerto Utara',tarifPerSesi:65000,rating:4.8,totalUlasan:18,verified:true,available:true,jadwalTersedia:['Selasa 15:30','Kamis 15:30','Sabtu 09:00'],whatsapp:'6281234567007',tentang:'Belajar membaca, menulis, dan berhitung lewat permainan dan kartu huruf. Cocok untuk persiapan masuk SD.',ulasan:[['Ibu Sari','Anak 5 tahun saya sekarang bisa membaca suku kata dan senang belajar.']]}],
-bookings:[{id:'b1',tutorId:1,namaWali:'Bu Ratna',namaSiswa:'Aldi',jenjang:'Kelas 8',mapel:'Matematika',mode:'Online',alamat:'',jadwalDipilih:'Senin 16:00',paket:'Paket 4x Pertemuan',total:323000,catatanKebutuhan:'Persiapan ulangan aljabar',status:'Aktif',rating:null,logPertemuan:[{tanggal:'2026-11-23',materi:'Persamaan linear satu variabel',catatan:'Aldi cepat paham, perlu latihan soal cerita.'}]}]});
-let S,view='cari',tab='masuk',guruId=1,F={q:'',jenjang:'',mapel:'',mode:'',kec:'',max:''};
-try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!S||!S.tutors)S=seed();
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const tut=id=>S.tutors.find(t=>t.id==id);
-function toast(m){const d=document.createElement('div');d.className='glass px-4 py-3 text-sm flex items-center gap-2 border-emerald-400/40';d.innerHTML='<span style="color:#00ff87">●</span>'+esc(m);$('#toast').appendChild(d);setTimeout(()=>d.remove(),3200)}
-const ic=()=>window.lucide&&lucide.createIcons();
-const avatar=(t,s='w-14 h-14')=>{const c=[['#00f2fe','#bd00ff'],['#00ff87','#00f2fe'],['#bd00ff','#ff5ea8']][t.id%3];return `<div class="${s} shrink-0 rounded-full flex items-center justify-center font-bold text-[#0b0f19]" style="background:linear-gradient(135deg,${c[0]},${c[1]})">${esc(t.nama.replace(/^(Ustadzah|Bu|Pak|Dr\.)\s/,'').split(' ').slice(0,2).map(x=>x[0]).join(''))}</div>`};
-const stars=r=>`<span class="text-amber-300 text-sm">★ ${r}</span>`;
-const SC={'Menunggu Konfirmasi':'bg-yellow-400/15 text-yellow-300 border-yellow-400/40','Menunggu Aktivasi':'bg-purple-500/15 text-purple-300 border-purple-400/40','Aktif':'bg-emerald-400/15 text-[#00ff87] border-emerald-400/40','Selesai':'bg-gray-400/15 text-gray-300 border-gray-400/30','Ditolak':'bg-red-400/15 text-red-300 border-red-400/40','Dibatalkan':'bg-gray-400/15 text-gray-400 border-gray-400/30'};
-const badge=s=>`<span class="text-xs px-2.5 py-1 rounded-full border ${SC[s]}">${s}</span>`;
-
-function nav(){
- const w=S.bookings.filter(b=>!['Selesai','Ditolak','Dibatalkan'].includes(b.status)).length;
- const g=S.bookings.filter(b=>b.tutorId==guruId&&b.status=='Menunggu Konfirmasi').length;
- const n=(id,l,c)=>`<button class="tab ${view==id?'on':''}" onclick="go('${id}')">${l}${c?` <span class="ml-1 text-[10px] px-1.5 rounded-full bg-[#bd00ff] text-white">${c}</span>`:''}</button>`;
- $('#nav').innerHTML=n('cari','Cari Guru')+n('wali','Dashboard Wali Murid',w)+n('guru','Dashboard Guru',g);
-}
-function go(v){view=v;render();window.scrollTo(0,0)}
-function render(){nav();$('#app').innerHTML=view=='cari'?vCari():view=='wali'?vWali():vGuru();if(view=='cari')grid();ic()}
-
-/* ---------- CARI GURU ---------- */
-const uniq=a=>[...new Set(a)].sort();
-function vCari(){
- const sel=(k,l,o)=>`<select class="inp" onchange="F.${k}=this.value;grid()"><option value="">${l}</option>${o.map(x=>`<option ${F[k]==x?'selected':''}>${x}</option>`).join('')}</select>`;
- const mapels=uniq(S.tutors.flatMap(t=>t.mapel)),kecs=uniq(S.tutors.map(t=>t.kecamatan));
- return `<section class="text-center py-6">
-  <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight">Temukan <span style="background:linear-gradient(90deg,#00f2fe,#bd00ff);-webkit-background-clip:text;color:transparent">Guru Privat Terbaik</span><br>untuk Anak Anda</h1>
-  <p class="text-gray-400 mt-3 max-w-xl mx-auto text-sm sm:text-base">Guru terverifikasi, jadwal fleksibel, kontak WhatsApp aman sampai sesi diaktifkan.</p>
-  <div class="flex justify-center gap-6 mt-5 text-sm"><div><b class="text-xl" style="color:#00f2fe">${S.tutors.length}</b><br>Guru</div><div><b class="text-xl" style="color:#00ff87">100%</b><br>Terverifikasi</div><div><b class="text-xl" style="color:#bd00ff">4.8</b><br>Rating rata-rata</div></div></section>
- <div class="glass p-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-  <input class="inp lg:col-span-2" placeholder="Cari nama atau keahlian…" value="${esc(F.q)}" oninput="F.q=this.value;grid()">
-  ${sel('jenjang','Semua Jenjang',['PAUD/TK','SD','SMP','SMA/UTBK','Umum'])}${sel('mapel','Semua Mapel',mapels)}${sel('mode','Semua Mode',['Home Visit','Online'])}${sel('kec','Semua Lokasi',kecs)}
-  <select class="inp lg:col-span-2" onchange="F.max=this.value;grid()">${[['','Semua Tarif'],[70000,'≤ Rp70.000'],[90000,'≤ Rp90.000'],[110000,'≤ Rp110.000'],[150000,'≤ Rp150.000']].map(([v,l])=>`<option value="${v}" ${F.max==v?'selected':''}>${l}</option>`).join('')}</select></div>
- <p id="cnt" class="text-xs text-gray-400 mt-4 mb-2"></p><div id="grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>`;
-}
-function grid(){
- const q=F.q.toLowerCase();
- const r=S.tutors.filter(t=>(!q||(t.nama+t.spesialisasi+t.mapel.join(' ')).toLowerCase().includes(q))&&(!F.jenjang||t.jenjang.includes(F.jenjang))&&(!F.mapel||t.mapel.includes(F.mapel))&&(!F.mode||t.mode.includes(F.mode))&&(!F.kec||t.kecamatan==F.kec)&&(!F.max||t.tarifPerSesi<=+F.max));
- $('#cnt').textContent=r.length+' guru ditemukan';
- $('#grid').innerHTML=r.length?r.map(t=>`<article class="glass p-4 flex flex-col gap-3 hover:border-cyan-300/40 transition">
-  <div class="flex gap-3">${avatar(t)}<div class="min-w-0"><h3 class="font-bold leading-tight">${esc(t.nama)}</h3>
-   <span class="inline-flex items-center gap-1 text-[11px]" style="color:#00ff87"><i data-lucide="badge-check" class="w-3.5 h-3.5"></i>Terverifikasi</span>
-   <p class="text-xs text-gray-400 truncate">${esc(t.pendidikan)}</p></div></div>
-  <p class="text-sm text-gray-300">${esc(t.spesialisasi)}</p>
-  <div class="flex flex-wrap gap-1">${t.mapel.map(m=>`<span class="tag">${m}</span>`).join('')}${t.mode.map(m=>`<span class="tag" style="color:#d9a6ff;background:rgba(189,0,255,.1);border-color:rgba(189,0,255,.3)">${m}</span>`).join('')}</div>
-  <div class="flex justify-between text-xs text-gray-400"><span class="flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i>${t.kecamatan}</span>${stars(t.rating)} <span>(${t.totalUlasan})</span></div>
-  <div class="flex justify-between items-end mt-auto"><div><b class="text-lg">${rp(t.tarifPerSesi)}</b><span class="text-xs text-gray-400">/sesi</span></div>
-   <span class="text-xs ${t.available?'text-[#00ff87]':'text-red-300'}">${t.available?'● '+t.jadwalTersedia.length+' slot tersedia':'● Penuh'}</span></div>
-  <button class="btn" onclick="openTutor(${t.id})">Lihat Profil &amp; Jadwal</button></article>`).join(''):'<p class="text-gray-400 col-span-full text-center py-10">Tidak ada guru yang cocok. Coba ubah filter.</p>';
- ic();
-}
-
-/* ---------- MODAL ---------- */
-function showModal(h){const m=$('#modal');m.innerHTML=`<div class="glass relative w-full max-w-2xl my-auto p-5 bg-[#111827]/95" style="background:rgba(17,24,39,.96)"><button onclick="closeModal()" aria-label="Tutup" class="absolute top-3 right-3 p-1.5 rounded-lg hover:bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>${h}</div>`;m.classList.remove('hidden');m.classList.add('flex');ic()}
-function closeModal(){const m=$('#modal');m.classList.add('hidden');m.classList.remove('flex')}
-document.addEventListener('keydown',e=>{if(e.key=='Escape')closeModal()});
-let cur=null;
-function openTutor(id){
- const t=tut(id);cur=t;
- showModal(`<div class="flex gap-3 pr-8">${avatar(t,'w-16 h-16')}<div><h2 class="text-xl font-bold">${esc(t.nama)}</h2><span class="text-xs" style="color:#00ff87">✓ Terverifikasi</span><p class="text-xs text-gray-400">${esc(t.pendidikan)}</p><p class="mt-1">${stars(t.rating)} <span class="text-xs text-gray-400">(${t.totalUlasan} ulasan)</span></p></div></div>
- <p class="text-sm text-gray-300 mt-3">${esc(t.tentang)}</p>
- <div class="mt-3 text-xs text-gray-400 flex items-center gap-2"><i data-lucide="lock" class="w-4 h-4"></i>WhatsApp guru terkunci sampai sesi diaktifkan (privasi terjaga)</div>
- ${matrix(t)}<h4 class="font-semibold mt-4 mb-1 text-sm">Ulasan Wali Murid</h4>${t.ulasan.map(u=>`<p class="text-xs text-gray-300 glass p-2 mb-1"><b>${esc(u[0])}:</b> ${esc(u[1])}</p>`).join('')}
- ${t.available?`<h4 class="font-semibold mt-4 mb-2 text-sm">Ajukan Les / Trial</h4>
- <form onsubmit="submitBooking(event)" class="grid gap-3 sm:grid-cols-2">
-  <div><label class="lbl">Nama Wali Murid</label><input name="wali" required class="inp"></div>
-  <div><label class="lbl">Nama Siswa</label><input name="siswa" required class="inp"></div>
-  <div><label class="lbl">Kelas / Target Belajar</label><input name="kelas" required class="inp" placeholder="cth: Kelas 8, target nilai UTS"></div>
-  <div><label class="lbl">Mata Pelajaran</label><select name="mapel" class="inp">${t.mapel.map(m=>`<option>${m}</option>`).join('')}</select></div>
-  <div><label class="lbl">Mode</label><select name="mode" class="inp" onchange="document.getElementById('almt').classList.toggle('hidden',this.value!='Home Visit')">${t.mode.map(m=>`<option>${m}</option>`).join('')}</select></div>
-  <div><label class="lbl">Hari &amp; Jam</label><select name="jadwal" class="inp">${t.jadwalTersedia.map(j=>`<option>${j}</option>`).join('')}</select></div>
-  <div id="almt" class="sm:col-span-2 ${t.mode[0]=='Home Visit'?'':'hidden'}"><label class="lbl">Alamat (Home Visit)</label><input name="alamat" class="inp"></div>
-  <div class="sm:col-span-2"><label class="lbl">Paket</label><select name="paket" class="inp" onchange="calc(this.form)"><option value="1">1x Trial</option><option value="4">Paket 4x Pertemuan (diskon 5%)</option></select></div>
-  <div class="sm:col-span-2"><label class="lbl">Catatan Kebutuhan</label><input name="catatan" class="inp"></div>
-  <div class="sm:col-span-2 flex justify-between items-center glass p-3 text-sm"><span>Simulasi biaya</span><b id="tot" style="color:#00f2fe">${rp(t.tarifPerSesi)}</b></div>
-  <button class="btn sm:col-span-2">Kirim Pengajuan</button></form>`:'<p class="mt-4 text-sm text-red-300">Guru ini sedang tidak menerima murid baru.</p>'}`);
-}
-function matrix(t){const D=['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'],R=[['Pagi',0,12],['Siang',12,15],['Sore',15,18],['Malam',18,24]];
- const f=(d,a,b)=>t.jadwalTersedia.find(j=>{const[x,h]=j.split(' '),n=+h.slice(0,2);return x==d&&n>=a&&n<b});
- return `<h4 class="font-semibold mt-4 mb-1 text-sm">Matriks Jadwal Tersedia</h4><div class="overflow-x-auto"><table class="w-full text-[11px] text-center border-separate border-spacing-1"><tr><th></th>${D.map(d=>`<th class="text-gray-400 font-medium">${d.slice(0,3)}</th>`).join('')}</tr>${R.map(([n,a,b])=>`<tr><td class="text-gray-400 text-left pr-1">${n}</td>${D.map(d=>{const s=f(d,a,b);return s?`<td><button type="button" onclick="pick('${s}')" class="w-full rounded py-1 bg-emerald-400/15 text-[#00ff87] border border-emerald-400/40 hover:bg-emerald-400/30">${s.split(' ')[1]}</button></td>`:'<td class="rounded bg-white/5 text-gray-600 py-1">–</td>'}).join('')}</tr>`).join('')}</table></div><p class="text-[11px] text-gray-500">Ketuk slot hijau untuk memilih jadwal.</p>`}
-function pick(s){const f=document.querySelector('select[name=jadwal]');if(f){f.value=s;toast('Jadwal dipilih: '+s)}}
-const price=(t,n)=>Math.round(t.tarifPerSesi*n*(n==4?.95:1));
-function calc(f){$('#tot').textContent=rp(price(cur,+f.paket.value))}
-function submitBooking(e){
- e.preventDefault();const f=e.target,n=+f.paket.value;
- S.bookings.push({id:'b'+Date.now(),tutorId:cur.id,namaWali:f.wali.value.trim(),namaSiswa:f.siswa.value.trim(),jenjang:f.kelas.value.trim(),mapel:f.mapel.value,mode:f.mode.value,alamat:f.mode.value=='Home Visit'?f.alamat.value.trim():'',jadwalDipilih:f.jadwal.value,paket:n==4?'Paket 4x Pertemuan':'1x Trial',total:price(cur,n),catatanKebutuhan:f.catatan.value.trim(),status:'Menunggu Konfirmasi',rating:null,logPertemuan:[]});
- save();closeModal();toast('Pengajuan les berhasil dikirim!');go('wali');
-}
-
-/* ---------- WALI ---------- */
-function vWali(){
- const bs=[...S.bookings].reverse();
- if(!bs.length)return '<div class="glass p-8 text-center text-gray-400">Belum ada pengajuan. Cari guru dan ajukan les pertama Anda.</div>';
- const steps=['Menunggu Konfirmasi','Menunggu Aktivasi','Aktif'];
- return `<h2 class="text-2xl font-bold mb-4">Dashboard Wali Murid</h2><div class="grid gap-4 lg:grid-cols-2">`+bs.map(b=>{const t=tut(b.tutorId),i=steps.indexOf(b.status);
- return `<div class="glass p-4 space-y-3"><div class="flex justify-between items-start gap-2"><div class="flex gap-3">${avatar(t,'w-11 h-11')}<div><b>${esc(t.nama)}</b><p class="text-xs text-gray-400">${esc(b.mapel)} · ${esc(b.mode)} · ${esc(b.jadwalDipilih)}</p></div></div>${badge(b.status)}</div>
- <p class="text-xs text-gray-300">Siswa: <b>${esc(b.namaSiswa)}</b> (${esc(b.jenjang)}) · ${esc(b.paket)} · ${rp(b.total)}</p>
- <div class="flex items-center gap-1">${steps.map((s,k)=>`<div class="flex-1 h-1.5 rounded-full" style="background:${i>=k?['#facc15','#bd00ff','#00ff87'][k]:'rgba(255,255,255,.12)'}"></div>`).join('')}</div>
- ${b.status=='Menunggu Aktivasi'?`<button class="btn w-full" onclick="aktifkan('${b.id}')">Konfirmasi &amp; Aktifkan Sesi</button>`:''}
- ${['Menunggu Konfirmasi','Menunggu Aktivasi'].includes(b.status)?`<button class="btn2 w-full" onclick="setStatus('${b.id}','Dibatalkan','Pengajuan dibatalkan.')">Batalkan Pengajuan</button>`:''}
- ${b.status=='Aktif'?`<button class="btn2 w-full" onclick="setStatus('${b.id}','Selesai','Sesi ditandai selesai.')">Tandai Sesi Selesai</button>`:''}
- ${b.status=='Aktif'||b.status=='Selesai'?`<a class="btn w-full block text-center" target="_blank" rel="noopener" href="https://wa.me/${t.whatsapp}">Chat WhatsApp Guru</a><p class="text-xs" style="color:#00ff87">🔓 +${t.whatsapp}</p>`:`<p class="text-xs text-gray-400">🔒 WhatsApp guru terkunci (privasi terjaga)</p>`}
- ${b.status=='Ditolak'?'<p class="text-xs text-red-300">Guru tidak dapat menerima jadwal ini. Silakan pilih jadwal/guru lain.</p>':''}
- ${b.status=='Aktif'||b.status=='Selesai'?`<div><h4 class="text-sm font-semibold mb-1">Riwayat Log Pertemuan</h4>${b.logPertemuan.length?b.logPertemuan.map(l=>`<div class="text-xs glass p-2 mb-1"><b>${esc(l.tanggal)}</b> – ${esc(l.materi)}<br><span class="text-gray-400">${esc(l.catatan)}</span></div>`).join(''):'<p class="text-xs text-gray-500">Belum ada log dari guru.</p>'}</div>
- ${b.logPertemuan.length?(b.rating?`<p class="text-xs text-amber-300">Rating Anda: ${'★'.repeat(b.rating)}</p>`:`<div class="flex items-center gap-1 text-xs">Beri rating: ${[1,2,3,4,5].map(n=>`<button class="text-xl text-amber-300 hover:scale-125" onclick="rate('${b.id}',${n})">★</button>`).join('')}</div>`):''}`:''}</div>`}).join('')+'</div>';
-}
-function setStatus(id,s,m){S.bookings.find(b=>b.id==id).status=s;save();toast(m);render()}
-function aktifkan(id){S.bookings.find(b=>b.id==id).status='Aktif';save();toast('Jadwal dikonfirmasi, kontak WhatsApp terbuka!');render()}
-function rate(id,n){const b=S.bookings.find(x=>x.id==id),t=tut(b.tutorId);b.rating=n;t.rating=Math.round((t.rating*t.totalUlasan+n)/(t.totalUlasan+1)*10)/10;t.totalUlasan++;t.ulasan.push([b.namaWali,'Memberi rating '+n+' bintang.']);save();toast('Terima kasih atas rating Anda!');render()}
-
-/* ---------- GURU ---------- */
-function vGuru(){
- const t=tut(guruId),mine=S.bookings.filter(b=>b.tutorId==guruId),masuk=mine.filter(b=>b.status=='Menunggu Konfirmasi'),aktif=mine.filter(b=>b.status=='Aktif'||b.status=='Menunggu Aktivasi');
- const tb=(id,l)=>`<button class="tab ${tab==id?'on':''}" onclick="tab='${id}';render()">${l}</button>`;
- let body='';
- if(tab=='masuk')body=masuk.length?masuk.map(b=>`<div class="glass p-4 mb-3 text-sm"><div class="flex justify-between"><b>${esc(b.namaWali)} → ${esc(b.namaSiswa)}</b>${badge(b.status)}</div><p class="text-xs text-gray-400 mt-1">${esc(b.jenjang)} · ${esc(b.mapel)} · ${esc(b.mode)}${b.alamat?' · '+esc(b.alamat):''}<br>${esc(b.jadwalDipilih)} · ${esc(b.paket)} · ${rp(b.total)}<br>Catatan: ${esc(b.catatanKebutuhan)||'-'}</p><div class="flex gap-2 mt-3"><button class="btn" onclick="resp('${b.id}',1)">Terima Jadwal</button><button class="btn2" onclick="resp('${b.id}',0)">Tolak</button></div></div>`).join(''):'<p class="text-gray-400 text-sm">Belum ada permintaan masuk.</p>';
- if(tab=='aktif')body=aktif.length?aktif.map(b=>`<div class="glass p-4 mb-3 text-sm"><div class="flex justify-between"><b>${esc(b.namaSiswa)} <span class="text-xs text-gray-400">(${esc(b.jenjang)}, ${esc(b.mapel)})</span></b>${badge(b.status)}</div>
- ${b.status=='Aktif'?`<p class="text-xs text-gray-400 mt-1">${b.logPertemuan.length} pertemuan tercatat</p><form class="grid gap-2 mt-2 sm:grid-cols-2" onsubmit="addLog(event,'${b.id}')"><input type="date" name="tgl" required class="inp" value="${new Date().toISOString().slice(0,10)}"><input name="materi" required class="inp" placeholder="Materi dibahas"><input name="cat" required class="inp sm:col-span-2" placeholder="Catatan progres siswa"><button class="btn sm:col-span-2">Simpan Log Pertemuan</button></form>`:'<p class="text-xs text-purple-300 mt-1">Menunggu wali murid mengaktifkan sesi.</p>'}</div>`).join(''):'<p class="text-gray-400 text-sm">Belum ada siswa aktif.</p>';
- if(tab=='profil')body=`<form class="glass p-4 grid gap-3 max-w-md" onsubmit="saveProfil(event)"><div><label class="lbl">Tarif per sesi (Rp)</label><input name="tarif" type="number" min="20000" step="5000" required class="inp" value="${t.tarifPerSesi}"></div><label class="flex items-center gap-2 text-sm"><input type="checkbox" name="av" ${t.available?'checked':''} class="w-4 h-4 accent-emerald-400"> Menerima murid baru (ketersediaan mengajar)</label><button class="btn">Simpan Profil</button></form>`;
- return `<div class="flex flex-wrap items-center justify-between gap-3 mb-4"><h2 class="text-2xl font-bold">Dashboard Guru Privat</h2><select class="inp !w-auto" onchange="guruId=+this.value;render()">${S.tutors.map(x=>`<option value="${x.id}" ${x.id==guruId?'selected':''}>Login sebagai: ${esc(x.nama)}</option>`).join('')}</select></div>
- <div class="flex gap-1 mb-4 overflow-x-auto">${tb('masuk','Permintaan Masuk'+(masuk.length?' ('+masuk.length+')':''))}${tb('aktif','Siswa Aktif & Laporan Sesi')}${tb('profil','Atur Profil & Tarif')}</div>${body}`;
-}
-function resp(id,ok){const b=S.bookings.find(x=>x.id==id);b.status=ok?'Menunggu Aktivasi':'Ditolak';save();toast(ok?'Jadwal diterima, menunggu aktivasi wali murid.':'Pengajuan ditolak.');render()}
-function addLog(e,id){e.preventDefault();const f=e.target;S.bookings.find(b=>b.id==id).logPertemuan.push({tanggal:f.tgl.value,materi:f.materi.value.trim(),catatan:f.cat.value.trim()});save();toast('Log pertemuan tersimpan & terlihat oleh wali murid!');render()}
-function saveProfil(e){e.preventDefault();const t=tut(guruId);t.tarifPerSesi=+e.target.tarif.value;t.available=e.target.av.checked;save();toast('Profil & tarif diperbarui!');render()}
-function resetDemo(){if(!confirm('Kembalikan semua data ke kondisi awal?'))return;S=seed();save();F={q:'',jenjang:'',mapel:'',mode:'',kec:'',max:''};view='cari';render();toast('Data demo direset.')}
-render();
-</script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {initializeAppCheck,ReCaptchaV3Provider} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,collection,doc,getDoc,setDoc,updateDoc,onSnapshot,query,where,arrayUnion,writeBatch} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,collection,doc,getDoc,setDoc,updateDoc,deleteDoc,increment,onSnapshot,writeBatch,collectionGroup} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const app=initializeApp({apiKey:"AIzaSyDorsNgfG9lWRHScfZ-ij13--7MzPkxcg4",authDomain:"privatku-91c28.firebaseapp.com",projectId:"privatku-91c28",storageBucket:"privatku-91c28.firebasestorage.app",messagingSenderId:"1090321233345",appId:"1:1090321233345:web:15378ace2e8e4a573a6b40"});
+const APPCHECK_KEY='';/* isi site key reCAPTCHA v3 dari Firebase App Check */
+if(APPCHECK_KEY)initializeAppCheck(app,{provider:new ReCaptchaV3Provider(APPCHECK_KEY),isTokenAutoRefreshEnabled:true});
 const auth=getAuth(app),db=getFirestore(app);
-let U=null,ME={role:'wali'},unB=null,first=true;
-S={tutors:[],bookings:[]};
+const $=s=>document.querySelector(s),ic=()=>window.lucide&&lucide.createIcons();
+const rp=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const box=t=>`<div class="card p-8 text-center text-gray-400">${t}</div>`;
+let U=null,ME={role:'wali'},T=[],RV={},PH=null,PHS=[],ST={},SP=[],WA={},APP=null,APPS=[],unA=[],F={q:'',jenjang:'',mapel:'',mode:'',kec:'',max:'',sort:'exp'},optKey='';
+const W=(window);
+function toast(m){const d=document.createElement('div');d.className='card px-4 py-3 text-sm flex gap-2 items-center';d.innerHTML='<span class="text-emerald-400">●</span>'+esc(m);$('#toast').appendChild(d);setTimeout(()=>d.remove(),3200)}
 const fail=e=>{console.error(e);toast('Gagal: '+(e.code||e.message))};
-const refresh=()=>{if(!first&&view=='cari'&&$('#grid')){nav();grid()}else render()};
-const box=t=>`<div class="glass p-8 text-center text-gray-400">${t}</div>`;
+const login=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(fail);
+$('#auth').onclick=()=>U?signOut(auth):login();
+W.login=login;
+const GR=[['#3b82f6','#8b5cf6'],['#10b981','#3b82f6'],['#f59e0b','#ef4444'],['#8b5cf6','#ec4899']];
+const avatar=(t,c='w-16 h-16 text-lg')=>t.foto?`<img src="${t.foto}" alt="${esc(t.nama)}" class="${c} shrink-0 rounded-full object-cover ring-4 ring-[#111622]">`:`<div class="${c} shrink-0 rounded-full flex items-center justify-center font-bold text-white ring-4 ring-[#111622]" style="background:linear-gradient(135deg,${GR[t.id%4][0]},${GR[t.id%4][1]})">${esc(t.nama.replace(/^(Ustadzah|Bu|Pak|Dr\.)\s/,'').split(' ').slice(0,2).map(x=>x[0]).join(''))}</div>`;
+const banner=t=>`background:linear-gradient(120deg,${GR[t.id%4][0]}55,${GR[t.id%4][1]}55)`;
+const rate=id=>{const a=RV[id]||[];return a.length?{n:a.length,avg:Math.round(a.reduce((s,x)=>s+x.r,0)/a.length*10)/10}:null};
+const rt=id=>{const s=rate(id);return s?` · <span class="text-amber-300">★ ${s.avg}</span> <span class="text-gray-500">(${s.n})</span>`:''};
+const crop=f=>new Promise((o,n)=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const s=Math.min(i.width,i.height),c=document.createElement('canvas');c.width=c.height=256;c.getContext('2d').drawImage(i,(i.width-s)/2,(i.height-s)/2,s,s,0,0,256,256);o(c.toDataURL('image/jpeg',.8))};i.onerror=n;i.src=r.result};r.onerror=n;r.readAsDataURL(f)});
+const ver=`<i data-lucide="badge-check" class="w-4 h-4 text-emerald-400 inline -mt-0.5"></i>`;
 
-/* Tombol login */
-const ab=document.createElement('button');ab.id='auth';ab.className='btn text-xs';ab.textContent='Masuk dengan Google';
-ab.onclick=()=>U?signOut(auth):signInWithPopup(auth,new GoogleAuthProvider()).catch(fail);
-$('#nav').parentElement.appendChild(ab);
+/* ---------- data ---------- */
+const SD=(id,nama,pend,spes,j,m,mo,kec,tarif,exp,jad,wa,tentang)=>({id,wa,pub:{nama,pendidikan:pend,spesialisasi:spes,jenjang:j,mapel:m,mode:mo,kecamatan:kec,tarifPerSesi:tarif,pengalaman:exp,jadwalTersedia:jad,tentang,verified:true,available:true,rating:0,totalUlasan:0,ulasan:[]}});
+const HV=['Home Visit','Online'];
+const SEED=[
+SD(1,'Rizky Pratama','S1 Pendidikan Matematika, UNNES','Matematika SMP & SMA',['SMP','SMA/UTBK'],['Matematika'],HV,'Purwokerto Timur',85000,5,['Senin 16:00','Rabu 16:00','Sabtu 09:00'],'6281234567001','Mengajar dengan metode konsep dulu, latihan kemudian. Sabar dan fokus pada pemahaman.'),
+SD(2,'Nadia Putri','S1 Sastra Inggris, UGM','Speaking, TOEFL & English for Kids',['SD','SMP','SMA/UTBK','Umum'],['Bahasa Inggris'],['Online'],'Purwokerto Selatan',100000,4,['Selasa 19:00','Kamis 19:00','Minggu 10:00'],'6281234567002','Skor TOEFL 590. Kelas interaktif dengan materi percakapan sehari-hari.'),
+SD(3,'Fajar Nugroho, S.Si','S1 Fisika, UNSOED','Fisika & Strategi UTBK',['SMA/UTBK'],['Fisika','Matematika'],HV,'Purwokerto Utara',120000,6,['Senin 19:00','Rabu 19:00','Jumat 16:00'],'6281234567003','Fokus strategi UTBK, bahas tipe soal terbaru dan trik pengerjaan cepat.'),
+SD(4,'Siti Aminah, S.Pd.SD','S1 PGSD, UMP','Calistung, Membaca & Pendampingan SD',['PAUD/TK','SD'],['Calistung','Membaca'],['Home Visit'],'Purwokerto Barat',60000,8,['Senin 15:00','Selasa 15:00','Kamis 15:00','Sabtu 10:00'],'6281234567004','Guru SD berpengalaman, mengajar lewat permainan agar anak betah belajar.'),
+SD(5,'Dimas Aryo','S1 Informatika, Telkom University','Pemrograman Dasar (Python & Web)',['SMA/UTBK','Umum'],['Pemrograman Dasar'],['Online'],'Purwokerto Timur',110000,3,['Selasa 20:00','Kamis 20:00','Sabtu 13:00'],'6281234567005','Software engineer. Belajar lewat proyek kecil, dari logika dasar sampai web sederhana.'),
+SD(6,'Ustadzah Laila','S1 Bahasa Arab, UIN Saizu','Mengaji (Tahsin) & Bahasa Arab',['SD','SMP','Umum'],['Mengaji','Bahasa Arab'],HV,'Purwokerto Selatan',70000,7,['Senin 18:30','Rabu 18:30','Jumat 15:30'],'6281234567006','Metode Iqra dan tahsin dengan sabar, cocok untuk anak maupun dewasa.'),
+SD(7,'Anisa Rahma, S.Pd','S1 PG-PAUD, UNNES','Calistung & Membaca Lancar (metode fonik)',['PAUD/TK','SD'],['Calistung','Membaca'],HV,'Purwokerto Utara',65000,4,['Selasa 15:30','Kamis 15:30','Sabtu 09:00'],'6281234567007','Belajar membaca, menulis, dan berhitung lewat permainan dan kartu huruf. Cocok untuk persiapan masuk SD.')];
+$('#seed').onclick=()=>{if(ME.role!='admin'||!confirm('Tulis 7 guru contoh ke Firestore?'))return;const w=writeBatch(db);SEED.forEach(({id,wa,pub})=>{w.set(doc(db,'tutors',String(id)),pub,{merge:true});w.set(doc(db,'tutorPrivate',String(id)),{whatsapp:wa})});w.commit().then(()=>toast('Data contoh dipublikasikan.')).catch(fail)};
 
-/* Data guru (publik, realtime) */
 onSnapshot(collection(db,'tutors'),s=>{
- const wa=Object.fromEntries(S.tutors.map(t=>[t.id,t.whatsapp]));
- S.tutors=s.docs.map(d=>({ulasan:[],jadwalTersedia:[],...d.data(),ulasan:(d.data().ulasan||[]).map(u=>Array.isArray(u)?u:[u.n,u.t]),id:+d.id,whatsapp:wa[+d.id]||''}));
- const f=first;first=false;f?render():refresh();
+ T=s.docs.map(d=>({ulasan:[],jadwalTersedia:[],...d.data(),id:+d.id}));
+ const k=JSON.stringify([T.flatMap(t=>t.mapel),T.map(t=>t.kecamatan)]);
+ if(R()[0]==''&&$('#grid')&&k==optKey)grid();else render();optKey=k;
 },fail);
+onSnapshot(collectionGroup(db,'reviews'),s=>{RV={};s.docs.forEach(d=>{const x=d.data();(RV[x.tid]=RV[x.tid]||[]).push({...x,uid:d.id})});Object.values(RV).forEach(a=>a.sort((p,q)=>q.createdAt-p.createdAt));
+ const p=R()[0],ae=document.activeElement;if(p==''&&$('#grid'))grid();else if(p=='guru'&&!(ae&&ae.name=='rt'))render()},e=>console.warn(e));
+const upMitra=()=>{const e=$('#mitra');if(e)e.outerHTML=mitra();if(R()[0]=='admin')render()};
+onSnapshot(collection(db,'sponsors'),s=>{SP=s.docs.map(d=>({...d.data(),id:d.id}));upMitra()},e=>console.warn(e));
+async function loadWA(id){if(!U||WA[id]!==undefined)return;WA[id]=null;try{WA[id]=(await getDoc(doc(db,'tutorPrivate',String(id)))).data().whatsapp}catch(e){}if(R()[1]==id)render()}
 
-/* Data pengajuan (sesuai peran) */
-function listenB(){
- unB&&unB();unB=null;S.bookings=[];
- if(!U){refresh();return}
- const c=collection(db,'bookings');
- const q=ME.role=='admin'?c:ME.role=='guru'?query(c,where('tutorId','==',+ME.tutorId)):query(c,where('waliUid','==',U.uid));
- unB=onSnapshot(q,async s=>{
-  S.bookings=s.docs.map(d=>({logPertemuan:[],...d.data(),id:d.id})).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
-  refresh();
-  for(const b of S.bookings.filter(b=>['Aktif','Selesai'].includes(b.status))){
-   const t=tut(b.tutorId);
-   if(t&&!t.whatsapp){try{const w=await getDoc(doc(db,'tutorPrivate',String(b.tutorId)));if(w.exists()){t.whatsapp=w.data().whatsapp;refresh()}}catch(e){}}
-  }
- },fail);
-}
-
-/* Auth + profil peran */
+/* ---------- auth & peran ---------- */
 onAuthStateChanged(auth,async u=>{
- U=u;ME={role:'wali'};
+ U=u;ME={role:'wali'};WA={};unA.forEach(f=>f());unA=[];APP=null;APPS=[];PH=null;PHS=[];ST={};STA=null;
  if(u){
-  try{const r=doc(db,'users',u.uid),s=await getDoc(r);
-   if(s.exists())ME=s.data();else await setDoc(r,{role:'wali',nama:u.displayName||'',email:u.email||''});
-  }catch(e){fail(e)}
-  if(ME.tutorId)guruId=+ME.tutorId;
-  if(ME.role=='admin')document.querySelector('footer button').textContent='Seed data guru (admin)';
+  try{const r=doc(db,'users',u.uid),s=await getDoc(r);if(s.exists())ME=s.data();else await setDoc(r,{role:'wali',nama:u.displayName||'',email:u.email||''})}catch(e){fail(e)}
+  unA.push(onSnapshot(doc(db,'tutorApplications',u.uid),s=>{APP=s.exists()?s.data():null;if(R()[0]=='daftar')render()},fail));
+  if(ME.role=='guru')unA.push(onSnapshot(doc(db,'tutorStats',String(ME.tutorId)),s=>{ST=s.exists()?s.data():{};if(R()[0]=='profil')render()},()=>{}));
+  if(ME.role=='guru')unA.push(onSnapshot(doc(db,'tutorPhotoRequests',String(ME.tutorId)),s=>{PH=s.exists()?s.data():null;if(R()[0]=='profil')render()},fail));
+  if(ME.role=='admin')unA.push(onSnapshot(collection(db,'tutorStats'),s=>{STA=s.docs.reduce((a,d)=>({views:a.views+(d.data().views||0),contacts:a.contacts+(d.data().contacts||0)}),{views:0,contacts:0});if(R()[0]=='tentang')render()},()=>{}));
+  if(ME.role=='admin')unA.push(onSnapshot(collection(db,'tutorPhotoRequests'),s=>{PHS=s.docs.map(d=>({...d.data(),id:d.id}));render()},fail));
+  if(ME.role=='admin')unA.push(onSnapshot(collection(db,'tutorApplications'),s=>{APPS=s.docs.map(d=>({...d.data(),uid:d.id}));render()},fail));
  }
- ab.textContent=u?'Keluar ('+(u.displayName||'akun').split(' ')[0]+')':'Masuk dengan Google';
- listenB();listenApps();render();
+ render();
 });
 
-/* Aksi → Firestore */
-const up=(id,d,m)=>updateDoc(doc(db,'bookings',id),d).then(()=>m&&toast(m)).catch(fail);
-window.submitBooking=async e=>{
- e.preventDefault();
- if(!U)return toast('Masuk dengan Google dulu untuk mengajukan les.');
- const f=e.target,n=+f.paket.value,t=cur;
- try{await setDoc(doc(collection(db,'bookings')),{tutorId:t.id,waliUid:U.uid,namaWali:f.wali.value.trim(),namaSiswa:f.siswa.value.trim(),jenjang:f.kelas.value.trim(),mapel:f.mapel.value,mode:f.mode.value,alamat:f.mode.value=='Home Visit'?f.alamat.value.trim():'',jadwalDipilih:f.jadwal.value,paket:n==4?'Paket 4x Pertemuan':'1x Trial',total:price(t,n),catatanKebutuhan:f.catatan.value.trim(),status:'Menunggu Konfirmasi',rating:null,logPertemuan:[],createdAt:Date.now()});
-  closeModal();toast('Pengajuan les berhasil dikirim!');go('wali');
- }catch(x){fail(x)}
-};
-window.setStatus=(id,s,m)=>up(id,{status:s},m);
-window.resp=(id,ok)=>up(id,{status:ok?'Menunggu Aktivasi':'Ditolak'},ok?'Jadwal diterima, menunggu aktivasi wali murid.':'Pengajuan ditolak.');
-window.aktifkan=async id=>{
- const b=S.bookings.find(x=>x.id==id);
- try{await updateDoc(doc(db,'bookings',id),{status:'Aktif'});
-  await setDoc(doc(db,'activeLinks',U.uid+'_'+b.tutorId),{bookingId:id,tutorId:b.tutorId});
-  toast('Jadwal dikonfirmasi, kontak WhatsApp terbuka!');
- }catch(x){fail(x)}
-};
-window.addLog=(e,id)=>{e.preventDefault();const f=e.target;up(id,{logPertemuan:arrayUnion({tanggal:f.tgl.value,materi:f.materi.value.trim(),catatan:f.cat.value.trim()})},'Log pertemuan tersimpan & terlihat oleh wali murid!')};
-window.rate=(id,n)=>up(id,{rating:n},'Terima kasih atas rating Anda!');
-window.saveProfil=e=>{e.preventDefault();updateDoc(doc(db,'tutors',String(guruId)),{tarifPerSesi:+e.target.tarif.value,available:e.target.av.checked}).then(()=>toast('Profil & tarif diperbarui!')).catch(fail)};
-window.resetDemo=async()=>{
- if(ME.role!='admin')return toast('Hanya admin yang bisa seed data.');
- if(!confirm('Tulis 6 guru dummy ke Firestore?'))return;
- const w=writeBatch(db);
- seed().tutors.forEach(t=>{const {whatsapp,ulasan,...p}=t;w.set(doc(db,'tutors',String(t.id)),{...p,ulasan:ulasan.map(u=>({n:u[0],t:u[1]}))});w.set(doc(db,'tutorPrivate',String(t.id)),{whatsapp})});
- try{await w.commit();toast('Data guru dipublikasikan.')}catch(x){fail(x)}
-};
-
-/* Guard tampilan */
-const vW=vWali,vG=vGuru,r0=render;
-window.vWali=()=>U?vW():box('Masuk dengan Google untuk melihat dan membuat pengajuan les.');
-window.vGuru=()=>!['guru','admin'].includes(ME.role)?box('Dashboard guru khusus akun guru terverifikasi. Hubungi admin PrivatKu untuk mendaftar sebagai guru.'):tut(guruId)?vG():box('Memuat data guru…');
-window.render=()=>{if(view=='daftar'||view=='admin'){nav();$('#app').innerHTML=view=='daftar'?vDaftar():ME.role=='admin'?vAdmin():box('Khusus admin.');ic();return}r0();if(view=='guru'&&ME.role!='admin'){const s=$('#app select');s&&s.remove()}};
-
-/* ===== Pendaftaran & verifikasi guru ===== */
-let APP=null,APPS=[],unA=[];
-function listenApps(){
- unA.forEach(f=>f());unA=[];APP=null;APPS=[];
- if(!U)return;
- unA.push(onSnapshot(doc(db,'tutorApplications',U.uid),s=>{APP=s.exists()?s.data():null;nav();if(view=='daftar')render()},fail));
- if(ME.role=='admin')unA.push(onSnapshot(collection(db,'tutorApplications'),s=>{APPS=s.docs.map(d=>({...d.data(),uid:d.id}));nav();if(view=='admin')render()},fail));
+/* ---------- router ---------- */
+const R=()=>location.hash.replace(/^#\/?/,'').split('/');
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+function nav(){
+ const p=R()[0],a=(h,l,on)=>`<a href="#/${h}" class="nav ${on?'on':''}">${l}</a>`,n=APPS.filter(x=>x.status=='pending').length+PHS.filter(x=>x.status=='pending').length;
+ $('#nav').innerHTML=a('','Cari Guru',p==''||p=='guru')+(!U||ME.role=='wali'?a('daftar','Jadi Guru',p=='daftar'):'')+(ME.role=='guru'?a('profil','Profil Saya',p=='profil'):'')+(ME.role=='admin'?a('admin','Admin'+(n?` <span class="badge">${n}</span>`:''),p=='admin'):'');
+ $('#auth').textContent=U?'Keluar':'Masuk dengan Google';
+ $('#seed').classList.toggle('hidden',ME.role!='admin');
 }
-const n0=nav;
-window.nav=()=>{n0();const el=$('#nav');
- if(U&&ME.role=='wali')el.insertAdjacentHTML('beforeend',`<button class="tab ${view=='daftar'?'on':''}" onclick="go('daftar')">Daftar Jadi Guru</button>`);
- if(ME.role=='admin'){const p=APPS.filter(a=>a.status=='pending').length;el.insertAdjacentHTML('beforeend',`<button class="tab ${view=='admin'?'on':''}" onclick="go('admin')">Admin${p?` <span class="ml-1 text-[10px] px-1.5 rounded-full bg-[#bd00ff] text-white">${p}</span>`:''}</button>`)}};
-const shrink=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,1000/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.7))};i.onerror=no;i.src=r.result};r.onerror=no;r.readAsDataURL(f)});
-const JJ=['PAUD/TK','SD','SMP','SMA/UTBK','Umum'],MM=['Home Visit','Online'];
-const cb=(n,a)=>a.map(x=>`<label class="flex items-center gap-1.5 text-sm"><input type="checkbox" name="${n}" value="${x}" class="accent-cyan-400">${x}</label>`).join('');
-const fld=(l,n,x='',c='')=>`<div class="${c}"><label class="lbl">${l}</label><input name="${n}" required class="inp" ${x}></div>`;
-function vDaftar(){
- if(!U)return box('Masuk dengan Google untuk mendaftar sebagai guru.');
- if(APP&&APP.status=='pending')return box('⏳ Pendaftaran Anda sedang ditinjau admin. Anda akan menjadi guru terverifikasi setelah disetujui.');
- return `<h2 class="text-2xl font-bold mb-1">Daftar Jadi Guru Privat</h2><p class="text-sm text-gray-400 mb-4">Isi data dan unggah dokumen. Setelah diverifikasi admin, profil Anda tampil dengan badge Terverifikasi.</p>
- ${APP&&APP.status=='rejected'?`<div class="glass p-3 mb-4 text-sm text-red-300">Pendaftaran sebelumnya ditolak: ${esc(APP.alasan||'-')}. Silakan perbaiki dan kirim ulang.</div>`:''}
- <form onsubmit="daftarGuru(event)" class="glass p-4 grid gap-3 sm:grid-cols-2 max-w-3xl">
- ${fld('Nama lengkap','nama',`value="${esc(U.displayName||'')}"`)}${fld('Pendidikan / kampus','pendidikan','placeholder="S1 Matematika, UNNES"')}
- ${fld('Spesialisasi','spes','placeholder="Matematika SMP & SMA"','sm:col-span-2')}
- <div><label class="lbl">Jenjang</label><div class="flex flex-wrap gap-3">${cb('jenjang',JJ)}</div></div><div><label class="lbl">Mode mengajar</label><div class="flex gap-3">${cb('mode',MM)}</div></div>
- ${fld('Mata pelajaran (pisahkan koma)','mapel','placeholder="Calistung, Membaca"')}${fld('Kecamatan','kec','placeholder="Purwokerto Timur"')}
- ${fld('Tarif per sesi (Rp)','tarif','type="number" min="20000" step="5000"')}${fld('WhatsApp (format 62…)','wa','placeholder="6281234567890"')}
- ${fld('Slot jadwal (pisahkan koma)','jadwal','placeholder="Senin 16:00, Rabu 16:00"','sm:col-span-2')}
- <div class="sm:col-span-2"><label class="lbl">Tentang &amp; pengalaman mengajar</label><textarea name="tentang" required class="inp" rows="3"></textarea></div>
+function render(){
+ nav();const [p,id]=R();
+ const v={'':cari,guru:()=>profil(id),daftar,profil:editProfil,admin:adminV,tentang,privasi:()=>legal('privasi'),syarat:()=>legal('syarat')}[p]||cari;
+ $('#app').innerHTML=v();if(!p||!v||v==cari)grid();ic();
+}
+
+/* ---------- cari guru ---------- */
+function cari(){
+ const u=a=>[...new Set(a)].sort(),sel=(k,l,o)=>`<select class="inp" onchange="F.${k}=this.value;grid()"><option value="">${l}</option>${o.map(x=>`<option ${F[k]==x?'selected':''}>${x}</option>`).join('')}</select>`;
+ return `<section class="text-center py-8"><h1 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight">Temukan guru les privat<br><span class="bg-gradient-to-r from-blue-400 to-violet-400 bg-clip-text text-transparent">yang tepat untuk anak Anda</span></h1>
+ <p class="text-gray-400 mt-3 max-w-xl mx-auto">Direktori guru terverifikasi di Purwokerto. Lihat profil, bandingkan, dan hubungi langsung.</p>
+ <div class="flex justify-center gap-8 mt-6 text-sm"><div><b class="text-2xl text-white">${T.length}</b><br><span class="text-gray-400">Guru</span></div><div><b class="text-2xl text-white">${u(T.flatMap(t=>t.mapel)).length}</b><br><span class="text-gray-400">Mata pelajaran</span></div><div><b class="text-2xl text-white">100%</b><br><span class="text-gray-400">Terverifikasi</span></div></div></section>
+ ${mitra()}<div class="card p-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4"><input class="inp lg:col-span-2" placeholder="Cari nama, keahlian, atau mata pelajaran…" value="${esc(F.q)}" oninput="F.q=this.value;grid()">
+ ${sel('jenjang','Semua Jenjang',['PAUD/TK','SD','SMP','SMA/UTBK','Umum'])}${sel('mapel','Semua Mapel',u(T.flatMap(t=>t.mapel)))}${sel('mode','Semua Mode',HV)}${sel('kec','Semua Lokasi',u(T.map(t=>t.kecamatan)))}
+ <select class="inp" onchange="F.max=this.value;grid()">${[['','Semua Tarif'],[70000,'≤ Rp70.000'],[90000,'≤ Rp90.000'],[110000,'≤ Rp110.000'],[150000,'≤ Rp150.000']].map(([v,l])=>`<option value="${v}" ${F.max==v?'selected':''}>${l}</option>`).join('')}</select>
+ <select class="inp" onchange="F.sort=this.value;grid()">${[['exp','Paling berpengalaman'],['rt','Rating tertinggi'],['lo','Tarif terendah'],['hi','Tarif tertinggi']].map(([v,l])=>`<option value="${v}" ${F.sort==v?'selected':''}>${l}</option>`).join('')}</select></div>
+ <p id="cnt" class="text-xs text-gray-400 mt-4 mb-2"></p><div id="grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>`;
+}
+W.F=F;
+W.grid=function(){
+ const g=$('#grid');if(!g)return;const q=F.q.toLowerCase();
+ const r=T.filter(t=>(!q||(t.nama+t.spesialisasi+t.mapel.join(' ')).toLowerCase().includes(q))&&(!F.jenjang||t.jenjang.includes(F.jenjang))&&(!F.mapel||t.mapel.includes(F.mapel))&&(!F.mode||t.mode.includes(F.mode))&&(!F.kec||t.kecamatan==F.kec)&&(!F.max||t.tarifPerSesi<=+F.max))
+ .sort((a,b)=>F.sort=='rt'?((rate(b.id)||{avg:0}).avg-(rate(a.id)||{avg:0}).avg):F.sort=='lo'?a.tarifPerSesi-b.tarifPerSesi:F.sort=='hi'?b.tarifPerSesi-a.tarifPerSesi:(b.pengalaman||0)-(a.pengalaman||0));
+ $('#cnt').textContent=r.length+' guru ditemukan';
+ g.innerHTML=r.length?r.map(t=>`<a href="#/guru/${t.id}" class="card overflow-hidden block hover:border-blue-400/40 hover:-translate-y-0.5 transition">
+  <div class="h-16" style="${banner(t)}"></div><div class="px-4 pb-4 -mt-8">${avatar(t)}
+  <h3 class="font-bold mt-2 leading-tight">${esc(t.nama)} ${t.verified?ver:''}</h3><p class="text-sm text-gray-300 leading-snug">${esc(t.spesialisasi)}</p><p class="text-xs text-gray-500 mt-1">${esc(t.pendidikan)}</p>
+  <p class="text-xs text-gray-400 mt-2 flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i>${esc(t.kecamatan)} · ${t.pengalaman||0} th pengalaman${rt(t.id)}</p>
+  <div class="flex flex-wrap gap-1 mt-3">${t.mapel.slice(0,3).map(m=>`<span class="chip">${esc(m)}</span>`).join('')}</div>
+  <div class="flex justify-between items-center mt-3 text-sm"><span><b>${rp(t.tarifPerSesi)}</b><span class="text-xs text-gray-500">/sesi</span></span><span class="text-xs ${t.available?'text-emerald-400':'text-gray-500'}">● ${t.available?'Terbuka untuk murid':'Belum menerima murid'}</span></div></div></a>`).join(''):'<p class="col-span-full text-center text-gray-400 py-10">Tidak ada guru yang cocok. Coba ubah filter.</p>';
+ ic();
+};
+
+/* ---------- profil guru (publik) ---------- */
+W.salin=()=>{navigator.clipboard&&navigator.clipboard.writeText(location.href);toast('Tautan profil disalin.')};
+function profil(id){
+ const t=T.find(x=>x.id==id);if(!t)return box('Memuat profil…');loadWA(t.id);trackView(t.id);const wa=WA[t.id];
+ const cta=!U?`<button class="btn" onclick="login()">Masuk untuk menghubungi</button>`:wa?`<a class="btn" onclick="trackContact(${t.id})" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent('Halo '+t.nama+', saya menemukan profil Anda di PrivatKu dan ingin bertanya tentang les.')}"><i data-lucide="message-circle" class="w-4 h-4"></i>Hubungi via WhatsApp</a>`:`<button class="btn opacity-60" disabled>Memuat kontak…</button>`;
+ const sec=(h,b)=>`<section class="card p-5 mt-4"><h2 class="font-bold mb-2">${h}</h2>${b}</section>`,ch=a=>a.map(x=>`<span class="chip">${esc(x)}</span>`).join(' ');
+ return `<a href="#/" class="text-sm text-gray-400 hover:text-white">← Kembali ke pencarian</a><div class="grid gap-4 lg:grid-cols-3 mt-3"><div class="lg:col-span-2">
+ <div class="card overflow-hidden"><div class="h-28 sm:h-36" style="${banner(t)}"></div><div class="px-5 pb-5 -mt-12">${avatar(t,'w-24 h-24 text-3xl')}
+  <h1 class="text-2xl font-extrabold mt-2">${esc(t.nama)} ${t.verified?ver:''}</h1><p class="text-gray-300">${esc(t.spesialisasi)}</p>${rate(t.id)?`<p class="text-sm mt-1">${rt(t.id).slice(3)}</p>`:''}
+  <p class="text-sm text-gray-400 mt-1">${esc(t.pendidikan)} · ${esc(t.kecamatan)}</p>
+  <div class="flex flex-wrap gap-2 mt-4">${cta}<button class="btn2" onclick="salin()"><i data-lucide="share-2" class="w-4 h-4"></i>Bagikan</button></div>
+  ${U?'':'<p class="text-xs text-gray-500 mt-2">Kontak WhatsApp hanya terlihat oleh pengguna yang sudah masuk, untuk menjaga privasi guru.</p>'}</div></div>
+ ${sec('Tentang',`<p class="text-sm text-gray-300 whitespace-pre-line">${esc(t.tentang)}</p>`)}
+ ${sec('Keahlian',`<div class="flex flex-wrap gap-1.5">${ch(t.mapel)}</div><p class="text-xs text-gray-500 mt-3 mb-1">Jenjang</p><div class="flex flex-wrap gap-1.5">${ch(t.jenjang)}</div>`)}
+ ${sec('Ketersediaan jadwal',t.jadwalTersedia.length?`<div class="flex flex-wrap gap-1.5">${t.jadwalTersedia.map(j=>`<span class="chip !text-emerald-300 !bg-emerald-400/10 !border-emerald-400/30">${esc(j)}</span>`).join('')}</div><p class="text-xs text-gray-500 mt-2">Jadwal dapat dinegosiasikan langsung dengan guru.</p>`:'<p class="text-sm text-gray-500">Belum ada slot.</p>')}
+ ${reviews(t)}</div>
+ <aside><div class="card p-5 lg:sticky lg:top-20"><p class="text-xs text-gray-500">Tarif per sesi</p><p class="text-2xl font-extrabold">${rp(t.tarifPerSesi)}</p>
+  <dl class="text-sm mt-4 space-y-3"><div class="flex justify-between"><dt class="text-gray-400">Pengalaman</dt><dd>${t.pengalaman||0} tahun</dd></div><div class="flex justify-between"><dt class="text-gray-400">Mode</dt><dd>${esc(t.mode.join(' · '))}</dd></div><div class="flex justify-between"><dt class="text-gray-400">Lokasi</dt><dd>${esc(t.kecamatan)}</dd></div>
+  <div class="flex justify-between"><dt class="text-gray-400">Status</dt><dd class="${t.available?'text-emerald-400':'text-gray-500'}">${t.available?'Terbuka untuk murid':'Belum menerima murid'}</dd></div></dl>
+  <p class="text-xs text-gray-500 mt-4">Tarif dan jadwal disepakati langsung antara Anda dan guru. PrivatKu tidak memproses pembayaran.</p></div></aside></div>`;
+}
+
+/* ---------- form guru ---------- */
+const JJ=['PAUD/TK','SD','SMP','SMA/UTBK','Umum'];
+const cb=(n,a,s=[])=>a.map(x=>`<label class="flex items-center gap-1.5 text-sm"><input type="checkbox" name="${n}" value="${x}" ${s.includes(x)?'checked':''} class="accent-blue-500">${x}</label>`).join('');
+const fld=(l,n,x='',c='',v='')=>`<div class="${c}"><label class="lbl">${l}</label><input name="${n}" required class="inp" value="${esc(v)}" ${x}></div>`;
+const vals=f=>{const v=n=>f[n].value.trim(),ck=n=>[...f.querySelectorAll(`[name=${n}]:checked`)].map(x=>x.value),L=n=>v(n).split(',').map(s=>s.trim()).filter(Boolean);return {spesialisasi:v('spes'),jenjang:ck('jenjang'),mode:ck('mode'),mapel:L('mapel'),kecamatan:v('kec'),tarifPerSesi:+v('tarif'),pengalaman:+v('exp'),jadwalTersedia:L('jadwal'),tentang:v('tentang'),_wa:v('wa')}};
+const ok=d=>d.jenjang.length&&d.mode.length&&d.jadwalTersedia.length&&d.mapel.length?(/^62\d{8,13}$/.test(d._wa)||(toast('Format WhatsApp: 62812xxxxxxx'),0)):(toast('Lengkapi jenjang, mode, mapel, dan jadwal.'),0);
+const common=(p={},w='')=>`${fld('Spesialisasi / headline','spes','placeholder="Matematika SMP & SMA"','sm:col-span-2',p.spesialisasi)}
+ <div><label class="lbl">Jenjang</label><div class="flex flex-wrap gap-3">${cb('jenjang',JJ,p.jenjang)}</div></div><div><label class="lbl">Mode mengajar</label><div class="flex gap-3">${cb('mode',HV,p.mode)}</div></div>
+ ${fld('Mata pelajaran (pisahkan koma)','mapel','','',(p.mapel||[]).join(', '))}${fld('Kecamatan','kec','','',p.kecamatan)}
+ ${fld('Tarif per sesi (Rp)','tarif','type="number" min="20000" step="5000"','',p.tarifPerSesi)}${fld('Pengalaman (tahun)','exp','type="number" min="0"','',p.pengalaman)}
+ ${fld('WhatsApp (format 62…)','wa','placeholder="6281234567890"','',w)}${fld('Slot jadwal (pisahkan koma)','jadwal','placeholder="Senin 16:00, Rabu 16:00"','',(p.jadwalTersedia||[]).join(', '))}
+ <div class="sm:col-span-2"><label class="lbl">Tentang &amp; pengalaman mengajar</label><textarea name="tentang" required class="inp" rows="4">${esc(p.tentang||'')}</textarea></div>`;
+const shrink=f=>new Promise((o,n)=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,1000/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);o(c.toDataURL('image/jpeg',.7))};i.onerror=n;i.src=r.result};r.onerror=n;r.readAsDataURL(f)});
+
+function daftar(){
+ if(!U)return `<div class="card p-8 text-center"><h2 class="text-xl font-bold mb-2">Jadi guru di PrivatKu</h2><p class="text-gray-400 text-sm mb-4">Masuk dengan Google untuk membuat profil guru Anda.</p><button class="btn" onclick="login()">Masuk dengan Google</button></div>`;
+ if(ME.role!='wali')return box('Akun Anda sudah terdaftar sebagai guru atau admin.');
+ if(APP&&APP.status=='pending')return box('⏳ Pendaftaran Anda sedang ditinjau admin. Profil akan tampil setelah diverifikasi.');
+ return `<h2 class="text-2xl font-bold mb-1">Daftar Jadi Guru</h2><p class="text-sm text-gray-400 mb-4">Lengkapi profil dan unggah dokumen. Dokumen dihapus setelah verifikasi selesai.</p>
+ ${APP&&APP.status=='rejected'?`<div class="card p-3 mb-4 text-sm text-red-300">Pendaftaran sebelumnya ditolak: ${esc(APP.alasan||'-')}. Silakan perbaiki dan kirim ulang.</div>`:''}
+ <form onsubmit="daftarGuru(event)" class="card p-5 grid gap-3 sm:grid-cols-2 max-w-3xl">${fld('Nama lengkap','nama','','',U.displayName||'')}${fld('Pendidikan / kampus','pendidikan','placeholder="S1 Matematika, UNNES"')}${common()}
  <div><label class="lbl">Foto KTP</label><input type="file" name="ktp" accept="image/*" required class="inp"></div><div><label class="lbl">Foto Ijazah / KHS / Kartu Mahasiswa</label><input type="file" name="ijazah" accept="image/*" required class="inp"></div>
- <label class="sm:col-span-2 flex gap-2 text-xs text-gray-400"><input type="checkbox" required class="accent-cyan-400">Saya menyatakan data benar dan dokumen hanya dipakai untuk verifikasi.</label>
+ <label class="sm:col-span-2 flex gap-2 text-xs text-gray-400"><input type="checkbox" required class="accent-blue-500">Data yang saya isi benar. Dokumen hanya dipakai untuk verifikasi, dihapus setelah keputusan, dan saya menyetujui Kebijakan Privasi.</label>
  <button class="btn sm:col-span-2">Kirim Pendaftaran</button></form>`;
 }
-window.daftarGuru=async e=>{
- e.preventDefault();const f=e.target,v=n=>f[n].value.trim(),ck=n=>[...f.querySelectorAll(`[name=${n}]:checked`)].map(x=>x.value);
- const jadwal=v('jadwal').split(',').map(s=>s.trim()).filter(Boolean);
- if(!ck('jenjang').length||!ck('mode').length||!jadwal.length)return toast('Lengkapi jenjang, mode, dan jadwal.');
- if(!/^62\d{8,13}$/.test(v('wa')))return toast('Format WhatsApp harus 62812xxxxxxx');
- const btn=f.querySelector('button');btn.disabled=true;btn.textContent='Mengirim…';
- try{
-  const [k,i]=await Promise.all([shrink(f.ktp.files[0]),shrink(f.ijazah.files[0])]);
-  await setDoc(doc(db,'tutorApplications',U.uid),{nama:v('nama'),pendidikan:v('pendidikan'),spesialisasi:v('spes'),jenjang:ck('jenjang'),mode:ck('mode'),mapel:v('mapel').split(',').map(s=>s.trim()).filter(Boolean),kecamatan:v('kec'),tarifPerSesi:+v('tarif'),whatsapp:v('wa'),jadwalTersedia:jadwal,tentang:v('tentang'),status:'pending',alasan:'',createdAt:Date.now(),email:U.email||''});
-  await setDoc(doc(db,'tutorApplications',U.uid,'files','ktp'),{data:k});
-  await setDoc(doc(db,'tutorApplications',U.uid,'files','ijazah'),{data:i});
+W.daftarGuru=async e=>{
+ e.preventDefault();const f=e.target,d=vals(f);if(!ok(d))return;
+ const btn=f.querySelector('button.btn');btn.disabled=true;btn.textContent='Mengirim…';
+ try{const [k,i]=await Promise.all([shrink(f.ktp.files[0]),shrink(f.ijazah.files[0])]),{_wa,...p}=d;
+  await setDoc(doc(db,'tutorApplications',U.uid),{...p,nama:f.nama.value.trim(),pendidikan:f.pendidikan.value.trim(),whatsapp:_wa,status:'pending',alasan:'',createdAt:Date.now(),email:U.email||''});
+  await setDoc(doc(db,'tutorApplications',U.uid,'files','ktp'),{data:k});await setDoc(doc(db,'tutorApplications',U.uid,'files','ijazah'),{data:i});
   toast('Pendaftaran terkirim! Admin akan meninjau dokumen Anda.');
  }catch(x){fail(x);btn.disabled=false;btn.textContent='Kirim Pendaftaran'}
 };
-function vAdmin(){
- const L=[...APPS].sort((a,b)=>(a.status=='pending'?0:1)-(b.status=='pending'?0:1)||b.createdAt-a.createdAt);
- const lb={pending:['Menunggu Konfirmasi','Perlu ditinjau'],approved:['Aktif','Terverifikasi'],rejected:['Ditolak','Ditolak']};
- return `<h2 class="text-2xl font-bold mb-4">Admin: Verifikasi Guru</h2>`+(L.length?L.map(a=>`<div class="glass p-4 mb-3 text-sm"><div class="flex justify-between gap-2"><b>${esc(a.nama)}</b><span class="text-xs px-2.5 py-1 rounded-full border ${SC[lb[a.status][0]]}">${lb[a.status][1]}</span></div>
- <p class="text-xs text-gray-400 mt-1">${esc(a.email)} · +${esc(a.whatsapp)}<br>${esc(a.pendidikan)} · ${esc(a.spesialisasi)}<br>${esc(a.jenjang.join(', '))} · ${esc(a.mapel.join(', '))} · ${esc(a.mode.join(', '))} · ${esc(a.kecamatan)} · ${rp(a.tarifPerSesi)}<br>Jadwal: ${esc(a.jadwalTersedia.join(', '))}<br>${esc(a.tentang)}${a.alasan?'<br>Alasan: '+esc(a.alasan):''}</p>
- <div class="flex flex-wrap gap-2 mt-3"><button class="btn2" onclick="lihatDok('${a.uid}')">Lihat Dokumen</button>${a.status=='pending'?`<button class="btn" onclick="setujui('${a.uid}')">Setujui &amp; Verifikasi</button><button class="btn2" onclick="tolakGuru('${a.uid}')">Tolak</button>`:''}</div></div>`).join(''):'<p class="text-gray-400 text-sm">Belum ada pendaftaran guru.</p>');
+function editProfil(){
+ const t=T.find(x=>x.id==ME.tutorId);if(ME.role!='guru'||!t)return box('Memuat profil…');loadWA(t.id);
+ return `<div class="flex justify-between items-center mb-4"><h2 class="text-2xl font-bold">Profil Saya</h2><a class="btn2" href="#/guru/${t.id}">Lihat profil publik</a></div>
+ ${statBox()}${fotoBox(t)}<form onsubmit="simpanProfil(event)" class="card p-5 grid gap-3 sm:grid-cols-2 max-w-3xl">${common(t,WA[t.id]||'')}
+ <label class="sm:col-span-2 flex items-center gap-2 text-sm"><input type="checkbox" name="av" ${t.available?'checked':''} class="accent-emerald-500 w-4 h-4"> Terbuka menerima murid baru</label>
+ <p class="sm:col-span-2 text-xs text-gray-500">Nama dan pendidikan hanya dapat diubah admin karena sudah diverifikasi.</p><button class="btn sm:col-span-2">Simpan Profil</button></form>`;
 }
-window.lihatDok=async uid=>{
- try{const [k,i]=await Promise.all(['ktp','ijazah'].map(n=>getDoc(doc(db,'tutorApplications',uid,'files',n))));
-  showModal(`<h3 class="font-bold mb-3">Dokumen Verifikasi</h3><p class="lbl">KTP</p><img src="${k.data().data}" class="rounded-lg mb-3 max-w-full"><p class="lbl">Ijazah / KHS</p><img src="${i.data().data}" class="rounded-lg max-w-full">`);
- }catch(x){fail(x)}
-};
-window.setujui=async uid=>{
+W.simpanProfil=async e=>{e.preventDefault();const f=e.target,d=vals(f);if(!ok(d))return;const {_wa,...p}=d;
+ try{await updateDoc(doc(db,'tutors',String(ME.tutorId)),{...p,available:f.av.checked});await setDoc(doc(db,'tutorPrivate',String(ME.tutorId)),{whatsapp:_wa});WA[ME.tutorId]=_wa;toast('Profil diperbarui!')}catch(x){fail(x)}};
+
+/* ---------- admin ---------- */
+function adminV(){
+ if(ME.role!='admin')return box('Khusus admin.');
+ const L=[...APPS].sort((a,b)=>(a.status=='pending'?0:1)-(b.status=='pending'?0:1)||b.createdAt-a.createdAt),lb={pending:'Perlu ditinjau',approved:'Terverifikasi',rejected:'Ditolak'};
+ return fotoAdmin()+sponsorAdmin()+`<h2 class="text-2xl font-bold mb-4">Admin: Verifikasi Guru</h2>`+(L.length?L.map(a=>`<div class="card p-4 mb-3 text-sm"><div class="flex justify-between gap-2"><b>${esc(a.nama)}</b><span class="chip">${lb[a.status]}</span></div>
+ <p class="text-xs text-gray-400 mt-1">${esc(a.email)} · +${esc(a.whatsapp)}<br>${esc(a.pendidikan)} · ${esc(a.spesialisasi)} · ${a.pengalaman||0} th<br>${esc(a.jenjang.join(', '))} · ${esc(a.mapel.join(', '))} · ${esc(a.mode.join(', '))} · ${esc(a.kecamatan)} · ${rp(a.tarifPerSesi)}<br>Jadwal: ${esc(a.jadwalTersedia.join(', '))}<br>${esc(a.tentang)}${a.alasan?'<br>Alasan: '+esc(a.alasan):''}</p>
+ ${a.status=='pending'?`<div class="flex flex-wrap gap-2 mt-3"><button class="btn2" onclick="lihatDok('${a.uid}')">Lihat Dokumen</button><button class="btn" onclick="setujui('${a.uid}')">Setujui &amp; Verifikasi</button><button class="btn2" onclick="tolakGuru('${a.uid}')">Tolak</button></div>`:''}</div>`).join(''):'<p class="text-sm text-gray-400">Belum ada pendaftaran guru.</p>');
+}
+W.lihatDok=async uid=>{try{const [k,i]=await Promise.all(['ktp','ijazah'].map(n=>getDoc(doc(db,'tutorApplications',uid,'files',n))));if(!k.exists()||!i.exists())return toast('Dokumen sudah dihapus.');
+ showModal(`<h3 class="font-bold mb-3">Dokumen Verifikasi</h3><p class="lbl">KTP</p><img src="${k.data().data}" class="rounded-lg mb-3 max-w-full"><p class="lbl">Ijazah / KHS</p><img src="${i.data().data}" class="rounded-lg max-w-full">`)}catch(x){fail(x)}};
+const delDocs=(w,uid)=>['ktp','ijazah'].forEach(n=>w.delete(doc(db,'tutorApplications',uid,'files',n)));
+W.setujui=async uid=>{
  const a=APPS.find(x=>x.uid==uid);if(!a||!confirm('Verifikasi '+a.nama+' sebagai guru?'))return;
- const id=Math.max(0,...S.tutors.map(t=>t.id))+1,w=writeBatch(db),{whatsapp,email,status,alasan,createdAt,uid:_u,...p}=a;
- w.set(doc(db,'tutors',String(id)),{...p,foto:'',rating:0,totalUlasan:0,verified:true,available:true,ulasan:[],ownerUid:uid});
- w.set(doc(db,'tutorPrivate',String(id)),{whatsapp});
- w.update(doc(db,'users',uid),{role:'guru',tutorId:id});
- w.update(doc(db,'tutorApplications',uid),{status:'approved',tutorId:id});
+ const id=Math.max(0,...T.map(t=>t.id))+1,w=writeBatch(db),{whatsapp,email,status,alasan,createdAt,uid:_u,...p}=a;
+ w.set(doc(db,'tutors',String(id)),{...p,verified:true,available:true,rating:0,totalUlasan:0,ulasan:[],ownerUid:uid});
+ w.set(doc(db,'tutorPrivate',String(id)),{whatsapp});w.update(doc(db,'users',uid),{role:'guru',tutorId:id});
+ w.update(doc(db,'tutorApplications',uid),{status:'approved',tutorId:id});delDocs(w,uid);
  try{await w.commit();toast('Guru terverifikasi & profil dipublikasikan!')}catch(x){fail(x)}
 };
-window.tolakGuru=async uid=>{
- const r=prompt('Alasan penolakan (akan terlihat oleh pendaftar):');if(r===null)return;
- updateDoc(doc(db,'tutorApplications',uid),{status:'rejected',alasan:r.trim()||'Dokumen belum memenuhi syarat'}).then(()=>toast('Pendaftaran ditolak.')).catch(fail);
-};
+W.tolakGuru=async uid=>{const r=prompt('Alasan penolakan (terlihat oleh pendaftar):');if(r===null)return;const w=writeBatch(db);
+ w.update(doc(db,'tutorApplications',uid),{status:'rejected',alasan:r.trim()||'Dokumen belum memenuhi syarat'});delDocs(w,uid);w.commit().then(()=>toast('Pendaftaran ditolak & dokumen dihapus.')).catch(fail)};
+
+/* ---------- modal & legal ---------- */
+function showModal(h){const m=$('#modal');m.innerHTML=`<div class="card relative w-full max-w-2xl my-auto p-5"><button onclick="closeModal()" aria-label="Tutup" class="absolute top-3 right-3 p-1.5 rounded-lg hover:bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>${h}</div>`;m.classList.remove('hidden');m.classList.add('flex');ic()}
+W.closeModal=()=>{const m=$('#modal');m.classList.add('hidden');m.classList.remove('flex')};
+$('#modal').onclick=e=>{if(e.target.id=='modal')closeModal()};addEventListener('keydown',e=>{if(e.key=='Escape')closeModal()});
+const LG={privasi:['Kebijakan Privasi',[
+['Pengelola','PrivatKu dikelola oleh [NAMA PENGELOLA / BADAN USAHA]. Kontak: [EMAIL KONTAK].'],
+['Data yang dikumpulkan','Akun Google (nama, email); untuk guru: profil mengajar, nomor WhatsApp, serta foto KTP dan ijazah untuk verifikasi.'],
+['Penggunaan','Data dipakai untuk menampilkan direktori guru, memverifikasi guru, dan menjaga keamanan layanan. Kami tidak menjual data pribadi.'],
+['Dokumen verifikasi','KTP dan ijazah hanya dilihat admin dan dihapus dari sistem setelah pendaftaran disetujui atau ditolak.'],
+['Nomor WhatsApp','Nomor guru hanya terlihat oleh pengguna yang sudah masuk. Hubungan selanjutnya antara pengguna dan guru berlangsung di luar PrivatKu.'],
+['Statistik kunjungan','PrivatKu menghitung jumlah kunjungan profil dan klik tombol Hubungi sebagai angka agregat untuk guru, tanpa menyimpan identitas pengunjung.'],
+['Keamanan & hak Anda','Data disimpan di Google Firebase dengan aturan akses berbasis peran. Anda dapat meminta akses, perbaikan, atau penghapusan data lewat [EMAIL KONTAK].']]],
+syarat:['Syarat dan Ketentuan',[
+['Peran PrivatKu','PrivatKu adalah direktori yang menampilkan profil guru les privat. PrivatKu bukan penyelenggara les, tidak memproses pembayaran, dan bukan pihak dalam kesepakatan antara pengguna dan guru.'],
+['Verifikasi','Badge Terverifikasi berarti identitas dan dokumen guru telah diperiksa, bukan jaminan kualitas atau hasil belajar. Pengguna tetap perlu menilai sendiri kecocokan guru.'],
+['Kewajiban guru','Data dan dokumen harus asli dan terbaru. Guru bersikap sopan dan profesional serta menjaga keselamatan anak.'],
+['Kewajiban pengguna','Gunakan kontak guru hanya untuk keperluan les. Dilarang menyalahgunakan data, melakukan penipuan, atau pelecehan. Dampingi anak, terutama pada sesi tatap muka.'],
+['Iklan dan Mitra','Bagian Mitra PrivatKu adalah ruang iklan. PrivatKu tidak bertanggung jawab atas produk atau layanan milik pihak mitra.'],
+['Penangguhan','PrivatKu dapat menyembunyikan profil atau menangguhkan akun yang melanggar. Laporkan masalah ke [EMAIL KONTAK].'],
+['Batas tanggung jawab & hukum','PrivatKu tidak bertanggung jawab atas perselisihan atau kerugian antara pengguna dan guru, sejauh diizinkan hukum Republik Indonesia.']]]};
+function legal(k){const [t,s]=LG[k];return `<article class="card p-6 max-w-3xl mx-auto"><h2 class="text-2xl font-bold">${t}</h2><p class="text-xs text-gray-500 mb-4">Terakhir diperbarui: Desember 2026</p>${s.map(([h,p],i)=>`<h3 class="font-semibold mt-4">${i+1}. ${h}</h3><p class="text-sm text-gray-300 mt-1">${p}</p>`).join('')}<a class="btn2 mt-6" href="#/">Kembali</a></article>`}
+
+/* ---------- ulasan ---------- */
+function reviews(t){
+ const a=RV[t.id]||[],s=rate(t.id),mine=U&&a.find(x=>x.uid==U.uid),own=ME.tutorId==t.id,star=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+ const form=!U?`<p class="text-sm text-gray-400 mt-3">Masuk dengan Google untuk menulis ulasan.</p>`:own?'':`<form onsubmit="kirimUlasan(event,${t.id})" class="mt-4 grid gap-2"><label class="lbl">${mine?'Perbarui ulasan Anda':'Tulis ulasan'}</label>
+  <select name="rr" class="inp !w-auto">${[5,4,3,2,1].map(n=>`<option value="${n}" ${mine&&mine.r==n?'selected':''}>${'★'.repeat(n)} (${n})</option>`).join('')}</select>
+  <textarea name="rt" required maxlength="500" rows="3" class="inp" placeholder="Ceritakan pengalaman belajar dengan guru ini…">${esc(mine?mine.t:'')}</textarea>
+  <div class="flex gap-2"><button class="btn">${mine?'Perbarui Ulasan':'Kirim Ulasan'}</button>${mine?`<button type="button" class="btn2" onclick="hapusUlasan(${t.id},'${U.uid}')">Hapus</button>`:''}</div></form>`;
+ return `<section class="card p-5 mt-4"><h2 class="font-bold mb-3">Ulasan${s?` · <span class="text-amber-300">★ ${s.avg}</span> <span class="text-gray-500 text-sm">(${s.n})</span>`:''}</h2>`+(a.length?a.map(x=>`<div class="mb-3 text-sm"><div class="flex justify-between"><b>${esc(x.n)}</b><span class="text-amber-300 text-xs">${star(x.r)}</span></div><p class="text-gray-300 mt-0.5">${esc(x.t)}</p>${ME.role=='admin'?`<button class="text-xs text-red-300 underline" onclick="hapusUlasan(${t.id},'${x.uid}')">Hapus (admin)</button>`:''}</div>`).join(''):'<p class="text-sm text-gray-500">Belum ada ulasan.</p>')+form+'</section>';
+}
+W.kirimUlasan=async(e,id)=>{e.preventDefault();const f=e.target;
+ try{await setDoc(doc(db,'tutors',String(id),'reviews',U.uid),{tid:id,n:(U.displayName||'Pengguna').split(' ')[0],r:+f.rr.value,t:f.rt.value.trim(),createdAt:Date.now()});toast('Ulasan terkirim. Terima kasih!')}catch(x){fail(x)}};
+W.hapusUlasan=(id,uid)=>{if(confirm('Hapus ulasan ini?'))deleteDoc(doc(db,'tutors',String(id),'reviews',uid)).then(()=>toast('Ulasan dihapus.')).catch(fail)};
+
+/* ---------- foto profil (disetujui admin) ---------- */
+const fotoBox=t=>`<div class="card p-5 mb-4 max-w-3xl flex flex-wrap items-center gap-4">${avatar(t,'w-20 h-20 text-2xl')}<div class="text-sm flex-1 min-w-[200px]"><b>Foto profil</b><p class="text-xs text-gray-400">${PH?(PH.status=='pending'?'⏳ Foto baru sedang ditinjau admin.':'Foto ditolak: '+esc(PH.alasan||'tidak sesuai')+'. Silakan unggah ulang.'):'Gunakan foto wajah yang jelas dan sopan. Foto ditinjau admin sebelum tampil.'}</p></div><label class="btn2 cursor-pointer">Pilih foto<input type="file" accept="image/*" class="hidden" onchange="kirimFoto(this)"></label></div>`;
+W.kirimFoto=async inp=>{const f=inp.files[0];if(!f)return;
+ try{const d=await crop(f),t=T.find(x=>x.id==ME.tutorId);await setDoc(doc(db,'tutorPhotoRequests',String(ME.tutorId)),{data:d,ownerUid:U.uid,nama:t?t.nama:'',status:'pending',alasan:'',createdAt:Date.now()});toast('Foto dikirim, menunggu persetujuan admin.')}catch(x){fail(x)}};
+function fotoAdmin(){const L=PHS.filter(p=>p.status=='pending');if(!L.length)return'';
+ return `<h2 class="text-2xl font-bold mb-3">Foto menunggu persetujuan (${L.length})</h2><div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 mb-8">${L.map(p=>`<div class="card p-4 text-center text-sm"><img src="${p.data}" alt="" class="w-32 h-32 rounded-full object-cover mx-auto"><p class="font-semibold mt-2">${esc(p.nama)}</p><div class="flex gap-2 justify-center mt-3"><button class="btn" onclick="setujuiFoto('${p.id}')">Setujui</button><button class="btn2" onclick="tolakFoto('${p.id}')">Tolak</button></div></div>`).join('')}</div>`}
+W.setujuiFoto=id=>{const p=PHS.find(x=>x.id==id),w=writeBatch(db);w.update(doc(db,'tutors',id),{foto:p.data});w.delete(doc(db,'tutorPhotoRequests',id));w.commit().then(()=>toast('Foto disetujui & tampil di profil.')).catch(fail)};
+W.tolakFoto=id=>{const r=prompt('Alasan foto ditolak:');if(r===null)return;updateDoc(doc(db,'tutorPhotoRequests',id),{status:'rejected',alasan:r.trim()||'Foto tidak sesuai'}).then(()=>toast('Foto ditolak.')).catch(fail)};
+
+/* ---------- statistik profil ---------- */
+let seen=new Set();try{seen=new Set(JSON.parse(sessionStorage.getItem('pk_seen')||'[]'))}catch(e){}
+const once=k=>{if(seen.has(k))return false;seen.add(k);try{sessionStorage.setItem('pk_seen',JSON.stringify([...seen]))}catch(e){}return true};
+const bump=async(id,f)=>{const r=doc(db,'tutorStats',String(id));try{await updateDoc(r,{[f]:increment(1)})}catch(e){try{await setDoc(r,{views:f=='views'?1:0,contacts:f=='contacts'?1:0})}catch(x){}}};
+const trackView=id=>{if(ME.tutorId!=id&&once('v'+id))bump(id,'views')};
+W.trackContact=id=>{if(ME.tutorId!=id&&once('c'+id))bump(id,'contacts')};
+const statBox=()=>`<div class="grid grid-cols-2 gap-3 max-w-3xl mb-4"><div class="card p-4"><p class="text-xs text-gray-500">Profil dilihat</p><p class="text-2xl font-extrabold">${ST.views||0}</p></div><div class="card p-4"><p class="text-xs text-gray-500">Klik “Hubungi”</p><p class="text-2xl font-extrabold">${ST.contacts||0}</p></div></div>`;
+
+/* ---------- mitra / sponsor ---------- */
+const logoImg=f=>new Promise((o,n)=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,200/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);o(c.toDataURL('image/png'))};i.onerror=n;i.src=r.result};r.onerror=n;r.readAsDataURL(f)});
+function mitra(){
+ const L=SP.filter(s=>!s.aktifSampai||s.aktifSampai>Date.now());if(!L.length)return '<div id="mitra"></div>';
+ return `<div id="mitra" class="mt-2 mb-6"><p class="text-[11px] uppercase tracking-wider text-gray-500 mb-2">Mitra PrivatKu · Iklan</p><div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">${L.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="sponsored noopener" onclick="klikMitra('${s.id}')" class="card p-3 flex items-center gap-3 hover:border-blue-400/40">${s.logo?`<img src="${s.logo}" alt="" class="w-11 h-11 rounded-lg object-contain bg-white/90 p-1">`:`<span class="w-11 h-11 rounded-lg bg-white/10 flex items-center justify-center font-bold">${esc(s.nama[0])}</span>`}<span class="min-w-0"><b class="block truncate text-sm">${esc(s.nama)}</b><span class="text-xs text-gray-400 block truncate">${esc(s.tagline)}</span></span></a>`).join('')}</div></div>`;
+}
+W.klikMitra=id=>{if(once('s'+id))updateDoc(doc(db,'sponsors',id),{klik:increment(1)}).catch(()=>{})};
+function sponsorAdmin(){
+ return `<h2 class="text-2xl font-bold mb-3">Mitra / Sponsor</h2><form onsubmit="tambahMitra(event)" class="card p-4 mb-3 grid gap-2 sm:grid-cols-2 text-sm">
+ ${fld('Nama mitra','sn')}${fld('Tautan (https://…)','su','type="url" placeholder="https://"')}${fld('Tagline singkat','st','maxlength="80"','sm:col-span-2')}
+ <div><label class="lbl">Aktif sampai</label><input name="sd" type="date" required class="inp"></div><div><label class="lbl">Logo (opsional)</label><input name="sl" type="file" accept="image/*" class="inp"></div>
+ <button class="btn sm:col-span-2">Tambah Mitra</button></form>
+ ${[...SP].sort((a,b)=>b.createdAt-a.createdAt).map(s=>`<div class="card p-3 mb-2 text-sm flex flex-wrap justify-between items-center gap-2"><span><b>${esc(s.nama)}</b> · ${s.aktifSampai>Date.now()?'<span class="text-emerald-400">aktif</span>':'<span class="text-gray-500">berakhir</span>'} s.d. ${new Date(s.aktifSampai).toLocaleDateString('id-ID')} · ${s.klik||0} klik</span><button class="btn2" onclick="hapusMitra('${s.id}')">Hapus</button></div>`).join('')}<hr class="border-white/10 my-6">`;
+}
+W.tambahMitra=async e=>{e.preventDefault();const f=e.target,u=f.su.value.trim();if(!u.startsWith('https://'))return toast('Tautan harus diawali https://');
+ try{await setDoc(doc(collection(db,'sponsors')),{nama:f.sn.value.trim(),tagline:f.st.value.trim(),url:u,logo:f.sl.files[0]?await logoImg(f.sl.files[0]):'',aktifSampai:new Date(f.sd.value+'T23:59:59').getTime(),klik:0,createdAt:Date.now()});f.reset();toast('Mitra ditambahkan.')}catch(x){fail(x)}};
+W.hapusMitra=id=>{if(confirm('Hapus mitra ini?'))deleteDoc(doc(db,'sponsors',id)).then(()=>toast('Mitra dihapus.')).catch(fail)};
+
+/* ---------- halaman Tentang (statistik publik) ---------- */
+let STA=null;
+const KONTAK='[EMAIL KONTAK]';
+function tentang(){
+ const cnt=a=>{const m={};a.forEach(x=>m[x]=(m[x]||0)+1);return Object.entries(m).sort((p,q)=>q[1]-p[1])};
+ const all=Object.values(RV).flat(),avg=all.length?(all.reduce((s,x)=>s+x.r,0)/all.length).toFixed(1):'–';
+ const tarif=T.length?Math.round(T.reduce((s,t)=>s+t.tarifPerSesi,0)/T.length/1000)*1000:0;
+ const exp=T.length?(T.reduce((s,t)=>s+(t.pengalaman||0),0)/T.length).toFixed(1):'–';
+ const stat=(v,l)=>`<div class="card p-4 text-center"><p class="text-2xl sm:text-3xl font-extrabold">${v}</p><p class="text-xs text-gray-400 mt-1">${l}</p></div>`;
+ const bars=e=>{const m=Math.max(1,...e.map(x=>x[1]));return e.map(([l,n])=>`<div class="flex items-center gap-2 text-xs mb-1.5"><span class="w-32 shrink-0 truncate text-gray-300">${esc(l)}</span><div class="flex-1 h-2 rounded bg-white/10"><div class="h-2 rounded bg-gradient-to-r from-blue-500 to-violet-500" style="width:${n/m*100}%"></div></div><span class="w-6 text-right text-gray-400">${n}</span></div>`).join('')};
+ const panel=(h,b)=>`<div class="card p-5"><h3 class="font-semibold mb-3 text-sm">${h}</h3>${b}</div>`;
+ const mail=/@/.test(KONTAK)?`<a class="underline text-blue-300" href="mailto:${KONTAK}">${KONTAK}</a>`:`<b>${KONTAK}</b>`;
+ return `<section class="max-w-4xl mx-auto"><div class="text-center py-6"><h1 class="text-3xl sm:text-4xl font-extrabold">Tentang <span class="text-blue-400">PrivatKu</span></h1>
+ <p class="text-gray-400 mt-3 max-w-2xl mx-auto">PrivatKu adalah direktori guru les privat terverifikasi di Purwokerto. Setiap guru melewati pemeriksaan identitas dan pendidikan sebelum profilnya tampil, sehingga orang tua bisa membandingkan dan menghubungi guru secara langsung.</p>
+ <button class="btn2 mt-4 noprint" onclick="print()"><i data-lucide="printer" class="w-4 h-4"></i>Cetak / Simpan PDF</button></div>
+ <div class="grid gap-3 grid-cols-2 sm:grid-cols-3">${stat(T.filter(t=>t.verified).length,'Guru terverifikasi')}${stat(new Set(T.flatMap(t=>t.mapel)).size,'Mata pelajaran')}${stat(new Set(T.map(t=>t.kecamatan)).size,'Kecamatan terjangkau')}${stat(all.length,'Ulasan pengguna')}${stat(avg==='–'?avg:'★ '+avg,'Rata-rata rating')}${stat(rp(tarif),'Rata-rata tarif/sesi')}</div>
+ <div class="grid gap-4 sm:grid-cols-2 mt-4">${panel('Guru per jenjang',bars(cnt(T.flatMap(t=>t.jenjang))))}${panel('Mode mengajar',bars(cnt(T.flatMap(t=>t.mode))))}${panel('Mata pelajaran terbanyak',bars(cnt(T.flatMap(t=>t.mapel)).slice(0,8)))}${panel('Guru per kecamatan',bars(cnt(T.map(t=>t.kecamatan))))}</div>
+ <p class="text-xs text-gray-500 mt-3">Rata-rata pengalaman guru: ${exp} tahun. Data dihitung langsung dari profil terverifikasi · diperbarui ${new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}.</p>
+ ${ME.role=='admin'&&STA?`<div class="mt-4">${panel('Data internal (hanya terlihat admin)',`<p class="text-sm text-gray-300">Total profil dilihat: <b>${STA.views}</b> · Total klik “Hubungi”: <b>${STA.contacts}</b></p>`)}</div>`:''}
+ <div class="card p-5 mt-4"><h3 class="font-semibold mb-1">Kerja sama &amp; sponsor</h3><p class="text-sm text-gray-300">Bimbel, penerbit, toko buku, dan institusi pendidikan dapat tampil sebagai Mitra PrivatKu di beranda. Hubungi ${mail} untuk informasi dan penawaran.</p></div></section>`;
+}
+render();
 </script>
 </body>
 </html>
