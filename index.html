@@ -19,7 +19,6 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="PrivatKu – Direktori Guru Les Privat Terverifikasi">
 <meta property="og:description" content="Temukan guru les privat terverifikasi di Banyumas Raya (Barlingmascakeb) dan hubungi langsung.">
-<script src="https://cdn.jsdelivr.net/npm/lucide@0.263.1/dist/umd/lucide.min.js"></script>
 <style>
 :root{color-scheme:dark}
 body{font-family:'Inter',system-ui,sans-serif;background:#0a0d14;color:#e5e7eb;min-height:100vh}
@@ -74,8 +73,7 @@ html[data-theme=light]{color-scheme:light}
 <footer class="border-t border-white/10 mt-12 text-sm text-gray-400">
  <div class="max-w-6xl mx-auto px-4 py-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
   <div><a href="#/" class="flex items-center gap-2 mb-3"><span class="w-8 h-8 rounded-lg flex items-center justify-center bg-gradient-to-br from-blue-500 to-violet-500"><i data-lucide="graduation-cap" class="w-5 h-5 text-white"></i></span><span class="text-lg font-extrabold">Privat<span class="text-blue-400">Ku</span></span></a>
-   <p class="text-xs leading-relaxed">Direktori guru les privat terverifikasi di Banyumas Raya (Barlingmascakeb).</p>
-   <div class="flex gap-3 mt-4"><a class="fl" href="https://instagram.com/kurniapedia" target="_blank" rel="noopener" aria-label="Instagram"><i data-lucide="instagram" class="w-5 h-5"></i></a><a class="fl" href="https://www.tiktok.com/@kurniapedia" target="_blank" rel="noopener" aria-label="TikTok"><i data-lucide="music-2" class="w-5 h-5"></i></a><a class="fl" href="https://www.youtube.com/@kurniapedia" target="_blank" rel="noopener" aria-label="YouTube"><i data-lucide="youtube" class="w-5 h-5"></i></a></div></div>
+   <p class="text-xs leading-relaxed">Direktori guru les privat terverifikasi di Banyumas Raya (Barlingmascakeb).</p></div>
   <div><h4 class="font-semibold text-gray-300 mb-3">Jelajahi</h4><ul class="space-y-2"><li><a class="fl" href="#/">Cari Guru</a></li><li><a class="fl" href="#/daftar">Daftar Jadi Guru</a></li><li><a class="fl" href="#/tentang">Tentang PrivatKu</a></li></ul></div>
   <div><h4 class="font-semibold text-gray-300 mb-3">Informasi</h4><ul class="space-y-2"><li><a class="fl" href="#/privasi">Kebijakan Privasi</a></li><li><a class="fl" href="#/syarat">Syarat &amp; Ketentuan</a></li></ul></div>
   <div><h4 class="font-semibold text-gray-300 mb-3">Kontak &amp; Wilayah</h4><p class="text-xs leading-relaxed">Email: awanproject54@gmail.com <br>Melayani Banjarnegara, Purbalingga, Banyumas, Cilacap, dan Kebumen.</p>
@@ -96,15 +94,20 @@ const app=initializeApp({apiKey:"AIzaSyDorsNgfG9lWRHScfZ-ij13--7MzPkxcg4",authDo
 const APPCHECK_KEY='';/* isi site key Fraud Defense (reCAPTCHA Enterprise) */
 if(APPCHECK_KEY)initializeAppCheck(app,{provider:new ReCaptchaEnterpriseProvider(APPCHECK_KEY),isTokenAutoRefreshEnabled:true});
 const auth=getAuth(app),db=getFirestore(app);
-const $=s=>document.querySelector(s),ic=()=>window.lucide&&lucide.createIcons();
+const $=s=>document.querySelector(s);
+const ICONS={"graduation-cap": "<path d=\"M22 10v6M2 10l10-5 10 5-10 5z\"/><path d=\"M6 12v5c3 3 9 3 12 0v-5\"/>", "badge-check": "<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\"/><path d=\"m9 12 2 2 4-4\"/>", "map-pin": "<path d=\"M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>", "message-circle": "<path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\"/>", "share-2": "<circle cx=\"18\" cy=\"5\" r=\"3\"/><circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"19\" r=\"3\"/><path d=\"m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98\"/>", "x": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>", "home": "<path d=\"m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><path d=\"M9 22V12h6v10\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/><path d=\"M2 12h20\"/>", "printer": "<path d=\"M6 9V2h12v7\"/><path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/><rect width=\"12\" height=\"8\" x=\"6\" y=\"14\"/>", "instagram": "<rect width=\"20\" height=\"20\" x=\"2\" y=\"2\" rx=\"5\" ry=\"5\"/><path d=\"M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z\"/><path d=\"M17.5 6.5h.01\"/>", "music-2": "<circle cx=\"8\" cy=\"18\" r=\"4\"/><path d=\"M12 18V2l7 4\"/>", "youtube": "<path d=\"M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17\"/><path d=\"m10 15 5-3-5-3z\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41\"/>", "moon": "<path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/>"};
+const ic=()=>document.querySelectorAll('i[data-lucide]').forEach(e=>{const p=ICONS[e.dataset.lucide];if(p)e.outerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${e.getAttribute('class')||''}" aria-hidden="true">${p}</svg>`});
 const rp=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const safeImg=s=>/^data:image\/(jpeg|png);base64,[A-Za-z0-9+\/=]+$/.test(s||'')?s:'';
 const box=t=>`<div class="card p-8 text-center text-gray-400">${t}</div>`;
 let U=null,ME={role:'wali'},T=[],RV={},PH=null,PHS=[],ST={},SP=[],WA={},APP=null,APPS=[],unA=[],F={q:'',jenjang:'',mapel:'',mode:'',kec:'',kab:'',max:'',sort:'exp'},optKey='';
 const W=(window);
 function toast(m){const d=document.createElement('div');d.className='card px-4 py-3 text-sm flex gap-2 items-center';d.innerHTML='<span class="text-emerald-400">●</span>'+esc(m);$('#toast').appendChild(d);setTimeout(()=>d.remove(),3200)}
 const fail=e=>{console.error(e);toast('Gagal: '+(e.code||e.message))};
-const login=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(fail);
+const inApp=/FBAN|FBAV|Instagram|Line\/|TikTok|musical_ly|Bytedance|Snapchat|; wv\)/i.test(navigator.userAgent);
+const login=()=>{if(inApp){showModal(`<h3 class="font-bold mb-2">Buka di browser</h3><p class="text-sm text-gray-300">Google tidak mengizinkan login dari dalam aplikasi seperti Instagram atau TikTok. Salin tautan ini lalu buka di <b>Chrome</b> atau <b>Safari</b>.</p><div class="card p-2 mt-3 text-xs break-all">${esc(location.href)}</div><button class="btn mt-3" onclick="salin()">Salin tautan</button>`);return}
+ signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>['auth/popup-closed-by-user','auth/cancelled-popup-request'].includes(e.code)?0:fail(e))};
 $('#auth').onclick=()=>U?signOut(auth):login();
 W.login=login;
 const setTheme=t=>{document.documentElement.dataset.theme=t;try{localStorage.setItem('pk_theme',t)}catch(e){}$('#theme').innerHTML=`<i data-lucide="${t=='light'?'moon':'sun'}" class="w-4 h-4"></i>`;document.querySelector('meta[name=theme-color]').content=t=='light'?'#f4f6fb':'#0a0d14';ic()};
@@ -116,7 +119,7 @@ addEventListener('appinstalled',()=>{$('#install').classList.add('hidden');toast
 if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!navigator.standalone)$('#ios').classList.remove('hidden');
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 const GR=[['#3b82f6','#8b5cf6'],['#10b981','#3b82f6'],['#f59e0b','#ef4444'],['#8b5cf6','#ec4899']];
-const avatar=(t,c='w-16 h-16 text-lg')=>t.foto?`<img src="${t.foto}" alt="${esc(t.nama)}" class="${c} shrink-0 rounded-full object-cover ring-4 av-ring">`:`<div class="${c} shrink-0 rounded-full flex items-center justify-center font-bold text-white ring-4 av-ring" style="background:linear-gradient(135deg,${GR[t.id%4][0]},${GR[t.id%4][1]})">${esc(t.nama.replace(/^(Ustadzah|Bu|Pak|Dr\.)\s/,'').split(' ').slice(0,2).map(x=>x[0]).join(''))}</div>`;
+const avatar=(t,c='w-16 h-16 text-lg')=>safeImg(t.foto)?`<img src="${safeImg(t.foto)}" alt="${esc(t.nama)}" class="${c} shrink-0 rounded-full object-cover ring-4 av-ring">`:`<div class="${c} shrink-0 rounded-full flex items-center justify-center font-bold text-white ring-4 av-ring" style="background:linear-gradient(135deg,${GR[t.id%4][0]},${GR[t.id%4][1]})">${esc(t.nama.replace(/^(Ustadzah|Bu|Pak|Dr\.)\s/,'').split(' ').slice(0,2).map(x=>x[0]).join(''))}</div>`;
 const banner=t=>`background:linear-gradient(120deg,${GR[t.id%4][0]}55,${GR[t.id%4][1]}55)`;
 const rate=id=>{const a=RV[id]||[];return a.length?{n:a.length,avg:Math.round(a.reduce((s,x)=>s+x.r,0)/a.length*10)/10}:null};
 const rt=id=>{const s=rate(id);return s?` · <span class="text-amber-300">★ ${s.avg}</span> <span class="text-gray-500">(${s.n})</span>`:''};
@@ -158,6 +161,7 @@ onAuthStateChanged(auth,async u=>{
  U=u;ME={role:'wali'};WA={};unA.forEach(f=>f());unA=[];APP=null;APPS=[];PH=null;PHS=[];ST={};STA=null;
  if(u){
   try{const r=doc(db,'users',u.uid),s=await getDoc(r);if(s.exists())ME=s.data();else await setDoc(r,{role:'wali',nama:u.displayName||'',email:u.email||''})}catch(e){fail(e)}
+  unA.push(onSnapshot(doc(db,'users',u.uid),s=>{const d=s.data()||{};if(d.role&&(d.role!==ME.role||d.tutorId!==ME.tutorId)){try{if(Date.now()-(+sessionStorage.getItem('pk_rl')||0)>10000){sessionStorage.setItem('pk_rl',Date.now());location.reload()}}catch(e){}}},()=>{}));
   unA.push(onSnapshot(doc(db,'tutorApplications',u.uid),s=>{APP=s.exists()?s.data():null;if(R()[0]=='daftar')render()},fail));
   if(ME.role=='guru')unA.push(onSnapshot(doc(db,'tutorStats',String(ME.tutorId)),s=>{ST=s.exists()?s.data():{};if(R()[0]=='profil')render()},()=>{}));
   if(ME.role=='guru')unA.push(onSnapshot(doc(db,'tutorPhotoRequests',String(ME.tutorId)),s=>{PH=s.exists()?s.data():null;if(R()[0]=='profil')render()},fail));
@@ -270,7 +274,7 @@ W.daftarGuru=async e=>{
  }catch(x){fail(x);btn.disabled=false;btn.textContent='Kirim Pendaftaran'}
 };
 function editProfil(){
- const t=T.find(x=>x.id==ME.tutorId);if(ME.role!='guru'||!t)return box('Memuat profil…');loadWA(t.id);
+ const t=T.find(x=>x.id==ME.tutorId);if(ME.role!='guru')return box('Halaman ini khusus akun guru terverifikasi.');if(!t)return box('Memuat profil…');loadWA(t.id);
  return `<div class="flex justify-between items-center mb-4"><h2 class="text-2xl font-bold">Profil Saya</h2><a class="btn2" href="#/guru/${t.id}">Lihat profil publik</a></div>
  ${statBox()}${fotoBox(t)}<form onsubmit="simpanProfil(event)" class="card p-5 grid gap-3 sm:grid-cols-2 max-w-3xl">${common(t,WA[t.id]||'')}
  <label class="sm:col-span-2 flex items-center gap-2 text-sm"><input type="checkbox" name="av" ${t.available?'checked':''} class="accent-emerald-500 w-4 h-4"> Terbuka menerima murid baru</label>
@@ -288,7 +292,7 @@ function adminV(){
  ${a.status=='pending'?`<div class="flex flex-wrap gap-2 mt-3"><button class="btn2" onclick="lihatDok('${a.uid}')">Lihat Dokumen</button><button class="btn" onclick="setujui('${a.uid}')">Setujui &amp; Verifikasi</button><button class="btn2" onclick="tolakGuru('${a.uid}')">Tolak</button></div>`:''}</div>`).join(''):'<p class="text-sm text-gray-400">Belum ada pendaftaran guru.</p>');
 }
 W.lihatDok=async uid=>{try{const [k,i]=await Promise.all(['ktp','ijazah'].map(n=>getDoc(doc(db,'tutorApplications',uid,'files',n))));if(!k.exists()||!i.exists())return toast('Dokumen sudah dihapus.');
- showModal(`<h3 class="font-bold mb-3">Dokumen Verifikasi</h3><p class="lbl">KTP</p><img src="${k.data().data}" class="rounded-lg mb-3 max-w-full"><p class="lbl">Ijazah / KHS</p><img src="${i.data().data}" class="rounded-lg max-w-full">`)}catch(x){fail(x)}};
+ showModal(`<h3 class="font-bold mb-3">Dokumen Verifikasi</h3><p class="lbl">KTP</p><img src="${safeImg(k.data().data)}" class="rounded-lg mb-3 max-w-full"><p class="lbl">Ijazah / KHS</p><img src="${safeImg(i.data().data)}" class="rounded-lg max-w-full">`)}catch(x){fail(x)}};
 const delDocs=(w,uid)=>['ktp','ijazah'].forEach(n=>w.delete(doc(db,'tutorApplications',uid,'files',n)));
 W.setujui=async uid=>{
  const a=APPS.find(x=>x.uid==uid);if(!a||!confirm('Verifikasi '+a.nama+' sebagai guru?'))return;
@@ -306,20 +310,20 @@ function showModal(h){const m=$('#modal');m.innerHTML=`<div class="card relative
 W.closeModal=()=>{const m=$('#modal');m.classList.add('hidden');m.classList.remove('flex')};
 $('#modal').onclick=e=>{if(e.target.id=='modal')closeModal()};addEventListener('keydown',e=>{if(e.key=='Escape')closeModal()});
 const LG={privasi:['Kebijakan Privasi',[
-['Pengelola','PrivatKu dikelola oleh [NAMA PENGELOLA / BADAN USAHA]. Kontak: [EMAIL KONTAK].'],
+['Pengelola','PrivatKu dikelola oleh Kurniapedia. Kontak: awanproject54@gmail.com.'],
 ['Data yang dikumpulkan','Akun Google (nama, email); untuk guru: profil mengajar, nomor WhatsApp, serta foto KTP dan ijazah untuk verifikasi.'],
 ['Penggunaan','Data dipakai untuk menampilkan direktori guru, memverifikasi guru, dan menjaga keamanan layanan. Kami tidak menjual data pribadi.'],
 ['Dokumen verifikasi','KTP dan ijazah hanya dilihat admin dan dihapus dari sistem setelah pendaftaran disetujui atau ditolak.'],
 ['Nomor WhatsApp','Nomor guru hanya terlihat oleh pengguna yang sudah masuk. Hubungan selanjutnya antara pengguna dan guru berlangsung di luar PrivatKu.'],
 ['Statistik kunjungan','PrivatKu menghitung jumlah kunjungan profil dan klik tombol Hubungi sebagai angka agregat untuk guru, tanpa menyimpan identitas pengunjung.'],
-['Keamanan & hak Anda','Data disimpan di Google Firebase dengan aturan akses berbasis peran. Anda dapat meminta akses, perbaikan, atau penghapusan data lewat [EMAIL KONTAK].']]],
+['Keamanan & hak Anda','Data disimpan di Google Firebase dengan aturan akses berbasis peran. Anda dapat meminta akses, perbaikan, atau penghapusan data lewat awanproject54@gmail.com.']]],
 syarat:['Syarat dan Ketentuan',[
 ['Peran PrivatKu','PrivatKu adalah direktori yang menampilkan profil guru les privat. PrivatKu bukan penyelenggara les, tidak memproses pembayaran, dan bukan pihak dalam kesepakatan antara pengguna dan guru.'],
 ['Verifikasi','Badge Terverifikasi berarti identitas dan dokumen guru telah diperiksa, bukan jaminan kualitas atau hasil belajar. Pengguna tetap perlu menilai sendiri kecocokan guru.'],
 ['Kewajiban guru','Data dan dokumen harus asli dan terbaru. Guru bersikap sopan dan profesional serta menjaga keselamatan anak.'],
 ['Kewajiban pengguna','Gunakan kontak guru hanya untuk keperluan les. Dilarang menyalahgunakan data, melakukan penipuan, atau pelecehan. Dampingi anak, terutama pada sesi tatap muka.'],
 ['Iklan dan Mitra','Bagian Mitra PrivatKu adalah ruang iklan. PrivatKu tidak bertanggung jawab atas produk atau layanan milik pihak mitra.'],
-['Penangguhan','PrivatKu dapat menyembunyikan profil atau menangguhkan akun yang melanggar. Laporkan masalah ke [EMAIL KONTAK].'],
+['Penangguhan','PrivatKu dapat menyembunyikan profil atau menangguhkan akun yang melanggar. Laporkan masalah ke awanproject54@gmail.com.'],
 ['Batas tanggung jawab & hukum','PrivatKu tidak bertanggung jawab atas perselisihan atau kerugian antara pengguna dan guru, sejauh diizinkan hukum Republik Indonesia.']]]};
 function legal(k){const [t,s]=LG[k];return `<article class="card p-6 max-w-3xl mx-auto"><h2 class="text-2xl font-bold">${t}</h2><p class="text-xs text-gray-500 mb-4">Terakhir diperbarui: Desember 2026</p>${s.map(([h,p],i)=>`<h3 class="font-semibold mt-4">${i+1}. ${h}</h3><p class="text-sm text-gray-300 mt-1">${p}</p>`).join('')}<a class="btn2 mt-6" href="#/">Kembali</a></article>`}
 
@@ -341,8 +345,8 @@ const fotoBox=t=>`<div class="card p-5 mb-4 max-w-3xl flex flex-wrap items-cente
 W.kirimFoto=async inp=>{const f=inp.files[0];if(!f)return;
  try{const d=await crop(f),t=T.find(x=>x.id==ME.tutorId);await setDoc(doc(db,'tutorPhotoRequests',String(ME.tutorId)),{data:d,ownerUid:U.uid,nama:t?t.nama:'',status:'pending',alasan:'',createdAt:Date.now()});toast('Foto dikirim, menunggu persetujuan admin.')}catch(x){fail(x)}};
 function fotoAdmin(){const L=PHS.filter(p=>p.status=='pending');if(!L.length)return'';
- return `<h2 class="text-2xl font-bold mb-3">Foto menunggu persetujuan (${L.length})</h2><div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 mb-8">${L.map(p=>`<div class="card p-4 text-center text-sm"><img src="${p.data}" alt="" class="w-32 h-32 rounded-full object-cover mx-auto"><p class="font-semibold mt-2">${esc(p.nama)}</p><div class="flex gap-2 justify-center mt-3"><button class="btn" onclick="setujuiFoto('${p.id}')">Setujui</button><button class="btn2" onclick="tolakFoto('${p.id}')">Tolak</button></div></div>`).join('')}</div>`}
-W.setujuiFoto=id=>{const p=PHS.find(x=>x.id==id),w=writeBatch(db);w.update(doc(db,'tutors',id),{foto:p.data});w.delete(doc(db,'tutorPhotoRequests',id));w.commit().then(()=>toast('Foto disetujui & tampil di profil.')).catch(fail)};
+ return `<h2 class="text-2xl font-bold mb-3">Foto menunggu persetujuan (${L.length})</h2><div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 mb-8">${L.map(p=>`<div class="card p-4 text-center text-sm"><img src="${safeImg(p.data)}" alt="" class="w-32 h-32 rounded-full object-cover mx-auto"><p class="font-semibold mt-2">${esc(p.nama)}</p><div class="flex gap-2 justify-center mt-3"><button class="btn" onclick="setujuiFoto('${p.id}')">Setujui</button><button class="btn2" onclick="tolakFoto('${p.id}')">Tolak</button></div></div>`).join('')}</div>`}
+W.setujuiFoto=id=>{const p=PHS.find(x=>x.id==id),w=writeBatch(db);if(!safeImg(p.data))return toast('Format foto tidak valid. Sebaiknya tolak foto ini.');w.update(doc(db,'tutors',id),{foto:p.data});w.delete(doc(db,'tutorPhotoRequests',id));w.commit().then(()=>toast('Foto disetujui & tampil di profil.')).catch(fail)};
 W.tolakFoto=id=>{const r=prompt('Alasan foto ditolak:');if(r===null)return;updateDoc(doc(db,'tutorPhotoRequests',id),{status:'rejected',alasan:r.trim()||'Foto tidak sesuai'}).then(()=>toast('Foto ditolak.')).catch(fail)};
 
 /* ---------- statistik profil ---------- */
@@ -357,7 +361,7 @@ const statBox=()=>`<div class="grid grid-cols-2 gap-3 max-w-3xl mb-4"><div class
 const logoImg=f=>new Promise((o,n)=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,200/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);o(c.toDataURL('image/png'))};i.onerror=n;i.src=r.result};r.onerror=n;r.readAsDataURL(f)});
 function mitra(){
  const L=SP.filter(s=>!s.aktifSampai||s.aktifSampai>Date.now());if(!L.length)return '<div id="mitra"></div>';
- return `<div id="mitra" class="mt-2 mb-6"><p class="text-[11px] uppercase tracking-wider text-gray-500 mb-2">Mitra PrivatKu · Iklan</p><div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">${L.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="sponsored noopener" onclick="klikMitra('${s.id}')" class="card p-3 flex items-center gap-3 hover:border-blue-400/40">${s.logo?`<img src="${s.logo}" alt="" class="w-11 h-11 rounded-lg object-contain bg-white/90 p-1">`:`<span class="w-11 h-11 rounded-lg bg-white/10 flex items-center justify-center font-bold">${esc(s.nama[0])}</span>`}<span class="min-w-0"><b class="block truncate text-sm">${esc(s.nama)}</b><span class="text-xs text-gray-400 block truncate">${esc(s.tagline)}</span></span></a>`).join('')}</div></div>`;
+ return `<div id="mitra" class="mt-2 mb-6"><p class="text-[11px] uppercase tracking-wider text-gray-500 mb-2">Mitra PrivatKu · Iklan</p><div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">${L.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="sponsored noopener" onclick="klikMitra('${s.id}')" class="card p-3 flex items-center gap-3 hover:border-blue-400/40">${safeImg(s.logo)?`<img src="${safeImg(s.logo)}" alt="" class="w-11 h-11 rounded-lg object-contain bg-white/90 p-1">`:`<span class="w-11 h-11 rounded-lg bg-white/10 flex items-center justify-center font-bold">${esc(s.nama[0])}</span>`}<span class="min-w-0"><b class="block truncate text-sm">${esc(s.nama)}</b><span class="text-xs text-gray-400 block truncate">${esc(s.tagline)}</span></span></a>`).join('')}</div></div>`;
 }
 W.klikMitra=id=>{if(once('s'+id))updateDoc(doc(db,'sponsors',id),{klik:increment(1)}).catch(()=>{})};
 function sponsorAdmin(){
@@ -373,7 +377,7 @@ W.hapusMitra=id=>{if(confirm('Hapus mitra ini?'))deleteDoc(doc(db,'sponsors',id)
 
 /* ---------- halaman Tentang (statistik publik) ---------- */
 let STA=null;
-const KONTAK='[EMAIL KONTAK]';
+const KONTAK='awanproject54@gmail.com';
 function tentang(){
  const cnt=a=>{const m={};a.forEach(x=>m[x]=(m[x]||0)+1);return Object.entries(m).sort((p,q)=>q[1]-p[1])};
  const all=Object.values(RV).flat(),avg=all.length?(all.reduce((s,x)=>s+x.r,0)/all.length).toFixed(1):'–';
