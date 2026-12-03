@@ -134,14 +134,14 @@ function render(){
 
 /* ---------- cari guru ---------- */
 function cari(){
- const u=a=>[...new Set(a)].sort(),sel=(k,l,o)=>`<select class="inp" onchange="F.${k}=this.value;grid()"><option value="">${l}</option>${o.map(x=>`<option ${F[k]==x?'selected':''}>${x}</option>`).join('')}</select>`;
+ const u=a=>[...new Set(a)].sort(),sel=(k,l,o)=>`<select name="${k}" aria-label="${l}" class="inp" onchange="F.${k}=this.value;grid()"><option value="">${l}</option>${o.map(x=>`<option ${F[k]==x?'selected':''}>${x}</option>`).join('')}</select>`;
  return `<section class="text-center py-8"><h1 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight">Temukan guru les privat<br><span class="bg-gradient-to-r from-blue-400 to-violet-400 bg-clip-text text-transparent">yang tepat untuk anak Anda</span></h1>
  <p class="text-gray-400 mt-3 max-w-xl mx-auto">Direktori guru terverifikasi di Purwokerto. Lihat profil, bandingkan, dan hubungi langsung.</p>
  <div class="flex justify-center gap-8 mt-6 text-sm"><div><b class="text-2xl text-white">${T.length}</b><br><span class="text-gray-400">Guru</span></div><div><b class="text-2xl text-white">${u(T.flatMap(t=>t.mapel)).length}</b><br><span class="text-gray-400">Mata pelajaran</span></div><div><b class="text-2xl text-white">100%</b><br><span class="text-gray-400">Terverifikasi</span></div></div></section>
- ${mitra()}<div class="card p-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4"><input class="inp lg:col-span-2" placeholder="Cari nama, keahlian, atau mata pelajaran…" value="${esc(F.q)}" oninput="F.q=this.value;grid()">
+ ${mitra()}<div class="card p-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4"><input name="q" aria-label="Cari guru" class="inp lg:col-span-2" placeholder="Cari nama, keahlian, atau mata pelajaran…" value="${esc(F.q)}" oninput="F.q=this.value;grid()">
  ${sel('jenjang','Semua Jenjang',['PAUD/TK','SD','SMP','SMA/UTBK','Umum'])}${sel('mapel','Semua Mapel',u(T.flatMap(t=>t.mapel)))}${sel('mode','Semua Mode',HV)}${sel('kec','Semua Lokasi',u(T.map(t=>t.kecamatan)))}
- <select class="inp" onchange="F.max=this.value;grid()">${[['','Semua Tarif'],[70000,'≤ Rp70.000'],[90000,'≤ Rp90.000'],[110000,'≤ Rp110.000'],[150000,'≤ Rp150.000']].map(([v,l])=>`<option value="${v}" ${F.max==v?'selected':''}>${l}</option>`).join('')}</select>
- <select class="inp" onchange="F.sort=this.value;grid()">${[['exp','Paling berpengalaman'],['rt','Rating tertinggi'],['lo','Tarif terendah'],['hi','Tarif tertinggi']].map(([v,l])=>`<option value="${v}" ${F.sort==v?'selected':''}>${l}</option>`).join('')}</select></div>
+ <select name="max" aria-label="Tarif maksimal" class="inp" onchange="F.max=this.value;grid()">${[['','Semua Tarif'],[70000,'≤ Rp70.000'],[90000,'≤ Rp90.000'],[110000,'≤ Rp110.000'],[150000,'≤ Rp150.000']].map(([v,l])=>`<option value="${v}" ${F.max==v?'selected':''}>${l}</option>`).join('')}</select>
+ <select name="sort" aria-label="Urutkan" class="inp" onchange="F.sort=this.value;grid()">${[['exp','Paling berpengalaman'],['rt','Rating tertinggi'],['lo','Tarif terendah'],['hi','Tarif tertinggi']].map(([v,l])=>`<option value="${v}" ${F.sort==v?'selected':''}>${l}</option>`).join('')}</select></div>
  <p id="cnt" class="text-xs text-gray-400 mt-4 mb-2"></p><div id="grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>`;
 }
 W.F=F;
