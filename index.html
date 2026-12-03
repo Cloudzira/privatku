@@ -121,7 +121,7 @@ const fail=e=>{console.error(e);toast('Gagal: '+(e.code||e.message))};
 const inApp=/FBAN|FBAV|Instagram|Line\/|TikTok|musical_ly|Bytedance|Snapchat|; wv\)/i.test(navigator.userAgent);
 const login=()=>{if(inApp){showModal(`<h3 class="font-bold mb-2">Buka di browser</h3><p class="text-sm text-gray-300">Google tidak mengizinkan login dari dalam aplikasi seperti Instagram atau TikTok. Salin tautan ini lalu buka di <b>Chrome</b> atau <b>Safari</b>.</p><div class="card p-2 mt-3 text-xs break-all">${esc(location.href)}</div><button class="btn mt-3" onclick="salin()">Salin tautan</button>`);return}
  signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>['auth/popup-closed-by-user','auth/cancelled-popup-request'].includes(e.code)?0:fail(e))};
-$('#auth').onclick=()=>U?signOut(auth):login();
+$('#auth').onclick=()=>U?konfirmasiKeluar():login();
 W.login=login;
 const setTheme=t=>{document.documentElement.dataset.theme=t;try{localStorage.setItem('pk_theme',t)}catch(e){}$('#theme').innerHTML=`<i data-lucide="${t=='light'?'moon':'sun'}" class="w-4 h-4"></i>`;document.querySelector('meta[name=theme-color]').content=t=='light'?'#f4f6fb':'#0a0d14';ic()};
 $('#theme').onclick=()=>setTheme(document.documentElement.dataset.theme=='light'?'dark':'light');setTheme(document.documentElement.dataset.theme||'dark');
@@ -170,17 +170,23 @@ onSnapshot(collection(db,'sponsors'),s=>{SP=s.docs.map(d=>({...d.data(),id:d.id}
 async function loadWA(id){if(!U||WA[id]!==undefined)return;WA[id]=null;try{WA[id]=(await getDoc(doc(db,'tutorPrivate',String(id)))).data().whatsapp}catch(e){}if(R()[1]==id)render()}
 
 /* ---------- auth & peran ---------- */
+let leaving=false,authSeq=0;
+const failA=e=>{if(U&&!leaving)fail(e)};
+W.konfirmasiKeluar=()=>{if(!U)return;showModal(`<div class="text-center pt-2"><div class="w-12 h-12 mx-auto rounded-full bg-red-500/15 flex items-center justify-center mb-3"><i data-lucide="log-out" class="w-6 h-6 text-red-400"></i></div><h3 class="text-lg font-bold">Keluar dari akun?</h3><p class="text-sm text-gray-400 mt-1">${esc(U.displayName||U.email||'')}${U.displayName&&U.email?`<br><span class="text-xs">${esc(U.email)}</span>`:''}</p><p class="text-xs text-gray-500 mt-3">Anda perlu masuk lagi dengan Google untuk menulis ulasan, menghubungi guru, atau mengelola profil.</p><div class="flex gap-2 mt-5"><button class="btn2 flex-1" onclick="closeModal()">Batal</button><button class="btn flex-1" style="background:#dc2626" onclick="keluar()">Ya, Keluar</button></div></div>`)};
+W.keluar=async()=>{closeModal();leaving=true;unA.forEach(f=>f());unA=[];
+ try{await signOut(auth);toast('Anda telah keluar.');if(['profil','admin','daftar'].includes(R()[0]))location.hash='#/'}catch(e){leaving=false;fail(e)}};
 onAuthStateChanged(auth,async u=>{
- U=u;ME={role:'wali'};WA={};unA.forEach(f=>f());unA=[];APP=null;APPS=[];PH=null;PHS=[];ST={};STA=null;
+ const my=++authSeq;leaving=false;U=u;ME={role:'wali'};WA={};unA.forEach(f=>f());unA=[];APP=null;APPS=[];PH=null;PHS=[];ST={};STA=null;
  if(u){
   try{const r=doc(db,'users',u.uid),s=await getDoc(r);if(s.exists())ME=s.data();else await setDoc(r,{role:'wali',nama:u.displayName||'',email:u.email||''})}catch(e){fail(e)}
+  if(my!==authSeq)return;
   unA.push(onSnapshot(doc(db,'users',u.uid),s=>{const d=s.data()||{};if(d.role&&(d.role!==ME.role||d.tutorId!==ME.tutorId)){try{if(Date.now()-(+sessionStorage.getItem('pk_rl')||0)>10000){sessionStorage.setItem('pk_rl',Date.now());location.reload()}}catch(e){}}},()=>{}));
-  unA.push(onSnapshot(doc(db,'tutorApplications',u.uid),s=>{APP=s.exists()?s.data():null;if(R()[0]=='daftar')render()},fail));
+  unA.push(onSnapshot(doc(db,'tutorApplications',u.uid),s=>{APP=s.exists()?s.data():null;if(R()[0]=='daftar')render()},failA));
   if(ME.role=='guru')unA.push(onSnapshot(doc(db,'tutorStats',String(ME.tutorId)),s=>{ST=s.exists()?s.data():{};if(R()[0]=='profil')render()},()=>{}));
-  if(ME.role=='guru')unA.push(onSnapshot(doc(db,'tutorPhotoRequests',String(ME.tutorId)),s=>{PH=s.exists()?s.data():null;if(R()[0]=='profil')render()},fail));
+  if(ME.role=='guru')unA.push(onSnapshot(doc(db,'tutorPhotoRequests',String(ME.tutorId)),s=>{PH=s.exists()?s.data():null;if(R()[0]=='profil')render()},failA));
   if(ME.role=='admin')unA.push(onSnapshot(collection(db,'tutorStats'),s=>{STA=s.docs.reduce((a,d)=>({views:a.views+(d.data().views||0),contacts:a.contacts+(d.data().contacts||0)}),{views:0,contacts:0});if(R()[0]=='tentang')render()},()=>{}));
-  if(ME.role=='admin')unA.push(onSnapshot(collection(db,'tutorPhotoRequests'),s=>{PHS=s.docs.map(d=>({...d.data(),id:d.id}));render()},fail));
-  if(ME.role=='admin')unA.push(onSnapshot(collection(db,'tutorApplications'),s=>{APPS=s.docs.map(d=>({...d.data(),uid:d.id}));render()},fail));
+  if(ME.role=='admin')unA.push(onSnapshot(collection(db,'tutorPhotoRequests'),s=>{PHS=s.docs.map(d=>({...d.data(),id:d.id}));render()},failA));
+  if(ME.role=='admin')unA.push(onSnapshot(collection(db,'tutorApplications'),s=>{APPS=s.docs.map(d=>({...d.data(),uid:d.id}));render()},failA));
  }
  render();
 });
@@ -200,7 +206,7 @@ function tabbar(){
  const x=ME.role=='admin'?t('admin','shield-check','Admin',p=='admin',n):ME.role=='guru'?t('profil','user','Profil',p=='profil'):t('daftar','user-plus','Jadi Guru',p=='daftar');
  $('#tabbar').innerHTML=t('','search','Cari',p==''||p=='guru')+t('tentang','info','Tentang',p=='tentang')+x+`<button class="tb" onclick="akun()"><i data-lucide="${U?'log-out':'log-in'}" class="w-5 h-5"></i><span>${U?'Keluar':'Masuk'}</span></button>`;ic();
 }
-W.akun=()=>U?signOut(auth):login();
+W.akun=()=>U?konfirmasiKeluar():login();
 function render(){
  nav();const [p,id]=R();
  const v={'':cari,guru:()=>profil(id),daftar,profil:editProfil,admin:adminV,tentang,privasi:()=>legal('privasi'),syarat:()=>legal('syarat')}[p]||cari;
