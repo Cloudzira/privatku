@@ -5,6 +5,24 @@ service cloud.firestore {
     function admin() { return request.auth != null && me().role == 'admin'; }
     function keys() { return request.resource.data.diff(resource.data).affectedKeys(); }
 
+    // Validasi profil guru (tipe & ukuran) agar data rusak tidak merusak halaman publik.
+    function validProfile(x) {
+      return x.spesialisasi is string && x.spesialisasi.size() <= 120
+        && x.tentang is string && x.tentang.size() <= 2000
+        && x.jenjang is list && x.jenjang.size() <= 5 && x.mapel is list && x.mapel.size() <= 10
+        && x.mode is list && x.mode.size() <= 2 && x.jadwalTersedia is list && x.jadwalTersedia.size() <= 30
+        && x.kecamatan is string && x.kecamatan.size() <= 60
+        && x.kabupaten in ['Banjarnegara','Purbalingga','Banyumas','Cilacap','Kebumen']
+        && x.areaLayanan is string && x.areaLayanan.size() <= 140
+        && x.tarifPerSesi is number && x.tarifPerSesi >= 0 && x.tarifPerSesi <= 10000000
+        && x.pengalaman is number && x.pengalaman >= 0 && x.pengalaman <= 60;
+    }
+    function validApp(x) {
+      return validProfile(x) && x.nama is string && x.nama.size() <= 80 && x.pendidikan is string && x.pendidikan.size() <= 120
+        && x.whatsapp is string && x.whatsapp.matches('62[0-9]{8,13}')
+        && x.keys().hasOnly(['nama','pendidikan','spesialisasi','jenjang','mode','mapel','kecamatan','kabupaten','areaLayanan','tarifPerSesi','pengalaman','jadwalTersedia','tentang','whatsapp','status','alasan','createdAt','email']);
+    }
+
     match /users/{u} {
       allow read: if request.auth != null && (request.auth.uid == u || admin());
       allow create: if request.auth != null && request.auth.uid == u && request.resource.data.role == 'wali'
@@ -27,8 +45,7 @@ service cloud.firestore {
       }
       allow update: if admin() || (request.auth != null && me().tutorId == int(t)
         && keys().hasOnly(['spesialisasi','tentang','jenjang','mapel','mode','kecamatan','kabupaten','areaLayanan','tarifPerSesi','jadwalTersedia','available','pengalaman'])
-        && request.resource.data.tentang.size() <= 2000 && request.resource.data.tarifPerSesi is number
-        && request.resource.data.tarifPerSesi >= 0 && request.resource.data.tarifPerSesi <= 10000000);
+        && request.resource.data.available is bool && validProfile(request.resource.data));
     }
 
     // Statistik profil: pengunjung hanya boleh menambah 1 (views atau contacts). Hanya guru terkait & admin yang bisa membaca.
@@ -54,22 +71,24 @@ service cloud.firestore {
     match /tutorPhotoRequests/{t} {
       allow read: if request.auth != null && (admin() || me().tutorId == int(t));
       allow create, update: if request.auth != null && me().tutorId == int(t) && request.resource.data.status == 'pending'
-        && request.resource.data.ownerUid == request.auth.uid && request.resource.data.data.size() < 200000 && request.resource.data.data.matches('data:image/jpeg;base64,.*');
+        && request.resource.data.ownerUid == request.auth.uid && request.resource.data.keys().hasOnly(['data','ownerUid','nama','status','alasan','createdAt']) && request.resource.data.data.size() < 200000 && request.resource.data.data.matches('data:image/jpeg;base64,.*');
       allow update, delete: if admin();
     }
 
     // Nomor WhatsApp: hanya untuk pengguna yang sudah login (tidak bisa di-list).
     match /tutorPrivate/{t} {
       allow get: if request.auth != null;
-      allow write: if admin() || (request.auth != null && me().tutorId == int(t));
+      allow write: if admin() || (request.auth != null && me().tutorId == int(t)
+        && request.resource.data.keys().hasOnly(['whatsapp']) && request.resource.data.whatsapp is string
+        && request.resource.data.whatsapp.matches('62[0-9]{8,13}'));
     }
 
     // Pendaftaran guru + dokumen verifikasi (dihapus admin setelah keputusan).
     match /tutorApplications/{u} {
       allow read: if request.auth != null && (request.auth.uid == u || admin());
-      allow create: if request.auth != null && request.auth.uid == u && request.resource.data.status == 'pending';
+      allow create: if request.auth != null && request.auth.uid == u && request.resource.data.status == 'pending' && validApp(request.resource.data);
       allow update: if request.auth != null && (admin()
-        || (request.auth.uid == u && resource.data.status == 'rejected' && request.resource.data.status == 'pending'));
+        || (request.auth.uid == u && resource.data.status == 'rejected' && request.resource.data.status == 'pending' && validApp(request.resource.data)));
       match /files/{k} {
         allow read: if request.auth != null && (request.auth.uid == u || admin());
         allow delete: if admin();
