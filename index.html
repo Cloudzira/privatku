@@ -52,12 +52,12 @@ body{font-family:'Inter',system-ui,sans-serif;background:#0a0d14;color:#e5e7eb;m
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {initializeAppCheck,ReCaptchaV3Provider} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js";
+import {initializeAppCheck,ReCaptchaEnterpriseProvider} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getFirestore,collection,doc,getDoc,setDoc,updateDoc,deleteDoc,increment,onSnapshot,writeBatch,collectionGroup} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const app=initializeApp({apiKey:"AIzaSyDorsNgfG9lWRHScfZ-ij13--7MzPkxcg4",authDomain:"privatku-91c28.firebaseapp.com",projectId:"privatku-91c28",storageBucket:"privatku-91c28.firebasestorage.app",messagingSenderId:"1090321233345",appId:"1:1090321233345:web:15378ace2e8e4a573a6b40"});
-const APPCHECK_KEY='';/* isi site key reCAPTCHA v3 dari Firebase App Check */
-if(APPCHECK_KEY)initializeAppCheck(app,{provider:new ReCaptchaV3Provider(APPCHECK_KEY),isTokenAutoRefreshEnabled:true});
+const APPCHECK_KEY='';/* isi site key Fraud Defense (reCAPTCHA Enterprise) */
+if(APPCHECK_KEY)initializeAppCheck(app,{provider:new ReCaptchaEnterpriseProvider(APPCHECK_KEY),isTokenAutoRefreshEnabled:true});
 const auth=getAuth(app),db=getFirestore(app);
 const $=s=>document.querySelector(s),ic=()=>window.lucide&&lucide.createIcons();
 const rp=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
