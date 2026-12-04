@@ -63,11 +63,12 @@ html[data-theme=light]{color-scheme:light}
 .tb{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:var(--tb);font-size:.66rem;font-weight:600;color:#9ca3af;background:none}
 .tb.on{color:#8ab4ff}
 .tb em{position:absolute;top:6px;left:calc(50% + 6px);font-style:normal;font-size:9px;line-height:14px;min-width:14px;text-align:center;background:#8b5cf6;color:#fff;border-radius:99px;padding:0 4px}
-.stickycta{display:none;position:fixed;left:0;right:0;bottom:calc(var(--tb) + env(safe-area-inset-bottom,0px));z-index:25;align-items:center;justify-content:space-between;gap:.75rem;padding:.6rem 1rem;background:rgba(10,13,20,.96);border-top:1px solid rgba(255,255,255,.1);backdrop-filter:blur(10px)}
-@media(max-width:767px){#tabbar,.stickycta{display:flex}#auth{display:none}}
+.stickycta{display:none;position:fixed;left:0;right:0;bottom:calc(var(--tb) + env(safe-area-inset-bottom,0px));z-index:25;align-items:center;justify-content:space-between;gap:.75rem;padding:.6rem 1rem;background:linear-gradient(90deg,#1d4ed8,#6d28d9);border-top:1px solid rgba(255,255,255,.25);box-shadow:0 -6px 20px rgba(29,78,216,.35)}
+:root{--cta:68px}
+@media(max-width:767px){#tabbar,.stickycta{display:flex}body.hascta{padding-bottom:calc(var(--tb) + var(--cta) + env(safe-area-inset-bottom,0px))}#auth{display:none}}
 .btn2.hidden,.btn.hidden{display:none}
 @media(max-width:767px){body{padding-bottom:calc(var(--tb) + env(safe-area-inset-bottom,0px))}.inp{font-size:16px}.btn,.btn2{min-height:44px}.sheet{border-bottom-left-radius:0;border-bottom-right-radius:0;padding-bottom:calc(1.25rem + env(safe-area-inset-bottom,0px))}}
-[data-theme=light] #tabbar,[data-theme=light] .stickycta{background:rgba(255,255,255,.96);border-color:rgba(15,23,42,.1)}
+[data-theme=light] #tabbar{background:rgba(255,255,255,.96);border-color:rgba(15,23,42,.1)}
 [data-theme=light] .tb{color:#6b7280}[data-theme=light] .tb.on{color:#2563eb}
 .chip.sk{background:rgba(245,158,11,.12);color:#fcd34d;border-color:rgba(245,158,11,.3)}
 [data-theme=light] .chip.sk{background:rgba(217,119,6,.1);color:#b45309;border-color:rgba(217,119,6,.3)}
@@ -97,11 +98,12 @@ html[data-theme=light]{color-scheme:light}
 [data-theme=light] .ptile small{color:#6b7280}
 @media(min-width:1024px){.pgrid{display:none}}
 .stickycta .pr{min-width:0;line-height:1.2}
-.stickycta .pr b{display:block;font-size:1.05rem}
-.stickycta .pr small{display:block;font-size:.72rem;color:#9ca3af;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stickycta .pr{color:#fff}.stickycta .pr b{display:block;font-size:1.15rem;color:#fff}
+.stickycta .pr small{display:block;font-size:.72rem;color:rgba(255,255,255,.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stickycta .btn{flex-shrink:0;white-space:nowrap}
 .stickycta .btn svg{width:1rem;height:1rem;flex-shrink:0}
-[data-theme=light] .stickycta .pr small{color:#6b7280}
+.btn.wa{background:linear-gradient(90deg,#22c55e,#10b981);color:#04210f;box-shadow:0 4px 14px rgba(34,197,94,.45)}
+.stickycta .btn{background:#fff;color:#4c1d95}.stickycta .btn.wa{background:linear-gradient(90deg,#4ade80,#22c55e);color:#04210f;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 @media print{body{background:#fff}*{color:#111!important;border-color:#ccc!important}.card{background:#fff!important}header,footer,.noprint{display:none!important}}
 </style>
 </head>
@@ -133,7 +135,7 @@ html[data-theme=light]{color-scheme:light}
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {initializeAppCheck,ReCaptchaEnterpriseProvider} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js";
 import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,collection,doc,getDoc,setDoc,updateDoc,deleteDoc,increment,onSnapshot,writeBatch,collectionGroup} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,collection,doc,getDoc,setDoc,updateDoc,deleteDoc,increment,onSnapshot,writeBatch,collectionGroup,getDocs,query,where,deleteField} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const app=initializeApp({apiKey:"AIzaSyDorsNgfG9lWRHScfZ-ij13--7MzPkxcg4",authDomain:"privatku-91c28.firebaseapp.com",projectId:"privatku-91c28",storageBucket:"privatku-91c28.firebasestorage.app",messagingSenderId:"1090321233345",appId:"1:1090321233345:web:15378ace2e8e4a573a6b40"});
 const APPCHECK_KEY='';/* isi site key Fraud Defense (reCAPTCHA Enterprise) */
 if(APPCHECK_KEY)initializeAppCheck(app,{provider:new ReCaptchaEnterpriseProvider(APPCHECK_KEY),isTokenAutoRefreshEnabled:true});
@@ -146,7 +148,7 @@ const rp=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const safeImg=s=>/^data:image\/(jpeg|png);base64,[A-Za-z0-9+\/=]+$/.test(s||'')?s:'';
 const box=t=>`<div class="card p-8 text-center text-gray-400">${t}</div>`;
-let U=null,ME={role:'wali'},T=[],RV={},PH=null,PHS=[],ST={},SP=[],tLoaded=false,WA={},APP=null,APPS=[],unA=[],F={q:'',jenjang:'',mapel:'',mode:'',kec:'',kab:'',max:'',kat:'',sort:'exp'},optKey='',CR=null;
+let U=null,ME={role:'wali'},T=[],TA=[],RV={},PH=null,PHS=[],ST={},SP=[],tLoaded=false,WA={},APP=null,APPS=[],unA=[],F={q:'',jenjang:'',mapel:'',mode:'',kec:'',kab:'',max:'',kat:'',sort:'exp'},optKey='',CR=null;
 const W=(window);
 function toast(m){const d=document.createElement('div');d.className='card px-4 py-3 text-sm flex gap-2 items-center';d.innerHTML='<span class="text-emerald-400">●</span>'+esc(m);$('#toast').appendChild(d);setTimeout(()=>d.remove(),3200)}
 const fail=e=>{console.error(e);toast('Gagal: '+(e.code||e.message))};
@@ -193,9 +195,10 @@ SEED.forEach((s,i)=>Object.assign(s.pub,{durasiSesi:[90,60,90,60,90,60,60][i],ka
 $('#seed').onclick=()=>{if(ME.role!='admin'||!confirm('Tulis 7 guru contoh ke Firestore?'))return;const w=writeBatch(db);SEED.forEach(({id,wa,pub})=>{w.set(doc(db,'tutors',String(id)),pub,{merge:true});w.set(doc(db,'tutorPrivate',String(id)),{whatsapp:wa})});w.commit().then(()=>toast('Data contoh dipublikasikan.')).catch(fail)};
 
 const arr=a=>Array.isArray(a)?a.map(String):[],num=x=>Number(x)||0;
-const norm=t=>({...t,nama:String(t.nama||''),pendidikan:String(t.pendidikan||''),spesialisasi:String(t.spesialisasi||''),tentang:String(t.tentang||''),kecamatan:String(t.kecamatan||''),kabupaten:String(t.kabupaten||'Banyumas'),areaLayanan:String(t.areaLayanan||''),jenjang:arr(t.jenjang),mapel:arr(t.mapel),mode:arr(t.mode),jadwalTersedia:arr(t.jadwalTersedia),tarifPerSesi:num(t.tarifPerSesi),pengalaman:num(t.pengalaman),durasiSesi:num(t.durasiSesi),lokasiTempat:String(t.lokasiTempat||''),kategori:arr(t.kategori).length?arr(t.kategori):['Akademik']});
+const norm=t=>({...t,nama:String(t.nama||''),pendidikan:String(t.pendidikan||''),spesialisasi:String(t.spesialisasi||''),tentang:String(t.tentang||''),kecamatan:String(t.kecamatan||''),kabupaten:String(t.kabupaten||'Banyumas'),areaLayanan:String(t.areaLayanan||''),jenjang:arr(t.jenjang),mapel:arr(t.mapel),mode:arr(t.mode),jadwalTersedia:arr(t.jadwalTersedia),tarifPerSesi:num(t.tarifPerSesi),pengalaman:num(t.pengalaman),durasiSesi:num(t.durasiSesi),lokasiTempat:String(t.lokasiTempat||''),kategori:arr(t.kategori).length?arr(t.kategori):['Akademik'],hidden:t.hidden===true});
+const setT=()=>{T=TA.filter(t=>!t.hidden||ME.role=='admin')};
 onSnapshot(collection(db,'tutors'),s=>{
- tLoaded=true;T=s.docs.map(d=>norm({...d.data(),id:+d.id}));
+ tLoaded=true;TA=s.docs.map(d=>norm({...d.data(),id:+d.id}));setT();
  const k=JSON.stringify([T.flatMap(t=>t.mapel),T.map(t=>t.kecamatan)]);
  if(R()[0]==''&&$('#grid')&&k==optKey)grid();else render();optKey=k;
 },e=>{tLoaded=true;fail(e)});
@@ -224,7 +227,7 @@ onAuthStateChanged(auth,async u=>{
   if(ME.role=='admin')unA.push(onSnapshot(collection(db,'tutorPhotoRequests'),s=>{PHS=s.docs.map(d=>({...d.data(),id:d.id}));render()},failA));
   if(ME.role=='admin')unA.push(onSnapshot(collection(db,'tutorApplications'),s=>{APPS=s.docs.map(d=>({...norm(d.data()),whatsapp:String(d.data().whatsapp||'').replace(/\D/g,''),uid:d.id}));render()},failA));
  }
- render();
+ setT();render();
 });
 
 /* ---------- router ---------- */
@@ -246,7 +249,7 @@ W.akun=()=>U?konfirmasiKeluar():login();
 function render(){
  nav();const [p,id]=R();if(p=='profil'&&W.FD&&$('#app form'))return;
  const v={'':cari,guru:()=>profil(id),daftar,profil:editProfil,admin:adminV,tentang,privasi:()=>legal('privasi'),syarat:()=>legal('syarat')}[p]||cari;
- $('#app').innerHTML=v();if(!p||!v||v==cari)grid();ic();
+ $('#app').innerHTML=v();document.body.classList.toggle('hascta',!!$('.stickycta'));if(!p||!v||v==cari)grid();ic();
 }
 
 /* ---------- cari guru ---------- */
@@ -284,16 +287,16 @@ W.grid=function(){
 /* ---------- profil guru (publik) ---------- */
 W.salin=()=>{navigator.clipboard&&navigator.clipboard.writeText(location.href);toast('Tautan profil disalin.')};
 function profil(id){
- const t=T.find(x=>x.id==id);if(!t)return box('Memuat profil…');loadWA(t.id);trackView(t.id);const wa=/^62\d{8,13}$/.test(WA[t.id]||'')?WA[t.id]:null;
- const mk=s=>!U?`<button class="btn" onclick="login()">${s?'Masuk untuk chat':'Masuk untuk menghubungi'}</button>`:wa?`<a class="btn" onclick="trackContact(${t.id})" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent('Halo '+t.nama+', saya menemukan profil Anda di PrivatKu dan ingin bertanya tentang les.')}"><i data-lucide="message-circle" class="w-4 h-4"></i>${s?'Chat WhatsApp':'Hubungi via WhatsApp'}</a>`:`<button class="btn opacity-60" disabled>Memuat kontak…</button>`,cta=mk(0);
+ const t=T.find(x=>x.id==id);if(!t)return tLoaded?box('Profil guru tidak ditemukan atau tidak ditampilkan.'):box('Memuat profil…');loadWA(t.id);trackView(t.id);const wa=/^62\d{8,13}$/.test(WA[t.id]||'')?WA[t.id]:null;
+ const mk=s=>!U?`<button class="btn" onclick="login()">${s?'Masuk untuk chat':'Masuk untuk menghubungi'}</button>`:wa?`<a class="btn wa" onclick="trackContact(${t.id})" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent('Halo '+t.nama+', saya menemukan profil Anda di PrivatKu dan ingin bertanya tentang les.')}"><i data-lucide="message-circle" class="w-4 h-4"></i>${s?'Chat WhatsApp':'Hubungi via WhatsApp'}</a>`:`<button class="btn opacity-60" disabled>Memuat kontak…</button>`,cta=mk(0);
  const sec=(h,b)=>`<section class="card p-5 mt-4"><h2 class="font-bold mb-2">${h}</h2>${b}</section>`,ch=a=>a.map(x=>`<span class="chip">${esc(x)}</span>`).join(' ');
  return `<a href="#/" class="text-sm text-gray-400 hover:text-white">← Kembali ke pencarian</a><div class="grid gap-4 lg:grid-cols-3 mt-3"><div class="lg:col-span-2">
  <div class="card overflow-hidden"><div class="h-28 sm:h-36" style="${banner(t)}"></div><div class="px-5 pb-5 -mt-12">${avatar(t,'w-24 h-24 text-3xl')}
-  <h1 class="text-2xl font-extrabold mt-2">${esc(t.nama)} ${t.verified?ver:''}</h1><p class="text-gray-300">${esc(t.spesialisasi)}</p>${rate(t.id)?`<p class="text-sm mt-1">${rt(t.id).slice(3)}</p>`:''}
+  <h1 class="text-2xl font-extrabold mt-2">${esc(t.nama)} ${t.verified?ver:''}</h1>${t.hidden?'<p class="text-xs text-amber-300 mt-1">Profil disembunyikan dari publik (hanya terlihat admin).</p>':''}<p class="text-gray-300">${esc(t.spesialisasi)}</p>${rate(t.id)?`<p class="text-sm mt-1">${rt(t.id).slice(3)}</p>`:''}
   <p class="text-sm text-gray-400 mt-1">${esc(t.pendidikan)} · ${esc(t.kecamatan)}, ${esc(kab(t))}</p>
   <div class="pgrid"><div class="ptile"><small>Tarif/sesi</small><b>${rp(t.tarifPerSesi)}</b></div><div class="ptile"><small>Durasi sesi</small><b>${t.durasiSesi?t.durasiSesi+' menit':'–'}</b></div><div class="ptile"><small>Pengalaman</small><b>${t.pengalaman||0} tahun</b></div><div class="ptile"><small>Status</small><b class="${t.available?'text-emerald-400':'text-gray-500'}">${t.available?'Terbuka':'Penuh'}</b></div><div class="ptile w2"><small>Mode mengajar</small><b>${esc(t.mode.join(' · '))}</b></div></div>
   <p class="lg:hidden text-[11px] text-gray-500 mt-2">Tarif dan jadwal disepakati langsung dengan guru. PrivatKu tidak memproses pembayaran.</p>
-  <div class="flex flex-wrap gap-2 mt-4"><span class="hidden md:inline-flex">${cta}</span><button class="btn2" onclick="salin()"><i data-lucide="share-2" class="w-4 h-4"></i>Bagikan</button>${ME.role=='admin'?`<button class="btn2" onclick="editGuruAdmin(${t.id})">Edit (admin)</button>`:''}</div>
+  <div class="flex flex-wrap gap-2 mt-4"><span class="hidden md:inline-flex">${cta}</span><button class="btn2" onclick="salin()"><i data-lucide="share-2" class="w-4 h-4"></i>Bagikan</button>${ME.role=='admin'?`<button class="btn2" onclick="editGuruAdmin(${t.id})">Edit (admin)</button><button class="btn2" onclick="sembunyiGuru(${t.id})">${t.hidden?'Tampilkan':'Sembunyikan'}</button><button class="btn2 !text-red-300 !border-red-400/40" onclick="hapusGuru(${t.id})">Hapus</button>`:''}</div>
   ${U?'':'<p class="text-xs text-gray-500 mt-2">Kontak WhatsApp hanya terlihat oleh pengguna yang sudah masuk, untuk menjaga privasi guru.</p>'}</div></div>
  ${sec('Tentang',`<p class="text-sm text-gray-300 whitespace-pre-line">${esc(t.tentang)}</p>`)}
  ${sec('Keahlian',`<div class="flex flex-wrap gap-1.5">${ch(t.mapel)}</div><p class="text-xs text-gray-500 mt-3 mb-1">Jenis les</p><div class="flex flex-wrap gap-1.5">${ch(t.kategori)}</div><p class="text-xs text-gray-500 mt-3 mb-1">Jenjang / usia peserta</p><div class="flex flex-wrap gap-1.5">${ch(t.jenjang)}</div>`)}
@@ -304,7 +307,7 @@ function profil(id){
   <dl class="text-sm mt-4 space-y-3">${t.durasiSesi?`<div class="flex justify-between"><dt class="text-gray-400">Durasi sesi</dt><dd>${t.durasiSesi} menit</dd></div>`:''}<div class="flex justify-between"><dt class="text-gray-400">Pengalaman</dt><dd>${t.pengalaman||0} tahun</dd></div><div class="flex justify-between"><dt class="text-gray-400">Mode</dt><dd>${esc(t.mode.join(' · '))}</dd></div><div class="flex justify-between"><dt class="text-gray-400">Lokasi</dt><dd class="text-right">${esc(t.kecamatan)}, ${esc(kab(t))}</dd></div>
   <div class="flex justify-between"><dt class="text-gray-400">Status</dt><dd class="${t.available?'text-emerald-400':'text-gray-500'}">${t.available?'Terbuka untuk murid':'Belum menerima murid'}</dd></div></dl>
   <p class="text-xs text-gray-500 mt-4">Tarif dan jadwal disepakati langsung antara Anda dan guru. PrivatKu tidak memproses pembayaran.</p></div></aside></div>
- <div class="md:hidden h-20"></div><div class="md:hidden stickycta"><div class="pr"><b>${rp(t.tarifPerSesi)}</b><small>per sesi${t.durasiSesi?' · '+t.durasiSesi+' menit':''}</small></div>${mk(1)}</div>`;
+ <div class="md:hidden stickycta"><div class="pr"><b>${rp(t.tarifPerSesi)}</b><small>per sesi${t.durasiSesi?' · '+t.durasiSesi+' menit':''}</small></div>${mk(1)}</div>`;
 }
 
 /* ---------- form guru ---------- */
@@ -345,7 +348,7 @@ W.daftarGuru=async e=>{
  }catch(x){fail(x);btn.disabled=false;btn.textContent='Kirim Pendaftaran'}
 };
 function editProfil(){
- const t=T.find(x=>x.id==ME.tutorId);if(ME.role!='guru')return box('Halaman ini khusus akun guru terverifikasi.');if(!t)return box('Memuat profil…');loadWA(t.id);
+ const t=TA.find(x=>x.id==ME.tutorId);if(ME.role!='guru')return box('Halaman ini khusus akun guru terverifikasi.');if(!t)return box('Memuat profil…');loadWA(t.id);
  return `<div class="flex justify-between items-center mb-4"><h2 class="text-2xl font-bold">Profil Saya</h2><a class="btn2" href="#/guru/${t.id}">Lihat profil publik</a></div>
  ${statBox()}${fotoBox(t)}<form onsubmit="simpanProfil(event)" oninput="FD=1" class="card p-5 grid gap-3 sm:grid-cols-2 max-w-3xl"><div><label class="lbl">Nama lengkap</label><input class="inp opacity-70" value="${esc(t.nama)}" disabled></div>${fld('Pendidikan / kampus / sertifikasi','pendidikan','maxlength="120"','',t.pendidikan)}${common(t,WA[t.id]||'')}
  <label class="sm:col-span-2 flex items-center gap-2 text-sm"><input type="checkbox" name="av" ${t.available?'checked':''} class="accent-emerald-500 w-4 h-4"> Terbuka menerima murid baru</label>
@@ -367,7 +370,7 @@ W.lihatDok=async uid=>{try{const [k,i]=await Promise.all(['ktp','ijazah'].map(n=
 const delDocs=(w,uid)=>['ktp','ijazah'].forEach(n=>w.delete(doc(db,'tutorApplications',uid,'files',n)));
 W.setujui=async uid=>{
  const a=APPS.find(x=>x.uid==uid);if(!a||!confirm('Verifikasi '+a.nama+' sebagai guru?'))return;
- const id=Math.max(0,...T.map(t=>t.id))+1,w=writeBatch(db),{whatsapp,email,status,alasan,createdAt,uid:_u,...p}=a;
+ const id=Math.max(0,...TA.map(t=>t.id))+1,w=writeBatch(db),{whatsapp,email,status,alasan,createdAt,uid:_u,...p}=a;
  w.set(doc(db,'tutors',String(id)),{...p,verified:true,available:true,rating:0,totalUlasan:0,ulasan:[],ownerUid:uid});
  w.set(doc(db,'tutorPrivate',String(id)),{whatsapp});w.update(doc(db,'users',uid),{role:'guru',tutorId:id});
  w.update(doc(db,'tutorApplications',uid),{status:'approved',tutorId:id});delDocs(w,uid);
@@ -378,7 +381,7 @@ W.tolakGuru=async uid=>{const r=prompt('Alasan penolakan (terlihat oleh pendafta
 
 function guruAdmin(){
  const L=[...T].sort((a,b)=>a.nama.localeCompare(b.nama));
- return `<h2 class="text-2xl font-bold mb-3">Kelola Guru (${L.length})</h2>`+(L.length?L.map(t=>`<div class="card p-3 mb-2 text-sm flex flex-wrap justify-between items-center gap-2"><span class="flex items-center gap-3 min-w-0">${avatar(t,'w-10 h-10 text-sm')}<span class="min-w-0"><b class="block truncate">${esc(t.nama)} ${t.verified?ver:''}</b><span class="text-xs text-gray-400 block truncate">${esc(t.pendidikan)} · ${esc(t.spesialisasi)}</span></span></span><span class="flex gap-2"><a class="btn2" href="#/guru/${t.id}">Lihat</a><button class="btn2" onclick="editGuruAdmin(${t.id})">Edit</button></span></div>`).join(''):'<p class="text-sm text-gray-400">Belum ada guru terverifikasi.</p>')+'<hr class="border-white/10 my-6">';
+ return `<h2 class="text-2xl font-bold mb-3">Kelola Guru (${L.length})</h2>`+(L.length?L.map(t=>`<div class="card p-3 mb-2 text-sm flex flex-wrap justify-between items-center gap-2"><span class="flex items-center gap-3 min-w-0">${avatar(t,'w-10 h-10 text-sm')}<span class="min-w-0"><b class="block truncate">${esc(t.nama)} ${t.verified?ver:''}${t.hidden?' <span class="chip !text-amber-300 !bg-amber-400/10 !border-amber-400/30">Disembunyikan</span>':''}</b><span class="text-xs text-gray-400 block truncate">${esc(t.pendidikan)} · ${esc(t.spesialisasi)}</span></span></span><span class="flex gap-2"><a class="btn2" href="#/guru/${t.id}">Lihat</a><button class="btn2" onclick="editGuruAdmin(${t.id})">Edit</button><button class="btn2" onclick="sembunyiGuru(${t.id})">${t.hidden?'Tampilkan':'Sembunyikan'}</button><button class="btn2 !text-red-300 !border-red-400/40" onclick="hapusGuru(${t.id})">Hapus</button></span></div>`).join(''):'<p class="text-sm text-gray-400">Belum ada guru terverifikasi.</p>')+'<hr class="border-white/10 my-6">';
 }
 W.editGuruAdmin=async id=>{const t=T.find(x=>x.id==id);if(!t||ME.role!='admin')return;let wa='';
  try{const d=(await getDoc(doc(db,'tutorPrivate',String(id)))).data();wa=(d&&d.whatsapp)||''}catch(e){}
@@ -388,6 +391,17 @@ W.editGuruAdmin=async id=>{const t=T.find(x=>x.id==id);if(!t||ME.role!='admin')r
  <div class="sm:col-span-2 flex gap-2"><button type="button" class="btn2 flex-1" onclick="closeModal()">Batal</button><button class="btn flex-1">Simpan</button></div></form>`)};
 W.simpanGuruAdmin=async(e,id)=>{e.preventDefault();const f=e.target,d=vals(f);if(!ok(d))return;const {_wa,...p}=d;
  try{await updateDoc(doc(db,'tutors',String(id)),{...p,nama:f.nama.value.trim(),pendidikan:f.pendidikan.value.trim(),available:f.av.checked,verified:f.vf.checked});await setDoc(doc(db,'tutorPrivate',String(id)),{whatsapp:_wa});WA[id]=_wa;closeModal();toast('Data guru diperbarui.')}catch(x){fail(x)}};
+
+W.sembunyiGuru=async id=>{const t=TA.find(x=>x.id==id);if(!t||ME.role!='admin')return;const h=!t.hidden;
+ if(h&&!confirm('Sembunyikan profil '+t.nama+' dari publik? Guru tidak akan muncul di pencarian.'))return;
+ try{await updateDoc(doc(db,'tutors',String(id)),{hidden:h});toast(h?'Profil disembunyikan dari publik.':'Profil kembali ditampilkan.')}catch(x){fail(x)}};
+W.hapusGuru=async id=>{const t=TA.find(x=>x.id==id);if(!t||ME.role!='admin')return;
+ if(!confirm('Hapus permanen profil '+t.nama+'? Data profil, nomor WhatsApp, dan ulasan akan dihapus dan tidak bisa dikembalikan.'))return;
+ try{const w=writeBatch(db);
+  w.delete(doc(db,'tutors',String(id)));w.delete(doc(db,'tutorPrivate',String(id)));
+  (RV[id]||[]).forEach(r=>w.delete(doc(db,'tutors',String(id),'reviews',r.uid)));
+  (await getDocs(query(collection(db,'users'),where('tutorId','==',id)))).forEach(u=>w.update(u.ref,{role:'wali',tutorId:deleteField()}));
+  await w.commit();toast('Profil guru dihapus.');if(R()[0]=='guru')location.hash='#/admin'}catch(x){fail(x)}};
 
 /* ---------- modal & legal ---------- */
 function showModal(h){const m=$('#modal');m.innerHTML=`<div class="card sheet relative w-full max-w-2xl md:my-auto p-5 max-h-[92vh] overflow-y-auto"><button onclick="closeModal()" aria-label="Tutup" class="absolute top-3 right-3 p-1.5 rounded-lg hover:bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>${h}</div>`;m.classList.remove('hidden');m.classList.add('flex');ic()}
@@ -453,7 +467,7 @@ W.kirimFoto=inp=>{const f=inp.files[0];inp.value='';if(!f)return;
  im.onerror=()=>{URL.revokeObjectURL(u);toast('Foto tidak bisa dibuka. Coba format JPG atau PNG.')};im.src=u};
 W.simpanFoto=async()=>{if(!CR)return;const b=$('#cropOk');b.disabled=true;b.textContent='Mengirim…';
  try{const c=document.createElement('canvas');c.width=c.height=CS;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,CS,CS);g.drawImage(CR.img,CR.x,CR.y,CR.img.width*CR.s,CR.img.height*CR.s);
-  const d=c.toDataURL('image/jpeg',.85),t=T.find(y=>y.id==ME.tutorId);
+  const d=c.toDataURL('image/jpeg',.85),t=TA.find(y=>y.id==ME.tutorId);
   await setDoc(doc(db,'tutorPhotoRequests',String(ME.tutorId)),{data:d,ownerUid:U.uid,nama:t?t.nama:'',status:'pending',alasan:'',createdAt:Date.now()});
   closeModal();toast('Foto dikirim, menunggu persetujuan admin.')}catch(x){fail(x);b.disabled=false;b.textContent='Gunakan foto'}};
 function fotoAdmin(){const L=PHS.filter(p=>p.status=='pending');if(!L.length)return'';
