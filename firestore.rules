@@ -10,17 +10,20 @@ service cloud.firestore {
       return x.spesialisasi is string && x.spesialisasi.size() <= 120
         && x.tentang is string && x.tentang.size() <= 2000
         && x.jenjang is list && x.jenjang.size() <= 5 && x.mapel is list && x.mapel.size() <= 10
-        && x.mode is list && x.mode.size() <= 2 && x.jadwalTersedia is list && x.jadwalTersedia.size() <= 30
+        && x.mode is list && x.mode.size() <= 3 && x.jadwalTersedia is list && x.jadwalTersedia.size() <= 30
         && x.kecamatan is string && x.kecamatan.size() <= 60
         && x.kabupaten in ['Banjarnegara','Purbalingga','Banyumas','Cilacap','Kebumen']
         && x.areaLayanan is string && x.areaLayanan.size() <= 140
         && x.tarifPerSesi is number && x.tarifPerSesi >= 0 && x.tarifPerSesi <= 10000000
-        && x.pengalaman is number && x.pengalaman >= 0 && x.pengalaman <= 60;
+        && x.pengalaman is number && x.pengalaman >= 0 && x.pengalaman <= 60
+        && x.durasiSesi is number && x.durasiSesi >= 15 && x.durasiSesi <= 480
+        && x.lokasiTempat is string && x.lokasiTempat.size() <= 140
+        && x.kategori is list && x.kategori.size() >= 1 && x.kategori.size() <= 2 && x.kategori.hasOnly(['Akademik','Skill']);
     }
     function validApp(x) {
       return validProfile(x) && x.nama is string && x.nama.size() <= 80 && x.pendidikan is string && x.pendidikan.size() <= 120
         && x.whatsapp is string && x.whatsapp.matches('62[0-9]{8,13}')
-        && x.keys().hasOnly(['nama','pendidikan','spesialisasi','jenjang','mode','mapel','kecamatan','kabupaten','areaLayanan','tarifPerSesi','pengalaman','jadwalTersedia','tentang','whatsapp','status','alasan','createdAt','email']);
+        && x.keys().hasOnly(['nama','pendidikan','spesialisasi','jenjang','mode','mapel','kecamatan','kabupaten','areaLayanan','tarifPerSesi','pengalaman','jadwalTersedia','tentang','whatsapp','status','alasan','createdAt','email','durasiSesi','kategori','lokasiTempat']);
     }
 
     match /users/{u} {
@@ -44,7 +47,7 @@ service cloud.firestore {
         allow delete: if request.auth != null && (request.auth.uid == u || admin());
       }
       allow update: if admin() || (request.auth != null && me().tutorId == int(t)
-        && keys().hasOnly(['spesialisasi','tentang','jenjang','mapel','mode','kecamatan','kabupaten','areaLayanan','tarifPerSesi','jadwalTersedia','available','pengalaman'])
+        && keys().hasOnly(['spesialisasi','tentang','jenjang','mapel','mode','kecamatan','kabupaten','areaLayanan','tarifPerSesi','jadwalTersedia','available','pengalaman','durasiSesi','kategori','lokasiTempat'])
         && request.resource.data.available is bool && validProfile(request.resource.data));
     }
 
