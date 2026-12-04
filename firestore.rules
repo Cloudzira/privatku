@@ -33,7 +33,7 @@ service cloud.firestore {
       allow update: if admin();
     }
 
-    // Profil guru: publik. Guru hanya boleh ubah profil sendiri (bukan nama/pendidikan/verified).
+    // Profil guru: publik. Guru hanya boleh ubah profil sendiri (bukan nama/verified; pendidikan terakhir boleh diperbarui).
     match /tutors/{t} {
       allow read: if true;
       allow create, delete: if admin();
@@ -47,8 +47,9 @@ service cloud.firestore {
         allow delete: if request.auth != null && (request.auth.uid == u || admin());
       }
       allow update: if admin() || (request.auth != null && me().tutorId == int(t)
-        && keys().hasOnly(['spesialisasi','tentang','jenjang','mapel','mode','kecamatan','kabupaten','areaLayanan','tarifPerSesi','jadwalTersedia','available','pengalaman','durasiSesi','kategori','lokasiTempat'])
-        && request.resource.data.available is bool && validProfile(request.resource.data));
+        && keys().hasOnly(['spesialisasi','tentang','jenjang','mapel','mode','kecamatan','kabupaten','areaLayanan','tarifPerSesi','jadwalTersedia','available','pengalaman','durasiSesi','kategori','lokasiTempat','pendidikan'])
+        && request.resource.data.available is bool && validProfile(request.resource.data)
+        && request.resource.data.pendidikan is string && request.resource.data.pendidikan.size() > 0 && request.resource.data.pendidikan.size() <= 120);
     }
 
     // Statistik profil: pengunjung hanya boleh menambah 1 (views atau contacts). Hanya guru terkait & admin yang bisa membaca.
