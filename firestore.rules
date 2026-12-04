@@ -62,6 +62,12 @@ service cloud.firestore {
         || (request.resource.data.contacts == resource.data.contacts + 1 && request.resource.data.views == resource.data.views));
     }
 
+    // Pengaturan pembayaran pendaftaran (nominal & gambar QRIS): publik dibaca, hanya admin yang mengubah.
+    match /settings/{s} {
+      allow read: if true;
+      allow write: if admin();
+    }
+
     // Mitra/sponsor: publik dibaca, admin mengelola; pengunjung hanya boleh menambah penghitung klik.
     match /sponsors/{s} {
       allow read: if true;
@@ -92,12 +98,15 @@ service cloud.firestore {
       allow read: if request.auth != null && (request.auth.uid == u || admin());
       allow create: if request.auth != null && request.auth.uid == u && request.resource.data.status == 'pending' && validApp(request.resource.data);
       allow update: if request.auth != null && (admin()
-        || (request.auth.uid == u && resource.data.status == 'rejected' && request.resource.data.status == 'pending' && validApp(request.resource.data)));
+        || (request.auth.uid == u && resource.data.status == 'rejected' && request.resource.data.status == 'pending' && validApp(request.resource.data))
+        || (request.auth.uid == u && resource.data.status == 'menunggu_bayar' && request.resource.data.status == 'bukti_dikirim'
+          && keys().hasOnly(['status','alasan']) && request.resource.data.alasan == ''));
       match /files/{k} {
         allow read: if request.auth != null && (request.auth.uid == u || admin());
         allow delete: if admin();
         allow write: if request.auth != null && request.auth.uid == u && request.resource.data.data.size() < 900000 && request.resource.data.data.matches('data:image/jpeg;base64,.*')
-          && get(/databases/$(d)/documents/tutorApplications/$(u)).data.status == 'pending';
+          && (get(/databases/$(d)/documents/tutorApplications/$(u)).data.status == 'pending'
+            || (k == 'bukti' && get(/databases/$(d)/documents/tutorApplications/$(u)).data.status == 'menunggu_bayar'));
       }
     }
   }
