@@ -105,6 +105,18 @@ html[data-theme=light]{color-scheme:light}
 .btn.wa{background:linear-gradient(90deg,#22c55e,#10b981);color:#04210f;box-shadow:0 4px 14px rgba(34,197,94,.45)}
 .stickycta .btn{background:#fff;color:#4c1d95}.stickycta .btn.wa{background:linear-gradient(90deg,#4ade80,#22c55e);color:#04210f;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 @media print{body{background:#fff}*{color:#111!important;border-color:#ccc!important}.card{background:#fff!important}header,footer,.noprint{display:none!important}}
+.atabs{display:flex;gap:.25rem;overflow-x:auto;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:1rem;scrollbar-width:none}.atabs::-webkit-scrollbar{display:none}
+.atab{padding:.6rem .85rem;font-size:.85rem;font-weight:600;color:#9ca3af;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px;display:inline-flex;align-items:center;gap:.35rem}
+.atab:hover{color:#fff}.atab.on{color:#fff;border-bottom-color:#6ea8ff}
+.akpi{display:block;padding:1rem}.akpi b{display:block;font-size:1.6rem;line-height:1.1}.akpi small{font-size:.72rem;color:#9ca3af}.akpi.hot{border-color:rgba(139,92,246,.6)}
+.sc{font-size:.72rem;padding:.3rem .7rem;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:#9ca3af;white-space:nowrap}
+.sc:hover{color:#fff}.sc.on{background:rgba(110,168,255,.15);color:#9ec5ff;border-color:rgba(110,168,255,.4)}
+.arow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem .75rem}
+.sbtn{padding:.3rem .75rem;font-size:.78rem}
+[data-theme=light] .atabs{border-color:rgba(15,23,42,.1)}[data-theme=light] .atab{color:#4b5563}[data-theme=light] .atab:hover,[data-theme=light] .atab.on{color:#111827}[data-theme=light] .atab.on{border-bottom-color:#2563eb}
+[data-theme=light] .sc{border-color:rgba(15,23,42,.22);color:#4b5563}[data-theme=light] .sc:hover{color:#111827}[data-theme=light] .sc.on{background:rgba(37,99,235,.1);color:#1d4ed8;border-color:rgba(37,99,235,.35)}
+[data-theme=light] .akpi small{color:#6b7280}
+@media(max-width:767px){.sbtn{min-height:36px}}
 </style>
 </head>
 <body>
@@ -148,7 +160,7 @@ const rp=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const safeImg=s=>/^data:image\/(jpeg|png);base64,[A-Za-z0-9+\/=]+$/.test(s||'')?s:'';
 const box=t=>`<div class="card p-8 text-center text-gray-400">${t}</div>`;
-let U=null,ME={role:'wali'},T=[],TA=[],SET={},RV={},PH=null,PHS=[],ST={},SP=[],tLoaded=false,WA={},APP=null,APPS=[],unA=[],F={q:'',jenjang:'',mapel:'',mode:'',kec:'',kab:'',max:'',kat:'',sort:'exp'},optKey='',CR=null;
+let U=null,ME={role:'wali'},T=[],TA=[],SET={},RV={},PH=null,PHS=[],ST={},SP=[],tLoaded=false,WA={},APP=null,APPS=[],unA=[],F={q:'',jenjang:'',mapel:'',mode:'',kec:'',kab:'',max:'',kat:'',sort:'exp'},optKey='',CR=null,AF={s:'perlu',q:''},GF={q:'',f:''},WAU={};
 const W=(window);
 function toast(m){const d=document.createElement('div');d.className='card px-4 py-3 text-sm flex gap-2 items-center';d.innerHTML='<span class="text-emerald-400">●</span>'+esc(m);$('#toast').appendChild(d);setTimeout(()=>d.remove(),3200)}
 const fail=e=>{console.error(e);toast('Gagal: '+(e.code||e.message))};
@@ -216,7 +228,9 @@ onSnapshot(collectionGroup(db,'reviews'),s=>{RV={};s.docs.forEach(d=>{const x=d.
 const upMitra=()=>{const e=$('#mitra');if(e)e.outerHTML=mitra();if(R()[0]=='admin')render()};
 onSnapshot(doc(db,'settings','pembayaran'),s=>{SET=s.exists()?s.data():{};if(['daftar','admin'].includes(R()[0]))render()},e=>console.warn(e));
 onSnapshot(collection(db,'sponsors'),s=>{SP=s.docs.map(d=>({...d.data(),id:d.id}));upMitra()},e=>console.warn(e));
-async function loadWA(id){if(!U||WA[id]!==undefined)return;WA[id]=null;try{WA[id]=(await getDoc(doc(db,'tutorPrivate',String(id)))).data().whatsapp}catch(e){}if(R()[1]==id)render()}
+/* nomor WA dipantau langsung (onSnapshot) agar perubahan admin/guru langsung terlihat oleh semua pengunjung */
+function loadWA(id){if(!U||WAU[id])return;const ks=Object.keys(WAU);if(ks.length>=8){WAU[ks[0]]();delete WAU[ks[0]]}
+ WAU[id]=onSnapshot(doc(db,'tutorPrivate',String(id)),s=>{WA[id]=s.exists()?s.data().whatsapp:null;const [p,i]=R();if((p=='guru'&&i==id)||(p=='profil'&&ME.tutorId==id&&!W.FD))render()},()=>{WA[id]=null;delete WAU[id]})}
 
 /* ---------- auth & peran ---------- */
 let leaving=false,authSeq=0;
@@ -225,7 +239,7 @@ W.konfirmasiKeluar=()=>{if(!U)return;showModal(`<div class="text-center pt-2"><d
 W.keluar=async()=>{closeModal();leaving=true;unA.forEach(f=>f());unA=[];
  try{await signOut(auth);toast('Anda telah keluar.');if(['profil','admin','daftar'].includes(R()[0]))location.hash='#/'}catch(e){leaving=false;fail(e)}};
 onAuthStateChanged(auth,async u=>{
- const my=++authSeq;leaving=false;U=u;ME={role:'wali'};WA={};unA.forEach(f=>f());unA=[];APP=null;APPS=[];PH=null;PHS=[];ST={};STA=null;
+ const my=++authSeq;leaving=false;U=u;ME={role:'wali'};WA={};Object.values(WAU).forEach(f=>f&&f());WAU={};unA.forEach(f=>f());unA=[];APP=null;APPS=[];PH=null;PHS=[];ST={};STA=null;
  if(u){
   try{const r=doc(db,'users',u.uid),s=await getDoc(r);if(s.exists())ME=s.data();else await setDoc(r,{role:'wali',nama:u.displayName||'',email:u.email||''})}catch(e){fail(e)}
   if(my!==authSeq)return;
@@ -242,7 +256,7 @@ onAuthStateChanged(auth,async u=>{
 
 /* ---------- router ---------- */
 const R=()=>location.hash.replace(/^#\/?/,'').split('/');
-addEventListener('hashchange',()=>{W.FD=0;render();scrollTo(0,0)});
+addEventListener('hashchange',()=>{W.FD=0;const a=document.activeElement;if(a&&a.blur)a.blur();render();scrollTo(0,0)});
 function nav(){
  const p=R()[0],a=(h,l,on)=>`<a href="#/${h}" class="nav ${on?'on':''}">${l}</a>`,n=APPS.filter(needAdm).length+PHS.filter(x=>x.status=='pending').length;
  $('#nav').innerHTML=a('','Beranda',p==''||p=='guru')+(!U||ME.role=='wali'?a('daftar','Jadi Guru',p=='daftar'):'')+(ME.role=='guru'?a('profil','Profil Saya',p=='profil'):'')+(ME.role=='admin'?a('admin','Admin'+(n?` <span class="badge">${n}</span>`:''),p=='admin'):'');
@@ -257,7 +271,8 @@ function tabbar(){
 }
 W.akun=()=>U?konfirmasiKeluar():login();
 function render(){
- nav();const [p,id]=R();if(p=='profil'&&W.FD&&$('#app form'))return;
+ nav();const [p,id]=R();if(p=='profil'&&W.FD&&$('#app form')){const n=$('#pfNama'),t=TA.find(x=>x.id==ME.tutorId);if(n&&t)n.value=t.nama;return}
+ if(p=='admin'){const ae=document.activeElement;if((W.FD&&$('#app form'))||(ae&&$('#app').contains(ae)&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&ae.type!='file'&&ae.type!='checkbox')){adminPart();return}}
  const v={'':cari,guru:()=>profil(id),daftar,profil:editProfil,admin:adminV,tentang,privasi:()=>legal('privasi'),syarat:()=>legal('syarat')}[p]||cari;
  $('#app').innerHTML=v();document.body.classList.toggle('hascta',!!$('.stickycta'));if(!p||!v||v==cari)grid();ic();
 }
@@ -372,7 +387,7 @@ W.daftarGuru=async e=>{
 function editProfil(){
  const t=TA.find(x=>x.id==ME.tutorId);if(ME.role!='guru')return box('Halaman ini khusus akun guru terverifikasi.');if(!t)return box('Memuat profil…');loadWA(t.id);
  return `<div class="flex justify-between items-center mb-4"><h2 class="text-2xl font-bold">Profil Saya</h2><a class="btn2" href="#/guru/${t.id}">Lihat profil publik</a></div>
- ${statBox()}${fotoBox(t)}<form onsubmit="simpanProfil(event)" oninput="FD=1" class="card p-5 grid gap-3 sm:grid-cols-2 max-w-3xl"><div><label class="lbl">Nama lengkap</label><input class="inp opacity-70" value="${esc(t.nama)}" disabled></div>${fld('Pendidikan / kampus / sertifikasi','pendidikan','maxlength="120"','',t.pendidikan)}${common(t,WA[t.id]||'')}
+ ${statBox()}${fotoBox(t)}<form onsubmit="simpanProfil(event)" oninput="FD=1" class="card p-5 grid gap-3 sm:grid-cols-2 max-w-3xl"><div><label class="lbl">Nama lengkap</label><input id="pfNama" class="inp opacity-70" value="${esc(t.nama)}" disabled></div>${fld('Pendidikan / kampus / sertifikasi','pendidikan','maxlength="120"','',t.pendidikan)}${common(t,WA[t.id]||'')}
  <label class="sm:col-span-2 flex items-center gap-2 text-sm"><input type="checkbox" name="av" ${t.available?'checked':''} class="accent-emerald-500 w-4 h-4"> Terbuka menerima murid baru</label>
  <p class="sm:col-span-2 text-xs text-gray-500">Nama hanya dapat diubah admin karena disesuaikan dengan KTP saat verifikasi. Data lain, termasuk pendidikan terakhir, bisa Anda perbarui sendiri.</p><button class="btn sm:col-span-2">Simpan Profil</button></form>`;
 }
@@ -380,13 +395,39 @@ W.simpanProfil=async e=>{e.preventDefault();const f=e.target,d=vals(f);if(!ok(d)
  try{await updateDoc(doc(db,'tutors',String(ME.tutorId)),{...p,pendidikan:f.pendidikan.value.trim(),available:f.av.checked});await setDoc(doc(db,'tutorPrivate',String(ME.tutorId)),{whatsapp:_wa});WA[ME.tutorId]=_wa;W.FD=0;toast('Profil diperbarui!')}catch(x){fail(x)}};
 
 /* ---------- admin ---------- */
+const ATABS=[['ringkasan','Ringkasan'],['pendaftaran','Pendaftaran'],['foto','Foto'],['guru','Guru'],['mitra','Mitra'],['bayar','Pembayaran']];
+const LB={pending:'Perlu ditinjau',menunggu_bayar:'Menunggu pembayaran',bukti_dikirim:'Bukti dikirim (perlu dicek)',approved:'Terverifikasi',rejected:'Ditolak'};
+/* nama selalu diambil dari data guru yang aktif, bukan salinan lama */
+const nmT=(id,fb='')=>{const t=TA.find(x=>x.id==id);return t?t.nama:fb};
+const LIVEK=['nama','pendidikan','spesialisasi','jenjang','mapel','mode','kecamatan','kabupaten','areaLayanan','tarifPerSesi','pengalaman','durasiSesi','kategori','lokasiTempat','jadwalTersedia','tentang'];
+const liveApp=a=>{const t=a.status=='approved'&&a.tutorId!=null?TA.find(x=>x.id==a.tutorId):null;return t?{...a,...Object.fromEntries(LIVEK.map(k=>[k,t[k]])),live:1}:a};
+const AFS=[['perlu','Perlu tindakan',a=>needAdm(a)],['bayar','Menunggu bayar',a=>a.status=='menunggu_bayar'],['ok','Terverifikasi',a=>a.status=='approved'],['tolak','Ditolak',a=>a.status=='rejected'],['semua','Semua',()=>1]];
 function adminV(){
  if(ME.role!='admin')return box('Khusus admin.');
- const L=[...APPS].sort((a,b)=>(needAdm(a)?0:1)-(needAdm(b)?0:1)||b.createdAt-a.createdAt),lb={pending:'Perlu ditinjau',menunggu_bayar:'Menunggu pembayaran',bukti_dikirim:'Bukti dikirim (perlu dicek)',approved:'Terverifikasi',rejected:'Ditolak'};
- return fotoAdmin()+bayarAdmin()+sponsorAdmin()+guruAdmin()+`<h2 class="text-2xl font-bold mb-4">Admin: Verifikasi Guru</h2>`+(L.length?L.map(a=>`<div class="card p-4 mb-3 text-sm"><div class="flex justify-between gap-2"><b>${esc(a.nama)}</b><span class="chip">${lb[a.status]}</span></div>
- <p class="text-xs text-gray-400 mt-1">${esc(a.email)} · +${esc(a.whatsapp)}<br>${esc(a.pendidikan)} · ${esc(a.spesialisasi)} · ${a.pengalaman||0} th<br>${esc(a.jenjang.join(', '))} · ${esc(a.mapel.join(', '))} · ${esc(a.mode.join(', '))} · ${esc(a.kecamatan)}, ${esc(a.kabupaten||'Banyumas')} · ${rp(a.tarifPerSesi)} · ${a.durasiSesi||'-'} menit/sesi<br>Jenis les: ${esc(a.kategori.join(', '))}<br>Area: ${esc(a.areaLayanan||'-')}${a.lokasiTempat?'<br>Tempat les: '+esc(a.lokasiTempat):''}<br>Jadwal: ${esc(a.jadwalTersedia.join(', '))}<br>${esc(a.tentang)}${a.alasan?'<br>Alasan: '+esc(a.alasan):''}</p>
- ${aksiApp(a)}</div>`).join(''):'<p class="text-sm text-gray-400">Belum ada pendaftaran guru.</p>');
-}
+ const tab=(ATABS.find(x=>x[0]==R()[1])||ATABS[0])[0],c={pendaftaran:APPS.filter(needAdm).length,foto:PHS.filter(x=>x.status=='pending').length};
+ const tabs=ATABS.map(([k,l])=>`<a href="#/admin/${k}" class="atab ${k==tab?'on':''}" ${k==tab?'aria-current="page"':''}>${l}${c[k]?` <span class="badge">${c[k]}</span>`:''}</a>`).join('');
+ const body={ringkasan:adminRingkasan,pendaftaran:()=>`<h3 class="font-bold text-lg mb-1">Pendaftaran guru</h3><p class="text-xs text-gray-500 mb-3">Tinjau dokumen, minta pembayaran, lalu verifikasi. Guru yang sudah terverifikasi menampilkan data terbaru dari profilnya.</p><input class="inp mb-3" aria-label="Cari pendaftar" placeholder="Cari nama, email, keahlian…" value="${esc(AF.q)}" oninput="afSet('q',this.value)"><div id="alist">${daftarList()}</div>`,foto:fotoAdmin,guru:guruAdmin,mitra:sponsorAdmin,bayar:bayarAdmin}[tab]();
+ return `<div class="mb-3"><h2 class="text-2xl font-bold">Panel Admin</h2><p class="text-xs text-gray-500">Perubahan yang Anda simpan langsung tampil di semua halaman.</p></div><div class="atabs" role="navigation" aria-label="Menu admin">${tabs}</div>${body}`}
+const adminPart=()=>{const a=$('#alist'),g=$('#glist');if(a)a.innerHTML=daftarList();if(g)g.innerHTML=guruList();ic()};
+W.afSet=(k,v)=>{AF[k]=v;const e=$('#alist');if(e){e.innerHTML=daftarList();ic()}};
+function adminRingkasan(){
+ const q=APPS.filter(needAdm),f=PHS.filter(x=>x.status=='pending'),vf=T.filter(t=>t.verified).length;
+ const kpi=(h,v,l,hot)=>`<a href="#/admin/${h}" class="card akpi ${hot?'hot':''}"><b>${v}</b><small>${l}</small></a>`;
+ const todo=[...q.map(a=>`<a href="#/admin/pendaftaran" class="arow py-2.5 border-t border-white/10 text-sm"><span class="min-w-0 truncate"><b>${esc(a.nama)}</b> <span class="text-gray-400">· ${a.status=='bukti_dikirim'?'cek bukti pembayaran':'tinjau pendaftaran'}</span></span><span class="chip">Buka</span></a>`),...f.map(p=>`<a href="#/admin/foto" class="arow py-2.5 border-t border-white/10 text-sm"><span class="min-w-0 truncate"><b>${esc(nmT(p.id,p.nama))}</b> <span class="text-gray-400">· foto baru menunggu</span></span><span class="chip">Buka</span></a>`)];
+ return `<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">${kpi('pendaftaran',q.length,'Pendaftaran perlu ditinjau',q.length)}${kpi('foto',f.length,'Foto menunggu persetujuan',f.length)}${kpi('guru',T.length,'Guru ('+vf+' terverifikasi)')}${kpi('mitra',activeSP().length,'Mitra aktif')}</div>
+ <div class="card p-4"><h3 class="font-bold mb-1">Perlu tindakan</h3>${todo.length?todo.slice(0,8).join(''):'<p class="text-sm text-gray-400">Semua beres. Tidak ada yang menunggu.</p>'}</div>
+ <div class="grid sm:grid-cols-2 gap-3 mt-4"><div class="card p-4 text-sm"><h3 class="font-bold mb-1">Pembayaran pendaftaran</h3><p class="text-gray-300">${bayarOn()?'Aktif · '+rp(biayaNow()):'Tidak diwajibkan'} · QRIS ${safeImg(SET.qris)?'sudah diunggah':'<span class="text-amber-300">belum diunggah</span>'}</p><a class="btn2 sbtn mt-3" href="#/admin/bayar">Atur</a></div>
+ <div class="card p-4 text-sm"><h3 class="font-bold mb-1">Statistik kunjungan</h3><p class="text-gray-300">${STA?STA.views+' profil dilihat · '+STA.contacts+' klik Hubungi':'Memuat…'}</p></div></div>`}
+function daftarList(){
+ const fl=AFS.find(x=>x[0]==AF.s)||AFS[0],q=AF.q.trim().toLowerCase();
+ const base=APPS.map(liveApp).sort((a,b)=>(needAdm(a)?0:1)-(needAdm(b)?0:1)||(b.createdAt||0)-(a.createdAt||0));
+ const L=base.filter(a=>fl[2](a)&&(!q||(a.nama+' '+a.email+' '+a.spesialisasi+' '+a.mapel.join(' ')+' '+a.kecamatan).toLowerCase().includes(q)));
+ const chips=AFS.map(([k,l,fn])=>`<button class="sc ${k==AF.s?'on':''}" onclick="afSet('s','${k}')">${l} (${base.filter(fn).length})</button>`).join('');
+ return `<div class="flex flex-wrap gap-1.5 mb-3">${chips}</div>`+(L.length?L.map(appCard).join(''):'<p class="card p-6 text-center text-sm text-gray-400">Tidak ada pendaftaran pada filter ini.</p>')}
+const appCard=a=>`<div class="card p-4 mb-3 text-sm"><div class="arow"><span class="min-w-0"><b class="text-base">${esc(a.nama)}</b><span class="block text-xs text-gray-400 truncate">${esc(a.email)}${a.live?'':' · +'+esc(a.whatsapp)}</span></span><span class="chip">${LB[a.status]||esc(a.status)}</span></div>
+ <dl class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5 mt-3 text-xs">${[['Pendidikan',a.pendidikan],['Spesialisasi',a.spesialisasi],['Jenjang',a.jenjang.join(', ')],['Mapel / keahlian',a.mapel.join(', ')],['Mode',a.mode.join(', ')],['Wilayah',a.kecamatan+', '+a.kabupaten],['Tarif',rp(a.tarifPerSesi)+' · '+(a.durasiSesi||'-')+' mnt/sesi'],['Pengalaman',(a.pengalaman||0)+' tahun']].map(([k,v])=>`<div><dt class="text-gray-500">${k}</dt><dd class="text-gray-300">${esc(v)||'-'}</dd></div>`).join('')}</dl>
+ <details class="mt-2 text-xs"><summary class="cursor-pointer text-blue-300">Detail lengkap</summary><div class="mt-2 space-y-1 text-gray-300"><p>Jenis les: ${esc(a.kategori.join(', '))}</p><p>Area: ${esc(a.areaLayanan||'-')}</p>${a.lokasiTempat?`<p>Tempat les: ${esc(a.lokasiTempat)}</p>`:''}<p>Jadwal: ${esc(a.jadwalTersedia.join(', '))}</p><p class="whitespace-pre-line">${esc(a.tentang)}</p></div></details>
+ ${a.alasan?`<p class="text-xs text-red-300 mt-2">Alasan: ${esc(a.alasan)}</p>`:''}${a.live?`<div class="flex flex-wrap gap-2 mt-3"><a class="btn2 sbtn" href="#/guru/${a.tutorId}">Lihat profil</a><button class="btn2 sbtn" onclick="editGuruAdmin(${a.tutorId})">Edit data guru</button></div>`:aksiApp(a)}</div>`;
 W.lihatDok=async uid=>{try{const [k,i,fo,bk]=await Promise.all(['ktp','ijazah','foto','bukti'].map(n=>getDoc(doc(db,'tutorApplications',uid,'files',n))));if(!k.exists()||!i.exists())return toast('Dokumen sudah dihapus.');
  showModal(`<h3 class="font-bold mb-3">Dokumen Verifikasi</h3>${fo.exists()&&safeImg(fo.data().data)?`<p class="lbl">Foto profil (akan tampil publik)</p><img src="${safeImg(fo.data().data)}" class="rounded-full w-32 h-32 object-cover mb-3">`:'<p class="text-xs text-amber-300 mb-3">Pendaftar ini tidak mengunggah foto profil.</p>'}<p class="lbl">KTP</p><img src="${safeImg(k.data().data)}" class="rounded-lg mb-3 max-w-full"><p class="lbl">Ijazah / KHS / Sertifikat</p><img src="${safeImg(i.data().data)}" class="rounded-lg max-w-full">${bk.exists()&&safeImg(bk.data().data)?`<p class="lbl mt-3">Bukti pembayaran (cocokkan dengan mutasi)</p><img src="${safeImg(bk.data().data)}" class="rounded-lg max-w-full">`:''}`)}catch(x){fail(x)}};
 const delDocs=(w,uid)=>['ktp','ijazah','foto','bukti'].forEach(n=>w.delete(doc(db,'tutorApplications',uid,'files',n)));
@@ -411,14 +452,14 @@ W.buktiTolak=uid=>{const a=APPS.find(x=>x.uid==uid);if(!a)return;
  alasanModal('Bukti pembayaran tidak sesuai: '+a.nama,['Nominal pembayaran tidak sesuai','Pembayaran belum masuk di rekening kami','Bukti pembayaran buram atau tidak terbaca'],async r=>{const w=writeBatch(db);w.update(doc(db,'tutorApplications',uid),{status:'menunggu_bayar',alasan:r});w.delete(doc(db,'tutorApplications',uid,'files','bukti'));await w.commit();toast('Pendaftar diminta mengirim ulang bukti.')},'Minta kirim ulang')};
 const qrisImg=f=>new Promise((o,n)=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);let d=c.toDataURL('image/png');if(d.length>800000)d=c.toDataURL('image/jpeg',.9);o(d)};i.onerror=n;i.src=r.result};r.onerror=n;r.readAsDataURL(f)});
 function bayarAdmin(){const q=safeImg(SET.qris);
- return `<h2 class="text-2xl font-bold mb-3">Pengaturan Pembayaran Pendaftaran</h2><form onsubmit="simpanBayar(event)" class="card p-4 mb-8 grid gap-3 sm:grid-cols-2 text-sm">
+ return `<h3 class="font-bold text-lg mb-1">Pembayaran pendaftaran</h3><p class="text-xs text-gray-500 mb-3">Biaya verifikasi satu kali untuk guru baru, dibayar lewat QRIS.</p><form oninput="FD=1" onsubmit="simpanBayar(event)" class="card p-4 grid gap-3 sm:grid-cols-2 text-sm">
  <label class="sm:col-span-2 flex items-center gap-2"><input type="checkbox" name="aktif" ${SET.aktif!==false?'checked':''} class="accent-emerald-500 w-4 h-4"> Wajibkan biaya pendaftaran guru (lewat QRIS)</label>
  <div><label class="lbl">Nominal biaya (Rp)</label><input name="biaya" type="number" min="0" step="1000" required class="inp" value="${biayaNow()}"></div>
  <div><label class="lbl">Atas nama merchant QRIS (opsional)</label><input name="nama" maxlength="60" class="inp" value="${esc(SET.nama||'')}"></div>
  <div class="sm:col-span-2"><label class="lbl">Gambar QRIS</label><div class="flex flex-wrap items-center gap-3">${q?`<img src="${q}" alt="QRIS" class="w-28 h-28 rounded-lg bg-white p-1 object-contain">`:'<span class="text-amber-300 text-xs">Belum ada gambar QRIS. Unggah dulu sebelum menerima pembayaran.</span>'}<input type="file" name="qris" accept="image/*" class="inp !w-auto flex-1 min-w-[200px]"></div><p class="text-[11px] text-gray-500 mt-1">Kosongkan kolom file jika tidak ingin mengganti gambar. Nominal baru berlaku untuk pendaftar berikutnya; pendaftar yang sudah diminta membayar tetap memakai nominal sebelumnya.</p></div>
  <button class="btn sm:col-span-2">Simpan pengaturan</button></form>`}
 W.simpanBayar=async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button.btn');b.disabled=true;
- try{const biaya=Math.max(0,Math.round(+f.biaya.value||0));let qris=SET.qris||'';if(f.qris.files[0])qris=await qrisImg(f.qris.files[0]);await setDoc(doc(db,'settings','pembayaran'),{aktif:f.aktif.checked,biaya,nama:f.nama.value.trim(),qris});toast('Pengaturan pembayaran disimpan.')}catch(x){fail(x);b.disabled=false}};
+ try{const biaya=Math.max(0,Math.round(+f.biaya.value||0));let qris=SET.qris||'';if(f.qris.files[0])qris=await qrisImg(f.qris.files[0]);await setDoc(doc(db,'settings','pembayaran'),{aktif:f.aktif.checked,biaya,nama:f.nama.value.trim(),qris});W.FD=0;toast('Pengaturan pembayaran disimpan.');render()}catch(x){fail(x);b.disabled=false}};
 let AL=null;
 const alasanModal=(judul,chips,fn,label='Tolak')=>{AL={chips,fn,label};showModal(`<h3 class="font-bold mb-1">${esc(judul)}</h3><p class="text-xs text-gray-400 mb-3">Alasan ini akan terlihat oleh pendaftar. Tulis dengan jelas agar mereka tahu apa yang perlu diperbaiki.</p><div class="flex flex-wrap gap-1.5 mb-3">${chips.map((c,i)=>`<button type="button" class="chip cursor-pointer" onclick="alasanPilih(${i})">${esc(c)}</button>`).join('')}</div><textarea id="alasanTx" rows="4" maxlength="300" class="inp" placeholder="Tulis alasan penolakan…"></textarea><p class="text-[11px] text-gray-500 mt-1">Maksimal 300 karakter.</p><div class="flex gap-2 mt-4"><button type="button" class="btn2 flex-1" onclick="closeModal()">Batal</button><button type="button" id="alasanOk" class="btn flex-1" onclick="alasanKirim()">${esc(label)}</button></div>`);setTimeout(()=>{const x=$('#alasanTx');if(x)x.focus()},50)};
 W.alasanPilih=i=>{const x=$('#alasanTx');if(x&&AL){x.value=AL.chips[i];x.focus()}};
@@ -427,29 +468,41 @@ W.tolakGuru=uid=>{const a=APPS.find(x=>x.uid==uid);if(!a)return;
  alasanModal('Tolak pendaftaran: '+a.nama,['KTP tidak terbaca atau buram','Nama di KTP tidak sesuai dengan data pendaftaran','Dokumen pendidikan/sertifikat tidak sesuai atau tidak terbaca','Foto profil tidak sesuai (wajah tidak jelas)','Data profil belum lengkap atau kurang jelas'],async r=>{const w=writeBatch(db);
   w.update(doc(db,'tutorApplications',uid),{status:'rejected',alasan:r});delDocs(w,uid);await w.commit();toast('Pendaftaran ditolak & dokumen dihapus.')})};
 
-function guruAdmin(){
- const L=[...T].sort((a,b)=>a.nama.localeCompare(b.nama));
- return `<h2 class="text-2xl font-bold mb-3">Kelola Guru (${L.length})</h2>`+(L.length?L.map(t=>`<div class="card p-3 mb-2 text-sm flex flex-wrap justify-between items-center gap-2"><span class="flex items-center gap-3 min-w-0">${avatar(t,'w-10 h-10 text-sm')}<span class="min-w-0"><b class="block truncate">${esc(t.nama)} ${t.verified?ver:''}${t.hidden?' <span class="chip !text-amber-300 !bg-amber-400/10 !border-amber-400/30">Disembunyikan</span>':''}</b><span class="text-xs text-gray-400 block truncate">${esc(t.pendidikan)} · ${esc(t.spesialisasi)}</span></span></span><span class="flex gap-2"><a class="btn2" href="#/guru/${t.id}">Lihat</a><button class="btn2" onclick="editGuruAdmin(${t.id})">Edit</button><button class="btn2" onclick="sembunyiGuru(${t.id})">${t.hidden?'Tampilkan':'Sembunyikan'}</button><button class="btn2 !text-red-300 !border-red-400/40" onclick="hapusGuru(${t.id})">Hapus</button></span></div>`).join(''):'<p class="text-sm text-gray-400">Belum ada guru terverifikasi.</p>')+'<hr class="border-white/10 my-6">';
-}
+const GFS=[['','Semua'],['ver','Terverifikasi'],['hid','Disembunyikan'],['off','Tidak menerima murid']];
+function guruList(){const q=GF.q.trim().toLowerCase(),fn={'':()=>1,ver:t=>t.verified,hid:t=>t.hidden,off:t=>!t.available}[GF.f]||(()=>1);
+ const L=[...T].sort((a,b)=>a.nama.localeCompare(b.nama)).filter(t=>fn(t)&&(!q||(t.nama+' '+t.spesialisasi+' '+t.mapel.join(' ')+' '+t.kecamatan+' '+kab(t)).toLowerCase().includes(q)));
+ const chips=GFS.map(([k,l])=>`<button class="sc ${k==GF.f?'on':''}" onclick="gfSet('f','${k}')">${l}</button>`).join(''),am='chip !text-amber-300 !bg-amber-400/10 !border-amber-400/30';
+ return `<div class="flex flex-wrap gap-1.5 mb-3">${chips}</div>`+(L.length?L.map(t=>`<div class="card p-3 mb-2 text-sm arow"><span class="flex items-center gap-3 min-w-0">${avatar(t,'w-10 h-10 text-sm')}<span class="min-w-0"><b class="block truncate">${esc(t.nama)} ${t.verified?ver:''}</b><span class="text-xs text-gray-400 block truncate">${esc(t.pendidikan)} · ${esc(t.spesialisasi)}</span><span class="text-xs text-gray-500 block truncate">${esc(t.kecamatan)}, ${esc(kab(t))} · ${rp(t.tarifPerSesi)}</span>${t.hidden?`<span class="${am}">Disembunyikan</span> `:''}${t.available?'':`<span class="${am}">Tidak menerima murid</span>`}</span></span><span class="flex flex-wrap gap-1.5"><a class="btn2 sbtn" href="#/guru/${t.id}">Lihat</a><button class="btn2 sbtn" onclick="editGuruAdmin(${t.id})">Edit</button><button class="btn2 sbtn" onclick="sembunyiGuru(${t.id})">${t.hidden?'Tampilkan':'Sembunyikan'}</button><button class="btn2 sbtn !text-red-300 !border-red-400/40" onclick="hapusGuru(${t.id})">Hapus</button></span></div>`).join(''):'<p class="card p-6 text-center text-sm text-gray-400">Tidak ada guru pada filter ini.</p>')}
+function guruAdmin(){return `<h3 class="font-bold text-lg mb-1">Kelola guru (${T.length})</h3><p class="text-xs text-gray-500 mb-3">Perubahan data guru otomatis tampil di profil publik, hasil pencarian, dan daftar pendaftaran.</p><input class="inp mb-3" aria-label="Cari guru" placeholder="Cari nama, keahlian, wilayah…" value="${esc(GF.q)}" oninput="gfSet('q',this.value)"><div id="glist">${guruList()}</div>`}
+W.gfSet=(k,v)=>{GF[k]=v;const e=$('#glist');if(e){e.innerHTML=guruList();ic()}};
 W.editGuruAdmin=async id=>{const t=T.find(x=>x.id==id);if(!t||ME.role!='admin')return;let wa='';
  try{const d=(await getDoc(doc(db,'tutorPrivate',String(id)))).data();wa=(d&&d.whatsapp)||''}catch(e){}
  showModal(`<h3 class="font-bold mb-3">Edit data guru</h3><form onsubmit="simpanGuruAdmin(event,${t.id})" class="grid gap-3 sm:grid-cols-2">${fld('Nama lengkap','nama','maxlength="80"','',t.nama)}${fld('Pendidikan / kampus / sertifikasi','pendidikan','maxlength="120"','',t.pendidikan)}${common(t,wa)}
  <label class="sm:col-span-2 flex items-center gap-2 text-sm"><input type="checkbox" name="av" ${t.available?'checked':''} class="accent-emerald-500 w-4 h-4"> Terbuka menerima murid baru</label>
  <label class="sm:col-span-2 flex items-center gap-2 text-sm"><input type="checkbox" name="vf" ${t.verified?'checked':''} class="accent-emerald-500 w-4 h-4"> Terverifikasi (tampilkan badge)</label>
  <div class="sm:col-span-2 flex gap-2"><button type="button" class="btn2 flex-1" onclick="closeModal()">Batal</button><button class="btn flex-1">Simpan</button></div></form>`)};
-W.simpanGuruAdmin=async(e,id)=>{e.preventDefault();const f=e.target,d=vals(f);if(!ok(d))return;const {_wa,...p}=d;
- try{await updateDoc(doc(db,'tutors',String(id)),{...p,nama:f.nama.value.trim(),pendidikan:f.pendidikan.value.trim(),available:f.av.checked,verified:f.vf.checked});await setDoc(doc(db,'tutorPrivate',String(id)),{whatsapp:_wa});WA[id]=_wa;closeModal();toast('Data guru diperbarui.')}catch(x){fail(x)}};
+/* salinan data guru di dokumen lain (akun, pendaftaran terverifikasi, permintaan foto) ikut diperbarui */
+const SYNCK=['nama','pendidikan','spesialisasi','jenjang','mapel','mode','kecamatan','kabupaten','areaLayanan','tarifPerSesi','pengalaman','jadwalTersedia','tentang','durasiSesi','kategori','lokasiTempat'];
+async function syncGuru(id,p,wa){const w=writeBatch(db);let n=0;
+ for(const u of (await getDocs(query(collection(db,'users'),where('tutorId','==',id)))).docs){w.update(u.ref,{nama:p.nama});n++;
+  const ar=doc(db,'tutorApplications',u.id),as=await getDoc(ar);if(as.exists()&&as.data().status=='approved'){w.update(ar,{...Object.fromEntries(SYNCK.map(k=>[k,p[k]])),whatsapp:wa});n++}}
+ const ph=await getDoc(doc(db,'tutorPhotoRequests',String(id)));if(ph.exists()){w.update(ph.ref,{nama:p.nama});n++}
+ if(n)await w.commit()}
+W.simpanGuruAdmin=async(e,id)=>{e.preventDefault();const f=e.target,d=vals(f);if(!ok(d))return;const {_wa,...p}=d,full={...p,nama:f.nama.value.trim(),pendidikan:f.pendidikan.value.trim()};
+ try{await updateDoc(doc(db,'tutors',String(id)),{...full,available:f.av.checked,verified:f.vf.checked});await setDoc(doc(db,'tutorPrivate',String(id)),{whatsapp:_wa});WA[id]=_wa;closeModal();toast('Data guru diperbarui di semua halaman.');syncGuru(id,full,_wa).catch(x=>console.warn('sync',x))}catch(x){fail(x)}};
 
 W.sembunyiGuru=async id=>{const t=TA.find(x=>x.id==id);if(!t||ME.role!='admin')return;const h=!t.hidden;
  if(h&&!confirm('Sembunyikan profil '+t.nama+' dari publik? Guru tidak akan muncul di pencarian.'))return;
  try{await updateDoc(doc(db,'tutors',String(id)),{hidden:h});toast(h?'Profil disembunyikan dari publik.':'Profil kembali ditampilkan.')}catch(x){fail(x)}};
 W.hapusGuru=async id=>{const t=TA.find(x=>x.id==id);if(!t||ME.role!='admin')return;
  if(!confirm('Hapus permanen profil '+t.nama+'? Data profil, nomor WhatsApp, dan ulasan akan dihapus dan tidak bisa dikembalikan.'))return;
- try{const w=writeBatch(db);
+try{const w=writeBatch(db);
   w.delete(doc(db,'tutors',String(id)));w.delete(doc(db,'tutorPrivate',String(id)));
   (RV[id]||[]).forEach(r=>w.delete(doc(db,'tutors',String(id),'reviews',r.uid)));
-  (await getDocs(query(collection(db,'users'),where('tutorId','==',id)))).forEach(u=>w.update(u.ref,{role:'wali',tutorId:deleteField()}));
-  await w.commit();toast('Profil guru dihapus.');if(R()[0]=='guru')location.hash='#/admin'}catch(x){fail(x)}};
+  const ph=await getDoc(doc(db,'tutorPhotoRequests',String(id)));if(ph.exists())w.delete(ph.ref);
+  for(const u of (await getDocs(query(collection(db,'users'),where('tutorId','==',id)))).docs){w.update(u.ref,{role:'wali',tutorId:deleteField()});
+   const ar=doc(db,'tutorApplications',u.id),as=await getDoc(ar);if(as.exists()&&as.data().status=='approved')w.update(ar,{status:'rejected',alasan:'Profil guru telah dihapus admin. Anda dapat mendaftar ulang.'})}
+  await w.commit();deleteDoc(doc(db,'tutorStats',String(id))).catch(()=>{});toast('Profil guru dihapus.');if(R()[0]=='guru')location.hash='#/admin/guru'}catch(x){fail(x)}};
 
 /* ---------- modal & legal ---------- */
 function showModal(h){const m=$('#modal');m.innerHTML=`<div class="card sheet relative w-full max-w-2xl md:my-auto p-5 max-h-[92vh] overflow-y-auto"><button onclick="closeModal()" aria-label="Tutup" class="absolute top-3 right-3 p-1.5 rounded-lg hover:bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>${h}</div>`;m.classList.remove('hidden');m.classList.add('flex');ic()}
@@ -523,10 +576,10 @@ W.simpanFoto=async()=>{if(!CR)return;const b=$('#cropOk');b.disabled=true;b.text
   const t=TA.find(y=>y.id==ME.tutorId);
   await setDoc(doc(db,'tutorPhotoRequests',String(ME.tutorId)),{data:d,ownerUid:U.uid,nama:t?t.nama:'',status:'pending',alasan:'',createdAt:Date.now()});
   closeModal();toast('Foto dikirim, menunggu persetujuan admin.')}catch(x){fail(x);b.disabled=false;b.textContent='Gunakan foto'}};
-function fotoAdmin(){const L=PHS.filter(p=>p.status=='pending');if(!L.length)return'';
- return `<h2 class="text-2xl font-bold mb-3">Foto menunggu persetujuan (${L.length})</h2><div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 mb-8">${L.map(p=>`<div class="card p-4 text-center text-sm"><img src="${safeImg(p.data)}" alt="" class="w-32 h-32 rounded-full object-cover mx-auto"><p class="font-semibold mt-2">${esc(p.nama)}</p><div class="flex gap-2 justify-center mt-3"><button class="btn" onclick="setujuiFoto('${p.id}')">Setujui</button><button class="btn2" onclick="tolakFoto('${p.id}')">Tolak</button></div></div>`).join('')}</div>`}
+function fotoAdmin(){const L=PHS.filter(p=>p.status=='pending');
+return `<h3 class="font-bold text-lg mb-1">Foto menunggu persetujuan</h3><p class="text-xs text-gray-500 mb-3">Foto baru dari guru tampil di profil publik setelah Anda setujui.</p>`+(L.length?`<div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">${L.map(p=>`<div class="card p-4 text-center text-sm"><img src="${safeImg(p.data)}" alt="" class="w-32 h-32 rounded-full object-cover mx-auto"><p class="font-semibold mt-2">${esc(nmT(p.id,p.nama))}</p><div class="flex gap-2 justify-center mt-3"><button class="btn" onclick="setujuiFoto('${p.id}')">Setujui</button><button class="btn2" onclick="tolakFoto('${p.id}')">Tolak</button></div></div>`).join('')}</div>`:'<p class="card p-6 text-center text-sm text-gray-400">Tidak ada foto yang menunggu.</p>')}
 W.setujuiFoto=id=>{const p=PHS.find(x=>x.id==id),w=writeBatch(db);if(!safeImg(p.data))return toast('Format foto tidak valid. Sebaiknya tolak foto ini.');w.update(doc(db,'tutors',id),{foto:p.data});w.delete(doc(db,'tutorPhotoRequests',id));w.commit().then(()=>toast('Foto disetujui & tampil di profil.')).catch(fail)};
-W.tolakFoto=id=>{const p=PHS.find(x=>x.id==id);if(!p)return;alasanModal('Tolak foto: '+(p.nama||''),['Wajah tidak terlihat jelas','Foto buram atau terlalu gelap','Foto tidak sopan atau bukan foto wajah sendiri'],async r=>{await updateDoc(doc(db,'tutorPhotoRequests',id),{status:'rejected',alasan:r});toast('Foto ditolak.')})};
+W.tolakFoto=id=>{const p=PHS.find(x=>x.id==id);if(!p)return;alasanModal('Tolak foto: '+nmT(p.id,p.nama),['Wajah tidak terlihat jelas','Foto buram atau terlalu gelap','Foto tidak sopan atau bukan foto wajah sendiri'],async r=>{await updateDoc(doc(db,'tutorPhotoRequests',id),{status:'rejected',alasan:r});toast('Foto ditolak.')})};
 
 /* ---------- statistik profil ---------- */
 let seen=new Set();try{seen=new Set(JSON.parse(sessionStorage.getItem('pk_seen')||'[]'))}catch(e){}
@@ -556,19 +609,25 @@ W.mtTE=e=>{const dx=e.changedTouches[0].clientX-mtX;mtHold=0;if(Math.abs(dx)>40)
 setInterval(()=>{const tr=$('#mtTrack');if(tr&&tr.children.length>1&&!mtHold&&!document.hidden&&Date.now()-mtLast>=5000)mtGo(MI+1)},250);
 W.klikMitra=id=>{if(once('s'+id))updateDoc(doc(db,'sponsors',id),{klik:increment(1)}).catch(()=>{})};
 function sponsorAdmin(){
- return `<h2 class="text-2xl font-bold mb-3">Mitra / Sponsor</h2><form onsubmit="tambahMitra(event)" class="card p-4 mb-3 grid gap-2 sm:grid-cols-2 text-sm">
+ return `<h3 class="font-bold text-lg mb-1">Mitra / sponsor (${SP.length})</h3><p class="text-xs text-gray-500 mb-3">Perubahan langsung tampil di slider beranda.</p><details class="card p-4 mb-3 text-sm"><summary class="cursor-pointer font-semibold">+ Tambah mitra baru</summary><form oninput="FD=1" onsubmit="tambahMitra(event)" class="mt-3 grid gap-2 sm:grid-cols-2">
  ${fld('Nama mitra','sn')}${fld('Tautan (https://…)','su','type="url" placeholder="https://"')}${fld('Tagline singkat','st','maxlength="80"','sm:col-span-2')}
  <div><label class="lbl">Aktif sampai</label><input name="sd" type="date" required class="inp"></div><div><label class="lbl">Logo (opsional)</label><input name="sl" type="file" accept="image/*" class="inp"></div>
  <div class="sm:col-span-2"><label class="lbl">Gambar banner (opsional)</label><input name="sb" type="file" accept="image/*" class="inp"><p class="text-[11px] text-gray-500 mt-1">Rasio ideal 16:5 (1200×375 px); gambar otomatis dipotong dari tengah. Tanpa banner, iklan tampil sebagai kartu logo + tagline di dalam slider.</p></div>
- <button class="btn sm:col-span-2">Tambah Mitra</button></form>
- ${[...SP].sort((a,b)=>b.createdAt-a.createdAt).map(s=>`<div class="card p-3 mb-2 text-sm flex flex-wrap justify-between items-center gap-2"><span class="flex items-center gap-3 min-w-0">${safeImg(s.banner)?`<img src="${safeImg(s.banner)}" alt="" class="h-10 w-32 rounded object-cover shrink-0">`:''}<span><b>${esc(s.nama)}</b> · ${s.aktifSampai>Date.now()?'<span class="text-emerald-400">aktif</span>':'<span class="text-gray-500">berakhir</span>'} s.d. ${new Date(s.aktifSampai).toLocaleDateString('id-ID')} · ${s.klik||0} klik</span></span><span class="flex gap-2"><label class="btn2 cursor-pointer">${safeImg(s.banner)?'Ganti banner':'Tambah banner'}<input type="file" accept="image/*" class="hidden" onchange="gantiBanner('${s.id}',this)"></label><button class="btn2" onclick="hapusMitra('${s.id}')">Hapus</button></span></div>`).join('')}<hr class="border-white/10 my-6">`;
+ <button class="btn sm:col-span-2">Tambah Mitra</button></form></details>
+  ${SP.length?[...SP].sort((a,b)=>b.createdAt-a.createdAt).map(s=>`<div class="card p-3 mb-2 text-sm arow"><span class="flex items-center gap-3 min-w-0">${safeImg(s.banner)?`<img src="${safeImg(s.banner)}" alt="" class="h-10 w-32 rounded object-cover shrink-0">`:''}<span class="min-w-0"><b class="block truncate">${esc(s.nama)}</b><span class="text-xs text-gray-400">${s.aktifSampai>Date.now()?'<span class="text-emerald-400">Aktif</span>':'<span class="text-gray-500">Berakhir</span>'} s.d. ${new Date(s.aktifSampai).toLocaleDateString('id-ID')} · ${s.klik||0} klik</span></span></span><span class="flex flex-wrap gap-1.5"><button class="btn2 sbtn" onclick="editMitra('${s.id}')">Edit</button><button class="btn2 sbtn" onclick="perpanjangMitra('${s.id}')">+30 hari</button><button class="btn2 sbtn !text-red-300 !border-red-400/40" onclick="hapusMitra('${s.id}')">Hapus</button></span></div>`).join(''):'<p class="card p-6 text-center text-sm text-gray-400">Belum ada mitra.</p>'}`;
 }
 W.tambahMitra=async e=>{e.preventDefault();const f=e.target,u=f.su.value.trim();if(!u.startsWith('https://'))return toast('Tautan harus diawali https://');
  const b=f.querySelector('button.btn');b.disabled=true;b.textContent='Menyimpan…';
- try{await setDoc(doc(collection(db,'sponsors')),{nama:f.sn.value.trim(),tagline:f.st.value.trim(),url:u,logo:f.sl.files[0]?await logoImg(f.sl.files[0]):'',banner:f.sb.files[0]?await bannerImg(f.sb.files[0]):'',aktifSampai:new Date(f.sd.value+'T23:59:59').getTime(),klik:0,createdAt:Date.now()});f.reset();toast('Mitra ditambahkan.')}catch(x){fail(x)}
+ try{await setDoc(doc(collection(db,'sponsors')),{nama:f.sn.value.trim(),tagline:f.st.value.trim(),url:u,logo:f.sl.files[0]?await logoImg(f.sl.files[0]):'',banner:f.sb.files[0]?await bannerImg(f.sb.files[0]):'',aktifSampai:new Date(f.sd.value+'T23:59:59').getTime(),klik:0,createdAt:Date.now()});f.reset();W.FD=0;toast('Mitra ditambahkan.');render()}catch(x){fail(x)}
  b.disabled=false;b.textContent='Tambah Mitra'};
 W.gantiBanner=async(id,inp)=>{const f=inp.files[0];inp.value='';if(!f)return;try{await updateDoc(doc(db,'sponsors',id),{banner:await bannerImg(f)});toast('Banner diperbarui.')}catch(x){fail(x)}};
 W.hapusMitra=id=>{if(confirm('Hapus mitra ini?'))deleteDoc(doc(db,'sponsors',id)).then(()=>toast('Mitra dihapus.')).catch(fail)};
+const ymd=ms=>{const d=new Date(ms||Date.now());return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+W.editMitra=id=>{const s=SP.find(x=>x.id==id);if(!s)return;
+ showModal(`<h3 class="font-bold mb-3">Edit mitra</h3><form onsubmit="simpanMitra(event,'${id}')" class="grid gap-3 sm:grid-cols-2">${fld('Nama mitra','sn','maxlength="60"','',s.nama)}${fld('Tautan (https://…)','su','type="url"','',s.url)}<div class="sm:col-span-2"><label class="lbl">Tagline singkat</label><input name="st" maxlength="80" class="inp" value="${esc(s.tagline||'')}"></div><div><label class="lbl">Aktif sampai</label><input name="sd" type="date" required class="inp" value="${ymd(s.aktifSampai)}"></div><div><label class="lbl">Ganti logo (opsional)</label><input name="sl" type="file" accept="image/*" class="inp"></div><div class="sm:col-span-2"><label class="lbl">Ganti banner (opsional)</label><input name="sb" type="file" accept="image/*" class="inp">${safeImg(s.banner)?`<img src="${safeImg(s.banner)}" alt="" class="mt-2 rounded h-14 object-cover"><label class="flex items-center gap-2 text-xs mt-2"><input type="checkbox" name="rb" class="accent-blue-500"> Hapus banner saat ini</label>`:''}</div><div class="sm:col-span-2 flex gap-2"><button type="button" class="btn2 flex-1" onclick="closeModal()">Batal</button><button class="btn flex-1">Simpan</button></div></form>`)};
+W.simpanMitra=async(e,id)=>{e.preventDefault();const f=e.target,u=f.su.value.trim();if(!u.startsWith('https://'))return toast('Tautan harus diawali https://');const b=f.querySelector('button.btn');b.disabled=true;b.textContent='Menyimpan…';
+ try{const d={nama:f.sn.value.trim(),tagline:f.st.value.trim(),url:u,aktifSampai:new Date(f.sd.value+'T23:59:59').getTime()};if(f.sl.files[0])d.logo=await logoImg(f.sl.files[0]);if(f.sb.files[0])d.banner=await bannerImg(f.sb.files[0]);else if(f.rb&&f.rb.checked)d.banner='';await updateDoc(doc(db,'sponsors',id),d);closeModal();toast('Mitra diperbarui di semua halaman.')}catch(x){fail(x);b.disabled=false;b.textContent='Simpan'}};
+W.perpanjangMitra=async id=>{const s=SP.find(x=>x.id==id);if(!s)return;try{await updateDoc(doc(db,'sponsors',id),{aktifSampai:Math.max(Date.now(),s.aktifSampai||0)+30*864e5});toast('Masa aktif diperpanjang 30 hari.')}catch(x){fail(x)}};
 
 /* ---------- halaman Tentang (statistik publik) ---------- */
 let STA=null;

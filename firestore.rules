@@ -54,6 +54,7 @@ service cloud.firestore {
 
     // Statistik profil: pengunjung hanya boleh menambah 1 (views atau contacts). Hanya guru terkait & admin yang bisa membaca.
     match /tutorStats/{t} {
+      allow delete: if admin();
       allow read: if request.auth != null && (admin() || me().tutorId == int(t));
       allow create: if exists(/databases/$(d)/documents/tutors/$(t)) && request.resource.data.keys().hasOnly(['views','contacts'])
         && request.resource.data.views <= 1 && request.resource.data.contacts <= 1;
